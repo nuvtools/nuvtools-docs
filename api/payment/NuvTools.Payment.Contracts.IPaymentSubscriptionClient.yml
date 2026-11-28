@@ -1,0 +1,772 @@
+### YamlMime:ManagedReference
+items:
+- uid: NuvTools.Payment.Contracts.IPaymentSubscriptionClient
+  commentId: T:NuvTools.Payment.Contracts.IPaymentSubscriptionClient
+  id: IPaymentSubscriptionClient
+  parent: NuvTools.Payment.Contracts
+  children:
+  - NuvTools.Payment.Contracts.IPaymentSubscriptionClient.CancelSubscriptionAsync(System.String,System.Threading.CancellationToken)
+  - NuvTools.Payment.Contracts.IPaymentSubscriptionClient.CreateCheckoutPageAsync(NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest,System.Threading.CancellationToken)
+  - NuvTools.Payment.Contracts.IPaymentSubscriptionClient.CreateManagementPageAsync(System.String,System.String,System.Threading.CancellationToken)
+  - NuvTools.Payment.Contracts.IPaymentSubscriptionClient.CreateSubscriptionAsync(NuvTools.Payment.DTOs.Requests.SubscriptionRequest,System.Threading.CancellationToken)
+  - NuvTools.Payment.Contracts.IPaymentSubscriptionClient.GetSubscriptionAsync(System.String,System.Threading.CancellationToken)
+  - NuvTools.Payment.Contracts.IPaymentSubscriptionClient.ResumeSubscriptionAsync(System.String,System.Threading.CancellationToken)
+  - NuvTools.Payment.Contracts.IPaymentSubscriptionClient.SetItemQuantityAsync(System.String,System.String,System.Int64,System.String,System.Threading.CancellationToken)
+  langs:
+  - csharp
+  - vb
+  name: IPaymentSubscriptionClient
+  nameWithType: IPaymentSubscriptionClient
+  fullName: NuvTools.Payment.Contracts.IPaymentSubscriptionClient
+  type: Interface
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.Contracts
+  summary: >-
+    Recurring billing run by the provider: starting a subscription, letting the customer manage it,
+
+    and reading where it stands.
+  remarks: >-
+    <p>
+
+    The provider owns the cycle — renewals, retries, invoices, proration — and reports changes by
+
+    webhook. A caller keeps a copy of what it needs to decide on access and refreshes it from
+
+    <xref href="NuvTools.Payment.Contracts.IPaymentSubscriptionClient.GetSubscriptionAsync(System.String%2cSystem.Threading.CancellationToken)" data-throw-if-not-resolved="false"></xref> when an event arrives, rather than trusting the order events
+
+    arrive in.
+
+    </p>
+
+    <p>
+
+    Both pages are hosted by the provider, so no card reaches the caller.
+
+    </p>
+  example: []
+  syntax:
+    content: public interface IPaymentSubscriptionClient
+    content.vb: Public Interface IPaymentSubscriptionClient
+  derivedClasses:
+  - NuvTools.Payment.Stripe.ApiClient.Services.StripeSubscriptionApiClient
+- uid: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.CreateCheckoutPageAsync(NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Contracts.IPaymentSubscriptionClient.CreateCheckoutPageAsync(NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest,System.Threading.CancellationToken)
+  id: CreateCheckoutPageAsync(NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Contracts.IPaymentSubscriptionClient
+  langs:
+  - csharp
+  - vb
+  name: CreateCheckoutPageAsync(SubscriptionCheckoutRequest, CancellationToken)
+  nameWithType: IPaymentSubscriptionClient.CreateCheckoutPageAsync(SubscriptionCheckoutRequest, CancellationToken)
+  fullName: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.CreateCheckoutPageAsync(NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest, System.Threading.CancellationToken)
+  type: Method
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.Contracts
+  summary: A provider-hosted page that starts a subscription, and the address to send the customer to.
+  remarks: >-
+    The subscription is reported by a webhook rather than by the return address, which the customer
+
+    may never reach.
+  example: []
+  syntax:
+    content: Task<IResult<string>> CreateCheckoutPageAsync(SubscriptionCheckoutRequest request, CancellationToken cancellationToken = default)
+    parameters:
+    - id: request
+      type: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest
+      description: Who pays, for which price, and where to return to.
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+      description: Cancels the call.
+    return:
+      type: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{System.String}}
+    content.vb: Function CreateCheckoutPageAsync(request As SubscriptionCheckoutRequest, cancellationToken As CancellationToken = Nothing) As Task(Of IResult(Of String))
+  overload: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.CreateCheckoutPageAsync*
+- uid: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.CreateManagementPageAsync(System.String,System.String,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Contracts.IPaymentSubscriptionClient.CreateManagementPageAsync(System.String,System.String,System.Threading.CancellationToken)
+  id: CreateManagementPageAsync(System.String,System.String,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Contracts.IPaymentSubscriptionClient
+  langs:
+  - csharp
+  - vb
+  name: CreateManagementPageAsync(string, string, CancellationToken)
+  nameWithType: IPaymentSubscriptionClient.CreateManagementPageAsync(string, string, CancellationToken)
+  fullName: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.CreateManagementPageAsync(string, string, System.Threading.CancellationToken)
+  type: Method
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.Contracts
+  summary: >-
+    A provider-hosted page where the customer changes their payment method, reads their invoices and
+
+    changes or cancels their subscriptions, and the address to send them to.
+  example: []
+  syntax:
+    content: Task<IResult<string>> CreateManagementPageAsync(string customerId, string returnUrl, CancellationToken cancellationToken = default)
+    parameters:
+    - id: customerId
+      type: System.String
+      description: Whose subscriptions.
+    - id: returnUrl
+      type: System.String
+      description: Where the customer returns when they are done.
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+      description: Cancels the call.
+    return:
+      type: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{System.String}}
+    content.vb: Function CreateManagementPageAsync(customerId As String, returnUrl As String, cancellationToken As CancellationToken = Nothing) As Task(Of IResult(Of String))
+  overload: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.CreateManagementPageAsync*
+  nameWithType.vb: IPaymentSubscriptionClient.CreateManagementPageAsync(String, String, CancellationToken)
+  fullName.vb: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.CreateManagementPageAsync(String, String, System.Threading.CancellationToken)
+  name.vb: CreateManagementPageAsync(String, String, CancellationToken)
+- uid: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.CreateSubscriptionAsync(NuvTools.Payment.DTOs.Requests.SubscriptionRequest,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Contracts.IPaymentSubscriptionClient.CreateSubscriptionAsync(NuvTools.Payment.DTOs.Requests.SubscriptionRequest,System.Threading.CancellationToken)
+  id: CreateSubscriptionAsync(NuvTools.Payment.DTOs.Requests.SubscriptionRequest,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Contracts.IPaymentSubscriptionClient
+  langs:
+  - csharp
+  - vb
+  name: CreateSubscriptionAsync(SubscriptionRequest, CancellationToken)
+  nameWithType: IPaymentSubscriptionClient.CreateSubscriptionAsync(SubscriptionRequest, CancellationToken)
+  fullName: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.CreateSubscriptionAsync(NuvTools.Payment.DTOs.Requests.SubscriptionRequest, System.Threading.CancellationToken)
+  type: Method
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.Contracts
+  summary: Starts a subscription charged to a payment method the customer already saved — no provider page.
+  remarks: >-
+    The first invoice is charged at once. A card that wants its owner to confirm leaves the
+
+    subscription incomplete, with a client secret for the caller's own page to confirm with; the
+
+    outcome then arrives by webhook like every later one.
+  example: []
+  syntax:
+    content: Task<IResult<PaymentSubscriptionStartDTO>> CreateSubscriptionAsync(SubscriptionRequest request, CancellationToken cancellationToken = default)
+    parameters:
+    - id: request
+      type: NuvTools.Payment.DTOs.Requests.SubscriptionRequest
+      description: Who pays, for which price, from which saved method.
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+      description: Cancels the call.
+    return:
+      type: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{NuvTools.Payment.DTOs.PaymentSubscriptionStartDTO}}
+    content.vb: Function CreateSubscriptionAsync(request As SubscriptionRequest, cancellationToken As CancellationToken = Nothing) As Task(Of IResult(Of PaymentSubscriptionStartDTO))
+  overload: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.CreateSubscriptionAsync*
+- uid: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.CancelSubscriptionAsync(System.String,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Contracts.IPaymentSubscriptionClient.CancelSubscriptionAsync(System.String,System.Threading.CancellationToken)
+  id: CancelSubscriptionAsync(System.String,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Contracts.IPaymentSubscriptionClient
+  langs:
+  - csharp
+  - vb
+  name: CancelSubscriptionAsync(string, CancellationToken)
+  nameWithType: IPaymentSubscriptionClient.CancelSubscriptionAsync(string, CancellationToken)
+  fullName: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.CancelSubscriptionAsync(string, System.Threading.CancellationToken)
+  type: Method
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.Contracts
+  summary: Ends a subscription at the end of the period already paid for; it renews no more.
+  example: []
+  syntax:
+    content: Task<IResult<PaymentSubscriptionDTO>> CancelSubscriptionAsync(string subscriptionId, CancellationToken cancellationToken = default)
+    parameters:
+    - id: subscriptionId
+      type: System.String
+      description: The provider's identifier for it.
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+      description: Cancels the call.
+    return:
+      type: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{NuvTools.Payment.DTOs.PaymentSubscriptionDTO}}
+    content.vb: Function CancelSubscriptionAsync(subscriptionId As String, cancellationToken As CancellationToken = Nothing) As Task(Of IResult(Of PaymentSubscriptionDTO))
+  overload: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.CancelSubscriptionAsync*
+  nameWithType.vb: IPaymentSubscriptionClient.CancelSubscriptionAsync(String, CancellationToken)
+  fullName.vb: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.CancelSubscriptionAsync(String, System.Threading.CancellationToken)
+  name.vb: CancelSubscriptionAsync(String, CancellationToken)
+- uid: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.ResumeSubscriptionAsync(System.String,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Contracts.IPaymentSubscriptionClient.ResumeSubscriptionAsync(System.String,System.Threading.CancellationToken)
+  id: ResumeSubscriptionAsync(System.String,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Contracts.IPaymentSubscriptionClient
+  langs:
+  - csharp
+  - vb
+  name: ResumeSubscriptionAsync(string, CancellationToken)
+  nameWithType: IPaymentSubscriptionClient.ResumeSubscriptionAsync(string, CancellationToken)
+  fullName: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.ResumeSubscriptionAsync(string, System.Threading.CancellationToken)
+  type: Method
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.Contracts
+  summary: 'Undoes <xref href="NuvTools.Payment.Contracts.IPaymentSubscriptionClient.CancelSubscriptionAsync(System.String%2cSystem.Threading.CancellationToken)" data-throw-if-not-resolved="false"></xref> while the period is still running: it renews again.'
+  example: []
+  syntax:
+    content: Task<IResult<PaymentSubscriptionDTO>> ResumeSubscriptionAsync(string subscriptionId, CancellationToken cancellationToken = default)
+    parameters:
+    - id: subscriptionId
+      type: System.String
+      description: The provider's identifier for it.
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+      description: Cancels the call.
+    return:
+      type: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{NuvTools.Payment.DTOs.PaymentSubscriptionDTO}}
+    content.vb: Function ResumeSubscriptionAsync(subscriptionId As String, cancellationToken As CancellationToken = Nothing) As Task(Of IResult(Of PaymentSubscriptionDTO))
+  overload: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.ResumeSubscriptionAsync*
+  nameWithType.vb: IPaymentSubscriptionClient.ResumeSubscriptionAsync(String, CancellationToken)
+  fullName.vb: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.ResumeSubscriptionAsync(String, System.Threading.CancellationToken)
+  name.vb: ResumeSubscriptionAsync(String, CancellationToken)
+- uid: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.GetSubscriptionAsync(System.String,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Contracts.IPaymentSubscriptionClient.GetSubscriptionAsync(System.String,System.Threading.CancellationToken)
+  id: GetSubscriptionAsync(System.String,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Contracts.IPaymentSubscriptionClient
+  langs:
+  - csharp
+  - vb
+  name: GetSubscriptionAsync(string, CancellationToken)
+  nameWithType: IPaymentSubscriptionClient.GetSubscriptionAsync(string, CancellationToken)
+  fullName: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.GetSubscriptionAsync(string, System.Threading.CancellationToken)
+  type: Method
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.Contracts
+  summary: A subscription as the provider holds it now.
+  example: []
+  syntax:
+    content: Task<IResult<PaymentSubscriptionDTO>> GetSubscriptionAsync(string subscriptionId, CancellationToken cancellationToken = default)
+    parameters:
+    - id: subscriptionId
+      type: System.String
+      description: The provider's identifier for it.
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+      description: Cancels the call.
+    return:
+      type: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{NuvTools.Payment.DTOs.PaymentSubscriptionDTO}}
+    content.vb: Function GetSubscriptionAsync(subscriptionId As String, cancellationToken As CancellationToken = Nothing) As Task(Of IResult(Of PaymentSubscriptionDTO))
+  overload: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.GetSubscriptionAsync*
+  nameWithType.vb: IPaymentSubscriptionClient.GetSubscriptionAsync(String, CancellationToken)
+  fullName.vb: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.GetSubscriptionAsync(String, System.Threading.CancellationToken)
+  name.vb: GetSubscriptionAsync(String, CancellationToken)
+- uid: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.SetItemQuantityAsync(System.String,System.String,System.Int64,System.String,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Contracts.IPaymentSubscriptionClient.SetItemQuantityAsync(System.String,System.String,System.Int64,System.String,System.Threading.CancellationToken)
+  id: SetItemQuantityAsync(System.String,System.String,System.Int64,System.String,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Contracts.IPaymentSubscriptionClient
+  langs:
+  - csharp
+  - vb
+  name: SetItemQuantityAsync(string, string, long, string?, CancellationToken)
+  nameWithType: IPaymentSubscriptionClient.SetItemQuantityAsync(string, string, long, string?, CancellationToken)
+  fullName: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.SetItemQuantityAsync(string, string, long, string?, System.Threading.CancellationToken)
+  type: Method
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.Contracts
+  summary: >-
+    Sets how many units of a price a subscription is charged for — the seats of a per-seat price —
+
+    adding the price when the subscription does not carry it yet and taking it off at zero.
+  remarks: >-
+    The quantity is absolute, never a difference, so a call repeated after a failure leaves the same
+
+    count. The change is prorated over the period already running, and the subscription is returned as
+
+    it stands afterwards.
+  example: []
+  syntax:
+    content: Task<IResult<PaymentSubscriptionDTO>> SetItemQuantityAsync(string subscriptionId, string priceLookupKey, long quantity, string? idempotencyKey = null, CancellationToken cancellationToken = default)
+    parameters:
+    - id: subscriptionId
+      type: System.String
+      description: The provider's identifier for the subscription.
+    - id: priceLookupKey
+      type: System.String
+      description: The lookup key of the price whose quantity is set.
+    - id: quantity
+      type: System.Int64
+      description: The new quantity; zero takes the price off the subscription.
+    - id: idempotencyKey
+      type: System.String
+      description: Makes a retried request apply once.
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+      description: Cancels the call.
+    return:
+      type: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{NuvTools.Payment.DTOs.PaymentSubscriptionDTO}}
+    content.vb: Function SetItemQuantityAsync(subscriptionId As String, priceLookupKey As String, quantity As Long, idempotencyKey As String = Nothing, cancellationToken As CancellationToken = Nothing) As Task(Of IResult(Of PaymentSubscriptionDTO))
+  overload: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.SetItemQuantityAsync*
+  nameWithType.vb: IPaymentSubscriptionClient.SetItemQuantityAsync(String, String, Long, String, CancellationToken)
+  fullName.vb: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.SetItemQuantityAsync(String, String, Long, String, System.Threading.CancellationToken)
+  name.vb: SetItemQuantityAsync(String, String, Long, String, CancellationToken)
+references:
+- uid: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.GetSubscriptionAsync(System.String,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Contracts.IPaymentSubscriptionClient.GetSubscriptionAsync(System.String,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Contracts.IPaymentSubscriptionClient
+  isExternal: true
+  href: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.html#NuvTools_Payment_Contracts_IPaymentSubscriptionClient_GetSubscriptionAsync_System_String_System_Threading_CancellationToken_
+  name: GetSubscriptionAsync(string, CancellationToken)
+  nameWithType: IPaymentSubscriptionClient.GetSubscriptionAsync(string, CancellationToken)
+  fullName: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.GetSubscriptionAsync(string, System.Threading.CancellationToken)
+  nameWithType.vb: IPaymentSubscriptionClient.GetSubscriptionAsync(String, CancellationToken)
+  fullName.vb: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.GetSubscriptionAsync(String, System.Threading.CancellationToken)
+  name.vb: GetSubscriptionAsync(String, CancellationToken)
+  spec.csharp:
+  - uid: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.GetSubscriptionAsync(System.String,System.Threading.CancellationToken)
+    name: GetSubscriptionAsync
+    href: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.html#NuvTools_Payment_Contracts_IPaymentSubscriptionClient_GetSubscriptionAsync_System_String_System_Threading_CancellationToken_
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Threading.CancellationToken
+    name: CancellationToken
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  - name: )
+  spec.vb:
+  - uid: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.GetSubscriptionAsync(System.String,System.Threading.CancellationToken)
+    name: GetSubscriptionAsync
+    href: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.html#NuvTools_Payment_Contracts_IPaymentSubscriptionClient_GetSubscriptionAsync_System_String_System_Threading_CancellationToken_
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Threading.CancellationToken
+    name: CancellationToken
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  - name: )
+- uid: NuvTools.Payment.Contracts
+  commentId: N:NuvTools.Payment.Contracts
+  name: NuvTools.Payment.Contracts
+  nameWithType: NuvTools.Payment.Contracts
+  fullName: NuvTools.Payment.Contracts
+  spec.csharp:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Payment
+    name: Payment
+  - name: .
+  - uid: NuvTools.Payment.Contracts
+    name: Contracts
+  spec.vb:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Payment
+    name: Payment
+  - name: .
+  - uid: NuvTools.Payment.Contracts
+    name: Contracts
+- uid: NuvTools.Payment.Contracts.IPaymentSubscriptionClient
+  commentId: T:NuvTools.Payment.Contracts.IPaymentSubscriptionClient
+  parent: NuvTools.Payment.Contracts
+  href: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.html
+  name: IPaymentSubscriptionClient
+  nameWithType: IPaymentSubscriptionClient
+  fullName: NuvTools.Payment.Contracts.IPaymentSubscriptionClient
+- uid: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.CreateCheckoutPageAsync*
+  commentId: Overload:NuvTools.Payment.Contracts.IPaymentSubscriptionClient.CreateCheckoutPageAsync
+  href: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.html#NuvTools_Payment_Contracts_IPaymentSubscriptionClient_CreateCheckoutPageAsync_NuvTools_Payment_DTOs_Requests_SubscriptionCheckoutRequest_System_Threading_CancellationToken_
+  name: CreateCheckoutPageAsync
+  nameWithType: IPaymentSubscriptionClient.CreateCheckoutPageAsync
+  fullName: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.CreateCheckoutPageAsync
+- uid: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest
+  commentId: T:NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest
+  parent: NuvTools.Payment.DTOs.Requests
+  href: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.html
+  name: SubscriptionCheckoutRequest
+  nameWithType: SubscriptionCheckoutRequest
+  fullName: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest
+- uid: System.Threading.CancellationToken
+  commentId: T:System.Threading.CancellationToken
+  parent: System.Threading
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  name: CancellationToken
+  nameWithType: CancellationToken
+  fullName: System.Threading.CancellationToken
+- uid: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{System.String}}
+  commentId: T:System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{System.String}}
+  parent: System.Threading.Tasks
+  definition: System.Threading.Tasks.Task`1
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<IResult<string>>
+  nameWithType: Task<IResult<string>>
+  fullName: System.Threading.Tasks.Task<NuvTools.Common.ResultWrapper.IResult<string>>
+  nameWithType.vb: Task(Of IResult(Of String))
+  fullName.vb: System.Threading.Tasks.Task(Of NuvTools.Common.ResultWrapper.IResult(Of String))
+  name.vb: Task(Of IResult(Of String))
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - uid: NuvTools.Common.ResultWrapper.IResult`1
+    name: IResult
+    isExternal: true
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '>'
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: NuvTools.Common.ResultWrapper.IResult`1
+    name: IResult
+    isExternal: true
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  - name: )
+- uid: NuvTools.Payment.DTOs.Requests
+  commentId: N:NuvTools.Payment.DTOs.Requests
+  name: NuvTools.Payment.DTOs.Requests
+  nameWithType: NuvTools.Payment.DTOs.Requests
+  fullName: NuvTools.Payment.DTOs.Requests
+  spec.csharp:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Payment
+    name: Payment
+  - name: .
+  - uid: NuvTools.Payment.DTOs
+    name: DTOs
+  - name: .
+  - uid: NuvTools.Payment.DTOs.Requests
+    name: Requests
+  spec.vb:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Payment
+    name: Payment
+  - name: .
+  - uid: NuvTools.Payment.DTOs
+    name: DTOs
+  - name: .
+  - uid: NuvTools.Payment.DTOs.Requests
+    name: Requests
+- uid: System.Threading
+  commentId: N:System.Threading
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Threading
+  nameWithType: System.Threading
+  fullName: System.Threading
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+- uid: System.Threading.Tasks.Task`1
+  commentId: T:System.Threading.Tasks.Task`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<TResult>
+  nameWithType: Task<TResult>
+  fullName: System.Threading.Tasks.Task<TResult>
+  nameWithType.vb: Task(Of TResult)
+  fullName.vb: System.Threading.Tasks.Task(Of TResult)
+  name.vb: Task(Of TResult)
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - name: TResult
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TResult
+  - name: )
+- uid: System.Threading.Tasks
+  commentId: N:System.Threading.Tasks
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Threading.Tasks
+  nameWithType: System.Threading.Tasks
+  fullName: System.Threading.Tasks
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+- uid: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.CreateManagementPageAsync*
+  commentId: Overload:NuvTools.Payment.Contracts.IPaymentSubscriptionClient.CreateManagementPageAsync
+  href: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.html#NuvTools_Payment_Contracts_IPaymentSubscriptionClient_CreateManagementPageAsync_System_String_System_String_System_Threading_CancellationToken_
+  name: CreateManagementPageAsync
+  nameWithType: IPaymentSubscriptionClient.CreateManagementPageAsync
+  fullName: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.CreateManagementPageAsync
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.CreateSubscriptionAsync*
+  commentId: Overload:NuvTools.Payment.Contracts.IPaymentSubscriptionClient.CreateSubscriptionAsync
+  href: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.html#NuvTools_Payment_Contracts_IPaymentSubscriptionClient_CreateSubscriptionAsync_NuvTools_Payment_DTOs_Requests_SubscriptionRequest_System_Threading_CancellationToken_
+  name: CreateSubscriptionAsync
+  nameWithType: IPaymentSubscriptionClient.CreateSubscriptionAsync
+  fullName: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.CreateSubscriptionAsync
+- uid: NuvTools.Payment.DTOs.Requests.SubscriptionRequest
+  commentId: T:NuvTools.Payment.DTOs.Requests.SubscriptionRequest
+  parent: NuvTools.Payment.DTOs.Requests
+  href: NuvTools.Payment.DTOs.Requests.SubscriptionRequest.html
+  name: SubscriptionRequest
+  nameWithType: SubscriptionRequest
+  fullName: NuvTools.Payment.DTOs.Requests.SubscriptionRequest
+- uid: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{NuvTools.Payment.DTOs.PaymentSubscriptionStartDTO}}
+  commentId: T:System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{NuvTools.Payment.DTOs.PaymentSubscriptionStartDTO}}
+  parent: System.Threading.Tasks
+  definition: System.Threading.Tasks.Task`1
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<IResult<PaymentSubscriptionStartDTO>>
+  nameWithType: Task<IResult<PaymentSubscriptionStartDTO>>
+  fullName: System.Threading.Tasks.Task<NuvTools.Common.ResultWrapper.IResult<NuvTools.Payment.DTOs.PaymentSubscriptionStartDTO>>
+  nameWithType.vb: Task(Of IResult(Of PaymentSubscriptionStartDTO))
+  fullName.vb: System.Threading.Tasks.Task(Of NuvTools.Common.ResultWrapper.IResult(Of NuvTools.Payment.DTOs.PaymentSubscriptionStartDTO))
+  name.vb: Task(Of IResult(Of PaymentSubscriptionStartDTO))
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - uid: NuvTools.Common.ResultWrapper.IResult`1
+    name: IResult
+    isExternal: true
+  - name: <
+  - uid: NuvTools.Payment.DTOs.PaymentSubscriptionStartDTO
+    name: PaymentSubscriptionStartDTO
+    href: NuvTools.Payment.DTOs.PaymentSubscriptionStartDTO.html
+  - name: '>'
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: NuvTools.Common.ResultWrapper.IResult`1
+    name: IResult
+    isExternal: true
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: NuvTools.Payment.DTOs.PaymentSubscriptionStartDTO
+    name: PaymentSubscriptionStartDTO
+    href: NuvTools.Payment.DTOs.PaymentSubscriptionStartDTO.html
+  - name: )
+  - name: )
+- uid: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.CancelSubscriptionAsync*
+  commentId: Overload:NuvTools.Payment.Contracts.IPaymentSubscriptionClient.CancelSubscriptionAsync
+  href: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.html#NuvTools_Payment_Contracts_IPaymentSubscriptionClient_CancelSubscriptionAsync_System_String_System_Threading_CancellationToken_
+  name: CancelSubscriptionAsync
+  nameWithType: IPaymentSubscriptionClient.CancelSubscriptionAsync
+  fullName: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.CancelSubscriptionAsync
+- uid: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{NuvTools.Payment.DTOs.PaymentSubscriptionDTO}}
+  commentId: T:System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{NuvTools.Payment.DTOs.PaymentSubscriptionDTO}}
+  parent: System.Threading.Tasks
+  definition: System.Threading.Tasks.Task`1
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<IResult<PaymentSubscriptionDTO>>
+  nameWithType: Task<IResult<PaymentSubscriptionDTO>>
+  fullName: System.Threading.Tasks.Task<NuvTools.Common.ResultWrapper.IResult<NuvTools.Payment.DTOs.PaymentSubscriptionDTO>>
+  nameWithType.vb: Task(Of IResult(Of PaymentSubscriptionDTO))
+  fullName.vb: System.Threading.Tasks.Task(Of NuvTools.Common.ResultWrapper.IResult(Of NuvTools.Payment.DTOs.PaymentSubscriptionDTO))
+  name.vb: Task(Of IResult(Of PaymentSubscriptionDTO))
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - uid: NuvTools.Common.ResultWrapper.IResult`1
+    name: IResult
+    isExternal: true
+  - name: <
+  - uid: NuvTools.Payment.DTOs.PaymentSubscriptionDTO
+    name: PaymentSubscriptionDTO
+    href: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.html
+  - name: '>'
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: NuvTools.Common.ResultWrapper.IResult`1
+    name: IResult
+    isExternal: true
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: NuvTools.Payment.DTOs.PaymentSubscriptionDTO
+    name: PaymentSubscriptionDTO
+    href: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.html
+  - name: )
+  - name: )
+- uid: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.CancelSubscriptionAsync(System.String,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Contracts.IPaymentSubscriptionClient.CancelSubscriptionAsync(System.String,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Contracts.IPaymentSubscriptionClient
+  isExternal: true
+  href: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.html#NuvTools_Payment_Contracts_IPaymentSubscriptionClient_CancelSubscriptionAsync_System_String_System_Threading_CancellationToken_
+  name: CancelSubscriptionAsync(string, CancellationToken)
+  nameWithType: IPaymentSubscriptionClient.CancelSubscriptionAsync(string, CancellationToken)
+  fullName: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.CancelSubscriptionAsync(string, System.Threading.CancellationToken)
+  nameWithType.vb: IPaymentSubscriptionClient.CancelSubscriptionAsync(String, CancellationToken)
+  fullName.vb: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.CancelSubscriptionAsync(String, System.Threading.CancellationToken)
+  name.vb: CancelSubscriptionAsync(String, CancellationToken)
+  spec.csharp:
+  - uid: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.CancelSubscriptionAsync(System.String,System.Threading.CancellationToken)
+    name: CancelSubscriptionAsync
+    href: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.html#NuvTools_Payment_Contracts_IPaymentSubscriptionClient_CancelSubscriptionAsync_System_String_System_Threading_CancellationToken_
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Threading.CancellationToken
+    name: CancellationToken
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  - name: )
+  spec.vb:
+  - uid: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.CancelSubscriptionAsync(System.String,System.Threading.CancellationToken)
+    name: CancelSubscriptionAsync
+    href: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.html#NuvTools_Payment_Contracts_IPaymentSubscriptionClient_CancelSubscriptionAsync_System_String_System_Threading_CancellationToken_
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Threading.CancellationToken
+    name: CancellationToken
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  - name: )
+- uid: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.ResumeSubscriptionAsync*
+  commentId: Overload:NuvTools.Payment.Contracts.IPaymentSubscriptionClient.ResumeSubscriptionAsync
+  href: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.html#NuvTools_Payment_Contracts_IPaymentSubscriptionClient_ResumeSubscriptionAsync_System_String_System_Threading_CancellationToken_
+  name: ResumeSubscriptionAsync
+  nameWithType: IPaymentSubscriptionClient.ResumeSubscriptionAsync
+  fullName: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.ResumeSubscriptionAsync
+- uid: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.GetSubscriptionAsync*
+  commentId: Overload:NuvTools.Payment.Contracts.IPaymentSubscriptionClient.GetSubscriptionAsync
+  href: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.html#NuvTools_Payment_Contracts_IPaymentSubscriptionClient_GetSubscriptionAsync_System_String_System_Threading_CancellationToken_
+  name: GetSubscriptionAsync
+  nameWithType: IPaymentSubscriptionClient.GetSubscriptionAsync
+  fullName: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.GetSubscriptionAsync
+- uid: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.SetItemQuantityAsync*
+  commentId: Overload:NuvTools.Payment.Contracts.IPaymentSubscriptionClient.SetItemQuantityAsync
+  href: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.html#NuvTools_Payment_Contracts_IPaymentSubscriptionClient_SetItemQuantityAsync_System_String_System_String_System_Int64_System_String_System_Threading_CancellationToken_
+  name: SetItemQuantityAsync
+  nameWithType: IPaymentSubscriptionClient.SetItemQuantityAsync
+  fullName: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.SetItemQuantityAsync
+- uid: System.Int64
+  commentId: T:System.Int64
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int64
+  name: long
+  nameWithType: long
+  fullName: long
+  nameWithType.vb: Long
+  fullName.vb: Long
+  name.vb: Long

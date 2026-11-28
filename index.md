@@ -20,7 +20,7 @@ description: Open source .NET libraries by Nuv Tools — data, ASP.NET Core and 
   <div><strong>40</strong><span>packages on NuGet</span></div>
   <div><strong>200k+</strong><span>downloads</span></div>
   <div><strong>8</strong><span>areas</span></div>
-  <div><strong>.NET 10</strong><span>and 8, 9</span></div>
+  <div><strong>.NET 11</strong><span>and 8, 9, 10</span></div>
 </div>
 
 ## Explore by area

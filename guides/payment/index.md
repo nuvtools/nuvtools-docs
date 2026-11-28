@@ -28,7 +28,7 @@ flowchart LR
 | --- | --- | --- |
 | [Payment](https://www.nuget.org/packages/NuvTools.Payment) | Provider-neutral payment abstractions: contracts for customers and saved payment methods, payee accounts and their onboarding, charges and transfers, and webhook verification, with minor-unit arithmetic and the shared resilient HttpClient registration the NuvTools.Payment provider clients build on. | `Common` |
 | [Payment.Omie.ApiClient](https://www.nuget.org/packages/NuvTools.Payment.Omie.ApiClient) | Typed HTTP client for the Omie ERP API. | `Common` |
-| [Payment.Stripe.ApiClient](https://www.nuget.org/packages/NuvTools.Payment.Stripe.ApiClient) | Typed client for Stripe, covering customers and saved payment methods, Connect Express onboarding, separate charges and transfers, and webhook signature verification. | `Common`, `Payment` |
+| [Payment.Stripe.ApiClient](https://www.nuget.org/packages/NuvTools.Payment.Stripe.ApiClient) | Typed client for Stripe, covering customers and saved payment methods, Connect onboarding (hosted, embedded, or the application's own form through Stripe.js tokens), separate charges and transfers, and webhook signature verification. | `Common`, `Payment` |
 
 ## Guides
 

@@ -172,8 +172,8 @@ does not model. Treat it as the provider's, not as a contract.
 
   <a id="NuvTools_Payment_DTOs_PaymentEventDTO__ctor_" data-uid="NuvTools.Payment.DTOs.PaymentEventDTO.#ctor*"></a>
 
-  <h3 id="NuvTools_Payment_DTOs_PaymentEventDTO__ctor_System_String_NuvTools_Payment_Enumerations_PaymentEventType_System_String_System_String_System_String_System_String_System_String_System_String_System_String_" data-uid="NuvTools.Payment.DTOs.PaymentEventDTO.#ctor(System.String,NuvTools.Payment.Enumerations.PaymentEventType,System.String,System.String,System.String,System.String,System.String,System.String,System.String)">
-  PaymentEventDTO(string, PaymentEventType, string, string?, string?, string?, string?, string?, string)
+  <h3 id="NuvTools_Payment_DTOs_PaymentEventDTO__ctor_System_String_NuvTools_Payment_Enumerations_PaymentEventType_System_String_System_String_System_String_System_String_System_String_System_String_System_String_System_String_System_Nullable_NuvTools_Payment_Enumerations_PaymentCheckoutType__System_String_" data-uid="NuvTools.Payment.DTOs.PaymentEventDTO.#ctor(System.String,NuvTools.Payment.Enumerations.PaymentEventType,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.Nullable{NuvTools.Payment.Enumerations.PaymentCheckoutType},System.String)">
+  PaymentEventDTO(string, PaymentEventType, string, string?, string?, string?, string?, string?, string, string?, PaymentCheckoutType?, string?)
   
   </h3>
 
@@ -182,7 +182,7 @@ does not model. Treat it as the provider's, not as a contract.
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public PaymentEventDTO(string EventId, PaymentEventType Type, string ProviderType, string? PayeeAccountId, string? ObjectId, string? CustomerId, string? PaymentMethodId, string? FailureReason, string PayloadJson)</code></pre>
+    <pre><code class="lang-csharp hljs">public PaymentEventDTO(string EventId, PaymentEventType Type, string ProviderType, string? PayeeAccountId, string? ObjectId, string? CustomerId, string? PaymentMethodId, string? FailureReason, string PayloadJson, string? SubscriptionId = null, PaymentCheckoutType? CheckoutType = null, string? InvoiceId = null)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -216,6 +216,17 @@ including for <a class="xref" href="NuvTools.Payment.Enumerations.PaymentEventTy
     <dt><code>PayloadJson</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
     <dd><p>The raw body, exactly as it was signed.</p>
 </dd>
+    <dt><code>SubscriptionId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The subscription the event is about — the subscription itself, the one a completed checkout
+started, or the one an invoice bills — when it is about one.</p>
+</dd>
+    <dt><code>CheckoutType</code> <a class="xref" href="NuvTools.Payment.Enumerations.PaymentCheckoutType.html">PaymentCheckoutType</a>?</dt>
+    <dd><p>What a completed checkout was opened for, on <a class="xref" href="NuvTools.Payment.Enumerations.PaymentEventType.html#NuvTools_Payment_Enumerations_PaymentEventType_CheckoutCompleted">CheckoutCompleted</a>.</p>
+</dd>
+    <dt><code>InvoiceId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The invoice the event is about — the invoice itself, or the one a credit note credits — when it is
+about one.</p>
+</dd>
   </dl>
 
 
@@ -225,7 +236,7 @@ including for <a class="xref" href="NuvTools.Payment.Enumerations.PaymentEventTy
 
 
 
-  <h4 class="section" id="NuvTools_Payment_DTOs_PaymentEventDTO__ctor_System_String_NuvTools_Payment_Enumerations_PaymentEventType_System_String_System_String_System_String_System_String_System_String_System_String_System_String__remarks">Remarks</h4>
+  <h4 class="section" id="NuvTools_Payment_DTOs_PaymentEventDTO__ctor_System_String_NuvTools_Payment_Enumerations_PaymentEventType_System_String_System_String_System_String_System_String_System_String_System_String_System_String_System_String_System_Nullable_NuvTools_Payment_Enumerations_PaymentCheckoutType__System_String__remarks">Remarks</h4>
   <div class="markdown level1 remarks"><p>
 The provider client does the reading, deliberately: which field of which payload holds the
 customer is the provider's business, and a caller that dug it out of
@@ -242,6 +253,38 @@ does not model. Treat it as the provider's, not as a contract.
 
   <h2 class="section" id="properties">Properties
 </h2>
+
+
+  <a id="NuvTools_Payment_DTOs_PaymentEventDTO_CheckoutType_" data-uid="NuvTools.Payment.DTOs.PaymentEventDTO.CheckoutType*"></a>
+
+  <h3 id="NuvTools_Payment_DTOs_PaymentEventDTO_CheckoutType" data-uid="NuvTools.Payment.DTOs.PaymentEventDTO.CheckoutType">
+  CheckoutType
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>What a completed checkout was opened for, on <a class="xref" href="NuvTools.Payment.Enumerations.PaymentEventType.html#NuvTools_Payment_Enumerations_PaymentEventType_CheckoutCompleted">CheckoutCompleted</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public PaymentCheckoutType? CheckoutType { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NuvTools.Payment.Enumerations.PaymentCheckoutType.html">PaymentCheckoutType</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
 
 
   <a id="NuvTools_Payment_DTOs_PaymentEventDTO_CustomerId_" data-uid="NuvTools.Payment.DTOs.PaymentEventDTO.CustomerId*"></a>
@@ -322,6 +365,39 @@ delivers at least once will deliver the same event twice.</p>
 
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public string? FailureReason { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NuvTools_Payment_DTOs_PaymentEventDTO_InvoiceId_" data-uid="NuvTools.Payment.DTOs.PaymentEventDTO.InvoiceId*"></a>
+
+  <h3 id="NuvTools_Payment_DTOs_PaymentEventDTO_InvoiceId" data-uid="NuvTools.Payment.DTOs.PaymentEventDTO.InvoiceId">
+  InvoiceId
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The invoice the event is about — the invoice itself, or the one a credit note credits — when it is
+about one.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? InvoiceId { get; init; }</code></pre>
   </div>
 
 
@@ -483,6 +559,39 @@ including for <a class="xref" href="NuvTools.Payment.Enumerations.PaymentEventTy
 
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public string ProviderType { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NuvTools_Payment_DTOs_PaymentEventDTO_SubscriptionId_" data-uid="NuvTools.Payment.DTOs.PaymentEventDTO.SubscriptionId*"></a>
+
+  <h3 id="NuvTools_Payment_DTOs_PaymentEventDTO_SubscriptionId" data-uid="NuvTools.Payment.DTOs.PaymentEventDTO.SubscriptionId">
+  SubscriptionId
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The subscription the event is about — the subscription itself, the one a completed checkout
+started, or the one an invoice bills — when it is about one.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? SubscriptionId { get; init; }</code></pre>
   </div>
 
 

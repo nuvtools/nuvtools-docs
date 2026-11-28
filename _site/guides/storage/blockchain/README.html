@@ -89,7 +89,7 @@
 
 <p>A suite of .NET libraries for abstracting tamper-evident, append-only blockchain ledger operations, with comprehensive support for Microsoft Azure Confidential Ledger.</p>
 <p><a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a>
-<a href="https://dotnet.microsoft.com/"><img src="https://img.shields.io/badge/.NET-8%20%7C%209%20%7C%2010-512BD4" alt=".NET"></a></p>
+<a href="https://dotnet.microsoft.com/"><img src="https://img.shields.io/badge/.NET-8%20%7C%209%20%7C%2010%20%7C%2011-512BD4" alt=".NET"></a></p>
 <h2 id="table-of-contents">Table of Contents</h2>
 <ul>
 <li><a href="#overview">Overview</a></li>
@@ -133,7 +133,7 @@
 ✅ <strong>Eventual-Consistency Retry</strong> - Configurable retry while the ledger commits the entry
 ✅ <strong>Automatic Serialization</strong> - Records are serialized to JSON transparently
 ✅ <strong>Comprehensive Documentation</strong> - Full XML documentation for IntelliSense
-✅ <strong>Multi-Targeting</strong> - Supports .NET 8, 9, and 10</p>
+✅ <strong>Multi-Targeting</strong> - Supports .NET 8, 9, 10, and 11</p>
 <h2 id="installation">Installation</h2>
 <p>Install via NuGet Package Manager:</p>
 <pre><code class="lang-bash"># Core library
@@ -264,13 +264,15 @@ builder.Services.AddBlockchain(builder.Configuration, &quot;MyApp:Ledger&quot;);
 <li>.NET 8.0</li>
 <li>.NET 9.0</li>
 <li>.NET 10.0</li>
+<li>.NET 11.0</li>
 </ul>
 <p>All libraries enable nullable reference types and implicit usings.</p>
+<p><code>Microsoft.Extensions.*</code> dependencies follow the 11.0 line on <code>net11.0</code>. Below <code>net11.0</code>, <code>NuvTools.Blockchain.Azure</code> keeps them on the 10.0 line (which still ships <code>net8.0</code> and <code>net9.0</code> builds), because the Azure SDK requires Microsoft.Extensions 10.0.x on every framework.</p>
 <h2 id="building-from-source">Building from Source</h2>
 <p>This solution uses the modern <code>.slnx</code> (XML-based) solution format.</p>
 <h3 id="prerequisites">Prerequisites</h3>
 <ul>
-<li>.NET 10 SDK or later</li>
+<li>.NET 11 SDK (the packages can be consumed from .NET 8, 9, 10, or 11)</li>
 <li>Visual Studio 2022 17.0+ or Visual Studio Code with C# extension</li>
 </ul>
 <h3 id="build-commands">Build Commands</h3>

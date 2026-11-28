@@ -348,6 +348,49 @@ is a PCI surface and a content security policy exception.
 
 
 
+  <a id="NuvTools_Payment_Stripe_ApiClient_Services_StripeCustomerApiClient_DeleteCustomerAsync_" data-uid="NuvTools.Payment.Stripe.ApiClient.Services.StripeCustomerApiClient.DeleteCustomerAsync*"></a>
+
+  <h3 id="NuvTools_Payment_Stripe_ApiClient_Services_StripeCustomerApiClient_DeleteCustomerAsync_System_String_System_Threading_CancellationToken_" data-uid="NuvTools.Payment.Stripe.ApiClient.Services.StripeCustomerApiClient.DeleteCustomerAsync(System.String,System.Threading.CancellationToken)">
+  DeleteCustomerAsync(string, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Deletes the customer at the provider, for a payer who no longer pays there: its saved payment
+methods go with it, and the provider cancels any subscription it still had. The provider keeps
+the charges and invoices the law requires it to.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;IResult&gt; DeleteCustomerAsync(string customerId, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>customerId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The customer to delete.</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancels the call.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="../foundation/NuvTools.Common.ResultWrapper.IResult.html">IResult</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
   <a id="NuvTools_Payment_Stripe_ApiClient_Services_StripeCustomerApiClient_GetDefaultPaymentMethodAsync_" data-uid="NuvTools.Payment.Stripe.ApiClient.Services.StripeCustomerApiClient.GetDefaultPaymentMethodAsync*"></a>
 
   <h3 id="NuvTools_Payment_Stripe_ApiClient_Services_StripeCustomerApiClient_GetDefaultPaymentMethodAsync_System_String_System_Threading_CancellationToken_" data-uid="NuvTools.Payment.Stripe.ApiClient.Services.StripeCustomerApiClient.GetDefaultPaymentMethodAsync(System.String,System.Threading.CancellationToken)">
@@ -376,6 +419,88 @@ is a PCI surface and a content security policy exception.
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="../foundation/NuvTools.Common.ResultWrapper.IResult-1.html">IResult</a>&lt;<a class="xref" href="NuvTools.Payment.DTOs.PaymentMethodDTO.html">PaymentMethodDTO</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NuvTools_Payment_Stripe_ApiClient_Services_StripeCustomerApiClient_ListPaymentMethodsAsync_" data-uid="NuvTools.Payment.Stripe.ApiClient.Services.StripeCustomerApiClient.ListPaymentMethodsAsync*"></a>
+
+  <h3 id="NuvTools_Payment_Stripe_ApiClient_Services_StripeCustomerApiClient_ListPaymentMethodsAsync_System_String_System_Threading_CancellationToken_" data-uid="NuvTools.Payment.Stripe.ApiClient.Services.StripeCustomerApiClient.ListPaymentMethodsAsync(System.String,System.Threading.CancellationToken)">
+  ListPaymentMethodsAsync(string, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Every card the customer saved, the default one marked, newest first.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;IResult&lt;IReadOnlyList&lt;PaymentMethodDTO&gt;&gt;&gt; ListPaymentMethodsAsync(string customerId, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>customerId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Whose payment methods to list.</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancels the call.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="../foundation/NuvTools.Common.ResultWrapper.IResult-1.html">IResult</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="NuvTools.Payment.DTOs.PaymentMethodDTO.html">PaymentMethodDTO</a>&gt;&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NuvTools_Payment_Stripe_ApiClient_Services_StripeCustomerApiClient_RemovePaymentMethodAsync_" data-uid="NuvTools.Payment.Stripe.ApiClient.Services.StripeCustomerApiClient.RemovePaymentMethodAsync*"></a>
+
+  <h3 id="NuvTools_Payment_Stripe_ApiClient_Services_StripeCustomerApiClient_RemovePaymentMethodAsync_System_String_System_Threading_CancellationToken_" data-uid="NuvTools.Payment.Stripe.ApiClient.Services.StripeCustomerApiClient.RemovePaymentMethodAsync(System.String,System.Threading.CancellationToken)">
+  RemovePaymentMethodAsync(string, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Removes a saved payment method from its customer; it can no longer be charged.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;IResult&gt; RemovePaymentMethodAsync(string paymentMethodId, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>paymentMethodId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The method to remove.</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancels the call.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="../foundation/NuvTools.Common.ResultWrapper.IResult.html">IResult</a>&gt;</dt>
     <dd></dd>
   </dl>
 
@@ -420,6 +545,54 @@ is a PCI surface and a content security policy exception.
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="../foundation/NuvTools.Common.ResultWrapper.IResult-1.html">IResult</a>&lt;<a class="xref" href="NuvTools.Payment.DTOs.PaymentMethodDTO.html">PaymentMethodDTO</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NuvTools_Payment_Stripe_ApiClient_Services_StripeCustomerApiClient_UpdateCustomerAsync_" data-uid="NuvTools.Payment.Stripe.ApiClient.Services.StripeCustomerApiClient.UpdateCustomerAsync*"></a>
+
+  <h3 id="NuvTools_Payment_Stripe_ApiClient_Services_StripeCustomerApiClient_UpdateCustomerAsync_System_String_System_String_System_String_System_Threading_CancellationToken_" data-uid="NuvTools.Payment.Stripe.ApiClient.Services.StripeCustomerApiClient.UpdateCustomerAsync(System.String,System.String,System.String,System.Threading.CancellationToken)">
+  UpdateCustomerAsync(string, string, string?, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Changes the customer's e-mail and name, which is where the provider sends receipts and what it
+prints on them from the next document on; documents already issued keep what they were issued with.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;IResult&gt; UpdateCustomerAsync(string customerId, string email, string? name, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>customerId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The customer to change.</p>
+</dd>
+    <dt><code>email</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>Where the provider sends receipts from now on.</p>
+</dd>
+    <dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The customer's name as it should appear on them.</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancels the call.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="../foundation/NuvTools.Common.ResultWrapper.IResult.html">IResult</a>&gt;</dt>
     <dd></dd>
   </dl>
 

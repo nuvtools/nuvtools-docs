@@ -1,0 +1,568 @@
+### YamlMime:ManagedReference
+items:
+- uid: NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions
+  commentId: T:NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions
+  id: EntraWorkloadOptions
+  parent: NuvTools.Security.AspNetCore.Entra
+  children:
+  - NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions.AllowedApplicationIds
+  - NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions.Audience
+  - NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions.IsConfigured
+  - NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions.TenantId
+  langs:
+  - csharp
+  - vb
+  name: EntraWorkloadOptions
+  nameWithType: EntraWorkloadOptions
+  fullName: NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions
+  type: Class
+  assemblies:
+  - NuvTools.Security.AspNetCore.Entra
+  namespace: NuvTools.Security.AspNetCore.Entra
+  summary: >-
+    Who may call as a workload: the Entra tenant that issues the tokens, the audience they must be
+
+    issued for, and the applications allowed to present them.
+  remarks: >-
+    Left incomplete, the scheme is still registered and refuses every caller. It is never silently
+
+    skipped: an endpoint that admitted anybody because a setting was missing is the failure this
+
+    scheme exists to prevent.
+  example: []
+  syntax:
+    content: public class EntraWorkloadOptions
+    content.vb: Public Class EntraWorkloadOptions
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions.TenantId
+  commentId: P:NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions.TenantId
+  id: TenantId
+  parent: NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions
+  langs:
+  - csharp
+  - vb
+  name: TenantId
+  nameWithType: EntraWorkloadOptions.TenantId
+  fullName: NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions.TenantId
+  type: Property
+  assemblies:
+  - NuvTools.Security.AspNetCore.Entra
+  namespace: NuvTools.Security.AspNetCore.Entra
+  summary: The Entra tenant the callers' tokens are issued by.
+  example: []
+  syntax:
+    content: public string TenantId { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property TenantId As String
+  overload: NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions.TenantId*
+- uid: NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions.Audience
+  commentId: P:NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions.Audience
+  id: Audience
+  parent: NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions
+  langs:
+  - csharp
+  - vb
+  name: Audience
+  nameWithType: EntraWorkloadOptions.Audience
+  fullName: NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions.Audience
+  type: Property
+  assemblies:
+  - NuvTools.Security.AspNetCore.Entra
+  namespace: NuvTools.Security.AspNetCore.Entra
+  summary: >-
+    The audience the callers ask for — the receiving API's App ID URI, such as
+
+    <code>api://{tenantId}/my-api-uat</code> — exactly as it appears in the token's <code>aud</code>.
+  remarks: >-
+    Checked, and not merely the issuer: every workload in the tenant can obtain a token from the
+
+    same issuer, so the issuer alone says nothing about who the token was meant for. A managed
+
+    identity is issued a v1 token, whose <code>aud</code> is the URI it asked for, so the registration
+
+    must stay on v1 tokens (the default).
+  example: []
+  syntax:
+    content: public string Audience { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property Audience As String
+  overload: NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions.Audience*
+- uid: NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions.AllowedApplicationIds
+  commentId: P:NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions.AllowedApplicationIds
+  id: AllowedApplicationIds
+  parent: NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions
+  langs:
+  - csharp
+  - vb
+  name: AllowedApplicationIds
+  nameWithType: EntraWorkloadOptions.AllowedApplicationIds
+  fullName: NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions.AllowedApplicationIds
+  type: Property
+  assemblies:
+  - NuvTools.Security.AspNetCore.Entra
+  namespace: NuvTools.Security.AspNetCore.Entra
+  summary: >-
+    The application (client) IDs allowed to call — typically managed identities' — matched against
+
+    the token's <code>appid</code> (v1) or <code>azp</code> (v2).
+  remarks: >-
+    An allowlist rather than "any identity in the tenant": every app in the tenant can ask Entra
+
+    for a token for any audience, so without it the check would be "is the caller anyone".
+  example: []
+  syntax:
+    content: public IList<string> AllowedApplicationIds { get; set; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IList{System.String}
+    content.vb: Public Property AllowedApplicationIds As IList(Of String)
+  overload: NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions.AllowedApplicationIds*
+- uid: NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions.IsConfigured
+  commentId: P:NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions.IsConfigured
+  id: IsConfigured
+  parent: NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions
+  langs:
+  - csharp
+  - vb
+  name: IsConfigured
+  nameWithType: EntraWorkloadOptions.IsConfigured
+  fullName: NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions.IsConfigured
+  type: Property
+  assemblies:
+  - NuvTools.Security.AspNetCore.Entra
+  namespace: NuvTools.Security.AspNetCore.Entra
+  summary: Whether enough is configured for the scheme to admit anybody at all.
+  example: []
+  syntax:
+    content: public bool IsConfigured { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property IsConfigured As Boolean
+  overload: NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions.IsConfigured*
+references:
+- uid: NuvTools.Security.AspNetCore.Entra
+  commentId: N:NuvTools.Security.AspNetCore.Entra
+  name: NuvTools.Security.AspNetCore.Entra
+  nameWithType: NuvTools.Security.AspNetCore.Entra
+  fullName: NuvTools.Security.AspNetCore.Entra
+  spec.csharp:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Security
+    name: Security
+  - name: .
+  - uid: NuvTools.Security.AspNetCore
+    name: AspNetCore
+  - name: .
+  - uid: NuvTools.Security.AspNetCore.Entra
+    name: Entra
+  spec.vb:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Security
+    name: Security
+  - name: .
+  - uid: NuvTools.Security.AspNetCore
+    name: AspNetCore
+  - name: .
+  - uid: NuvTools.Security.AspNetCore.Entra
+    name: Entra
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions.TenantId*
+  commentId: Overload:NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions.TenantId
+  href: NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions.html#NuvTools_Security_AspNetCore_Entra_EntraWorkloadOptions_TenantId
+  name: TenantId
+  nameWithType: EntraWorkloadOptions.TenantId
+  fullName: NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions.TenantId
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions.Audience*
+  commentId: Overload:NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions.Audience
+  href: NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions.html#NuvTools_Security_AspNetCore_Entra_EntraWorkloadOptions_Audience
+  name: Audience
+  nameWithType: EntraWorkloadOptions.Audience
+  fullName: NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions.Audience
+- uid: NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions.AllowedApplicationIds*
+  commentId: Overload:NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions.AllowedApplicationIds
+  href: NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions.html#NuvTools_Security_AspNetCore_Entra_EntraWorkloadOptions_AllowedApplicationIds
+  name: AllowedApplicationIds
+  nameWithType: EntraWorkloadOptions.AllowedApplicationIds
+  fullName: NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions.AllowedApplicationIds
+- uid: System.Collections.Generic.IList{System.String}
+  commentId: T:System.Collections.Generic.IList{System.String}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1
+  name: IList<string>
+  nameWithType: IList<string>
+  fullName: System.Collections.Generic.IList<string>
+  nameWithType.vb: IList(Of String)
+  fullName.vb: System.Collections.Generic.IList(Of String)
+  name.vb: IList(Of String)
+  spec.csharp:
+  - uid: System.Collections.Generic.IList`1
+    name: IList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IList`1
+    name: IList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: System.Collections.Generic.IList`1
+  commentId: T:System.Collections.Generic.IList`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1
+  name: IList<T>
+  nameWithType: IList<T>
+  fullName: System.Collections.Generic.IList<T>
+  nameWithType.vb: IList(Of T)
+  fullName.vb: System.Collections.Generic.IList(Of T)
+  name.vb: IList(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IList`1
+    name: IList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IList`1
+    name: IList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions.IsConfigured*
+  commentId: Overload:NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions.IsConfigured
+  href: NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions.html#NuvTools_Security_AspNetCore_Entra_EntraWorkloadOptions_IsConfigured
+  name: IsConfigured
+  nameWithType: EntraWorkloadOptions.IsConfigured
+  fullName: NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions.IsConfigured
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean

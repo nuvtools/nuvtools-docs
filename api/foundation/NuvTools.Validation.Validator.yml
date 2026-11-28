@@ -35,37 +35,6 @@ items:
   - System.Object.MemberwiseClone
   - System.Object.ReferenceEquals(System.Object,System.Object)
   - System.Object.ToString
-- uid: NuvTools.Validation.Validator.IsEmail(System.String)
-  commentId: M:NuvTools.Validation.Validator.IsEmail(System.String)
-  id: IsEmail(System.String)
-  isExtensionMethod: true
-  parent: NuvTools.Validation.Validator
-  langs:
-  - csharp
-  - vb
-  name: IsEmail(string)
-  nameWithType: Validator.IsEmail(string)
-  fullName: NuvTools.Validation.Validator.IsEmail(string)
-  type: Method
-  assemblies:
-  - NuvTools.Validation
-  namespace: NuvTools.Validation
-  summary: Validate the e-mail address.
-  example: []
-  syntax:
-    content: public static bool IsEmail(this string value)
-    parameters:
-    - id: value
-      type: System.String
-      description: E-mail address
-    return:
-      type: System.Boolean
-      description: ''
-    content.vb: Public Shared Function IsEmail(value As String) As Boolean
-  overload: NuvTools.Validation.Validator.IsEmail*
-  nameWithType.vb: Validator.IsEmail(String)
-  fullName.vb: NuvTools.Validation.Validator.IsEmail(String)
-  name.vb: IsEmail(String)
 - uid: NuvTools.Validation.Validator.HasNumbersOnly(System.String)
   commentId: M:NuvTools.Validation.Validator.HasNumbersOnly(System.String)
   id: HasNumbersOnly(System.String)
@@ -202,6 +171,40 @@ items:
   nameWithType.vb: Validator.IsDecimalNumber(String, Boolean, IFormatProvider)
   fullName.vb: NuvTools.Validation.Validator.IsDecimalNumber(String, Boolean, System.IFormatProvider)
   name.vb: IsDecimalNumber(String, Boolean, IFormatProvider)
+- uid: NuvTools.Validation.Validator.IsEmail(System.String)
+  commentId: M:NuvTools.Validation.Validator.IsEmail(System.String)
+  id: IsEmail(System.String)
+  isExtensionMethod: true
+  parent: NuvTools.Validation.Validator
+  langs:
+  - csharp
+  - vb
+  name: IsEmail(string?)
+  nameWithType: Validator.IsEmail(string?)
+  fullName: NuvTools.Validation.Validator.IsEmail(string?)
+  type: Method
+  assemblies:
+  - NuvTools.Validation
+  namespace: NuvTools.Validation
+  summary: >-
+    Validates the e-mail address using RFC 5321 (SMTP mailbox) rules: dot-atom or quoted local part,
+
+    domain name with a top-level domain of at least two letters, or an address literal (IPv4, IPv6 or general).
+  example: []
+  syntax:
+    content: public static bool IsEmail(this string? value)
+    parameters:
+    - id: value
+      type: System.String
+      description: E-mail address.
+    return:
+      type: System.Boolean
+      description: <code>true</code> when the value is a valid SMTP mailbox; otherwise, <code>false</code>.
+    content.vb: Public Shared Function IsEmail(value As String) As Boolean
+  overload: NuvTools.Validation.Validator.IsEmail*
+  nameWithType.vb: Validator.IsEmail(String)
+  fullName.vb: NuvTools.Validation.Validator.IsEmail(String)
+  name.vb: IsEmail(String)
 references:
 - uid: NuvTools.Validation
   commentId: N:NuvTools.Validation
@@ -457,12 +460,12 @@ references:
   name: System
   nameWithType: System
   fullName: System
-- uid: NuvTools.Validation.Validator.IsEmail*
-  commentId: Overload:NuvTools.Validation.Validator.IsEmail
-  href: NuvTools.Validation.Validator.html#NuvTools_Validation_Validator_IsEmail_System_String_
-  name: IsEmail
-  nameWithType: Validator.IsEmail
-  fullName: NuvTools.Validation.Validator.IsEmail
+- uid: NuvTools.Validation.Validator.HasNumbersOnly*
+  commentId: Overload:NuvTools.Validation.Validator.HasNumbersOnly
+  href: NuvTools.Validation.Validator.html#NuvTools_Validation_Validator_HasNumbersOnly_System_String_
+  name: HasNumbersOnly
+  nameWithType: Validator.HasNumbersOnly
+  fullName: NuvTools.Validation.Validator.HasNumbersOnly
 - uid: System.String
   commentId: T:System.String
   parent: System
@@ -485,12 +488,6 @@ references:
   nameWithType.vb: Boolean
   fullName.vb: Boolean
   name.vb: Boolean
-- uid: NuvTools.Validation.Validator.HasNumbersOnly*
-  commentId: Overload:NuvTools.Validation.Validator.HasNumbersOnly
-  href: NuvTools.Validation.Validator.html#NuvTools_Validation_Validator_HasNumbersOnly_System_String_
-  name: HasNumbersOnly
-  nameWithType: Validator.HasNumbersOnly
-  fullName: NuvTools.Validation.Validator.HasNumbersOnly
 - uid: NuvTools.Validation.Validator.IsIntNumber*
   commentId: Overload:NuvTools.Validation.Validator.IsIntNumber
   href: NuvTools.Validation.Validator.html#NuvTools_Validation_Validator_IsIntNumber_System_String_System_Boolean_
@@ -517,3 +514,9 @@ references:
   name: IFormatProvider
   nameWithType: IFormatProvider
   fullName: System.IFormatProvider
+- uid: NuvTools.Validation.Validator.IsEmail*
+  commentId: Overload:NuvTools.Validation.Validator.IsEmail
+  href: NuvTools.Validation.Validator.html#NuvTools_Validation_Validator_IsEmail_System_String_
+  name: IsEmail
+  nameWithType: Validator.IsEmail
+  fullName: NuvTools.Validation.Validator.IsEmail

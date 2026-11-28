@@ -12,8 +12,13 @@ A comprehensive localization library providing common UI resources (fields, acti
 - **477+ Localized Resources**: 49 actions, 311 fields, 117 messages
 - **Strongly-Typed Access**: Static properties with compile-time safety
 - **ResourceManager Support**: Runtime key lookup for dynamic scenarios
-- **.NET Multi-targeting**: Supports .NET 8, 9, and 10
+- **.NET Multi-targeting**: Supports .NET 8, 9, 10, and 11
 - **FluentValidation Integration**: Dedicated resources for FluentValidation messages
+
+## What's New in v11.0.0
+
+- **.NET 11 Support**: Now targets `net8.0`, `net9.0`, `net10.0` and `net11.0` (target framework names normalized)
+- **Version Alignment**: The major version follows the newest supported .NET, as with 10.x
 
 ## What's New in v10.0.0
 
@@ -140,6 +145,8 @@ var notEmptyMsg = FluentValidationMessages.ResourceManager.GetString("NotEmpty")
 
 ## Building the Project
 
+Building requires the .NET 11 SDK (the package itself can be consumed from any of .NET 8–11).
+
 ```bash
 # Build
 dotnet build
@@ -173,6 +180,7 @@ These dictionaries are perfect for:
 - .NET 8
 - .NET 9
 - .NET 10
+- .NET 11
 
 ## Contributing
 

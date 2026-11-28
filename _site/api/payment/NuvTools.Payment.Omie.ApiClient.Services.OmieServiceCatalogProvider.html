@@ -163,8 +163,8 @@ service order right after would drop the second call.
 
   <a id="NuvTools_Payment_Omie_ApiClient_Services_OmieServiceCatalogProvider__ctor_" data-uid="NuvTools.Payment.Omie.ApiClient.Services.OmieServiceCatalogProvider.#ctor*"></a>
 
-  <h3 id="NuvTools_Payment_Omie_ApiClient_Services_OmieServiceCatalogProvider__ctor_NuvTools_Payment_Omie_ApiClient_Contracts_IOmieApiClient_Microsoft_Extensions_Caching_Memory_IMemoryCache_" data-uid="NuvTools.Payment.Omie.ApiClient.Services.OmieServiceCatalogProvider.#ctor(NuvTools.Payment.Omie.ApiClient.Contracts.IOmieApiClient,Microsoft.Extensions.Caching.Memory.IMemoryCache)">
-  OmieServiceCatalogProvider(IOmieApiClient, IMemoryCache)
+  <h3 id="NuvTools_Payment_Omie_ApiClient_Services_OmieServiceCatalogProvider__ctor_NuvTools_Payment_Omie_ApiClient_Contracts_IOmieApiClient_Microsoft_Extensions_Caching_Memory_IMemoryCache_System_TimeProvider_" data-uid="NuvTools.Payment.Omie.ApiClient.Services.OmieServiceCatalogProvider.#ctor(NuvTools.Payment.Omie.ApiClient.Contracts.IOmieApiClient,Microsoft.Extensions.Caching.Memory.IMemoryCache,System.TimeProvider)">
+  OmieServiceCatalogProvider(IOmieApiClient, IMemoryCache, TimeProvider)
   
   </h3>
 
@@ -181,7 +181,7 @@ service order right after would drop the second call.
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public OmieServiceCatalogProvider(IOmieApiClient omie, IMemoryCache cache)</code></pre>
+    <pre><code class="lang-csharp hljs">public OmieServiceCatalogProvider(IOmieApiClient omie, IMemoryCache cache, TimeProvider timeProvider)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -189,6 +189,8 @@ service order right after would drop the second call.
     <dt><code>omie</code> <a class="xref" href="NuvTools.Payment.Omie.ApiClient.Contracts.IOmieApiClient.html">IOmieApiClient</a></dt>
     <dd></dd>
     <dt><code>cache</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.extensions.caching.memory.imemorycache">IMemoryCache</a></dt>
+    <dd></dd>
+    <dt><code>timeProvider</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.timeprovider">TimeProvider</a></dt>
     <dd></dd>
   </dl>
 
@@ -293,8 +295,8 @@ service order from Omie, where items carry only the <code>nCodServico</code> and
   </h3>
 
   <div class="markdown level1 summary"><p>Full registration of a service (<code>ConsultarCadastroServico</code>) — it carries what the listing does not and
-the service order inclusion requires: LC 116, municipal code and tax classification. Cached per service,
-because the same two or three services repeat across every client.</p>
+the service order inclusion requires: LC 116, municipal code and tax classification. Cached per service for
+<span class="xref">NuvTools.Payment.Omie.ApiClient.Services.OmieServiceCatalogProvider.CacheDuration</span>, because the same two or three services repeat across every client.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -305,6 +307,62 @@ because the same two or three services repeat across every client.</p>
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>serviceCode</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd></dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="../foundation/NuvTools.Common.ResultWrapper.IResult-1.html">IResult</a>&lt;<a class="xref" href="NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.html">OmieServiceDetail</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NuvTools_Payment_Omie_ApiClient_Services_OmieServiceCatalogProvider_GetServiceDetailAsync_" data-uid="NuvTools.Payment.Omie.ApiClient.Services.OmieServiceCatalogProvider.GetServiceDetailAsync*"></a>
+
+  <h3 id="NuvTools_Payment_Omie_ApiClient_Services_OmieServiceCatalogProvider_GetServiceDetailAsync_System_Int64_System_TimeSpan_System_Threading_CancellationToken_" data-uid="NuvTools.Payment.Omie.ApiClient.Services.OmieServiceCatalogProvider.GetServiceDetailAsync(System.Int64,System.TimeSpan,System.Threading.CancellationToken)">
+  GetServiceDetailAsync(long, TimeSpan, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Full registration of a service, re-read from Omie when the cached copy is older than
+<code class="paramref">maxAge</code>. This is the overload for whoever <b>sends</b> the registration back to Omie — a
+service order item carries the tax classification it was given, so a copy read before the user edited the
+service would issue the invoice with the old taxation. A short <code class="paramref">maxAge</code> still lets a batch
+of orders for the same service share one read, which is what keeps Omie from refusing the repeated call as
+redundant consumption.</p>
+<p>
+The cache is per process: on a host with several replicas each one keeps its own copy, which is why the
+freshness is decided by age and not by an explicit "clear cache" action — a reload on one replica would not
+reach the replica that issues the order.
+</p>
+<p>
+When the re-read is refused (redundant consumption, Omie unavailable) the stale copy is <b>not</b> returned:
+serving it is exactly the outdated data the caller asked to avoid. The failure carries Omie's message, so a
+throttled call can be told apart and retried after the wait Omie reports.
+</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;IResult&lt;OmieServiceDetail&gt;&gt; GetServiceDetailAsync(long serviceCode, TimeSpan maxAge, CancellationToken cancellationToken)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>serviceCode</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></dt>
+    <dd></dd>
+    <dt><code>maxAge</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a></dt>
     <dd></dd>
     <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
     <dd></dd>

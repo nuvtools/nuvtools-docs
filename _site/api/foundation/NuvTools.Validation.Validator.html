@@ -240,29 +240,31 @@ Class Validator
   <a id="NuvTools_Validation_Validator_IsEmail_" data-uid="NuvTools.Validation.Validator.IsEmail*"></a>
 
   <h3 id="NuvTools_Validation_Validator_IsEmail_System_String_" data-uid="NuvTools.Validation.Validator.IsEmail(System.String)">
-  IsEmail(string)
+  IsEmail(string?)
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Validate the e-mail address.</p>
+  <div class="markdown level1 summary"><p>Validates the e-mail address using RFC 5321 (SMTP mailbox) rules: dot-atom or quoted local part,
+domain name with a top-level domain of at least two letters, or an address literal (IPv4, IPv6 or general).</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static bool IsEmail(this string value)</code></pre>
+    <pre><code class="lang-csharp hljs">public static bool IsEmail(this string? value)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
-    <dd><p>E-mail address</p>
+    <dd><p>E-mail address.</p>
 </dd>
   </dl>
 
   <h4 class="section">Returns</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
-    <dd></dd>
+    <dd><p><code>true</code> when the value is a valid SMTP mailbox; otherwise, <code>false</code>.</p>
+</dd>
   </dl>
 
 

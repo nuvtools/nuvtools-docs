@@ -3,7 +3,7 @@
 [![NuGet](https://img.shields.io/nuget/v/NuvTools.Validation.svg)](https://www.nuget.org/packages/NuvTools.Validation/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/nuvtools/nuvtools-validation/blob/main/LICENSE)
 
-A validation library for .NET applications, providing robust validation features for Web, Desktop, and Mobile (MAUI) applications. Includes email and numeric validators, specialized Brazilian document validators (CPF, CNPJ, phone, CEP), password complexity attributes, and data annotations. This library targets modern .NET platforms, including .NET 8, .NET 9, and .NET 10.
+A validation library for .NET applications, providing robust validation features for Web, Desktop, and Mobile (MAUI) applications. Includes email and numeric validators, specialized Brazilian document validators (CPF, CNPJ, phone, CEP), password complexity attributes, and data annotations. This library targets modern .NET platforms, including .NET 8, .NET 9, .NET 10, and .NET 11.
 
 ## Installation
 
@@ -122,7 +122,7 @@ var errors = model.Validate(); // Returns null if valid, or list of error messag
 
 ## Features
 
-- **Multi-targeting**: Compatible with .NET 8, .NET 9, and .NET 10
+- **Multi-targeting**: Compatible with .NET 8, .NET 9, .NET 10, and .NET 11
 - **Comprehensive documentation**: Full XML documentation for IntelliSense
 - **Modern C# features**: Uses nullable reference types, implicit usings, and source-generated regex
 
@@ -147,7 +147,7 @@ dotnet build NuvTools.Validation.slnx --configuration Release
 
 ## Requirements
 
-- .NET 8.0 SDK or higher
+- .NET 11 SDK to build the repository (the package can be consumed from any of .NET 8, 9, 10 and 11)
 - Visual Studio 2022 (v17.11+) or Visual Studio Code with C# extension
 
 ## Contributing

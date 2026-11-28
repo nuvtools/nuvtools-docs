@@ -3,7 +3,7 @@
 [![NuGet](https://img.shields.io/nuget/v/NuvTools.Report.svg)](https://www.nuget.org/packages/NuvTools.Report/)
 [![License](https://img.shields.io/github/license/nuvtools/nuvtools-report.svg)](https://github.com/nuvtools/nuvtools-report/blob/main/LICENSE)
 
-A .NET library suite for generating reports in PDF, Excel, and CSV formats, plus reading/importing CSV and fixed-length (positional) files. Build structured table-based reports with styling, company branding, and reflection-based data binding. Targets .NET 8, .NET 9, and .NET 10.
+A .NET library suite for generating reports in PDF, Excel, and CSV formats, plus reading/importing CSV and fixed-length (positional) files. Build structured table-based reports with styling, company branding, and reflection-based data binding. Targets .NET 8, .NET 9, .NET 10, and .NET 11.
 
 ## Libraries
 
@@ -170,6 +170,25 @@ QuestPDF.Settings.License = QuestPDF.Infrastructure.LicenseType.Community; // or
 ```
 
 See [QuestPDF licensing](https://www.questpdf.com/license/) for which one applies to you.
+
+### Billing documents
+
+`IBillingDocumentRenderer` (in `NuvTools.Report.Documents`, implemented by `NuvTools.Report.Pdf` and registered by
+`AddPdfReportServices`) renders an invoice, a receipt or a
+credit note from a `BillingDocumentModel`: the issuer and the customer, the lines, the totals, how it
+was paid and the period it bills. The application names the document, translates the fixed words with
+`BillingDocumentLabels` and picks the culture and the accent colour; the layout is the package's, on as
+many A4 pages as the lines need.
+
+```csharp
+var pdf = renderer.Render(new BillingDocumentModel(
+    "Fatura", "NUV-2026-000001", DateTimeOffset.UtcNow,
+    new BillingDocumentParty("Nuv Tools", "CNPJ 12.345.678/0001-90"),
+    new BillingDocumentParty("Acme Ltda", "CNPJ 11.222.333/0001-81"),
+    "BRL", [new BillingDocumentLine("Geography API", 15.50m)], 15.50m, "pt-BR"));
+```
+
+The QuestPDF license applies here too.
 
 ### Excel Export
 
@@ -429,7 +448,7 @@ The following types are supported out of the box (no custom converter needed):
 
 ## Building
 
-This solution uses the `.slnx` (XML-based solution) format.
+This solution uses the `.slnx` (XML-based solution) format. Building requires the .NET 11 SDK (consuming the packages works on any of .NET 8–11).
 
 ```bash
 dotnet build NuvTools.Report.slnx

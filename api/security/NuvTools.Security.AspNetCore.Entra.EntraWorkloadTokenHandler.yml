@@ -1,0 +1,887 @@
+### YamlMime:ManagedReference
+items:
+- uid: NuvTools.Security.AspNetCore.Entra.EntraWorkloadTokenHandler
+  commentId: T:NuvTools.Security.AspNetCore.Entra.EntraWorkloadTokenHandler
+  id: EntraWorkloadTokenHandler
+  parent: NuvTools.Security.AspNetCore.Entra
+  children:
+  - NuvTools.Security.AspNetCore.Entra.EntraWorkloadTokenHandler.#ctor(Azure.Core.TokenCredential,System.String)
+  - NuvTools.Security.AspNetCore.Entra.EntraWorkloadTokenHandler.SendAsync(System.Net.Http.HttpRequestMessage,System.Threading.CancellationToken)
+  langs:
+  - csharp
+  - vb
+  name: EntraWorkloadTokenHandler
+  nameWithType: EntraWorkloadTokenHandler
+  fullName: NuvTools.Security.AspNetCore.Entra.EntraWorkloadTokenHandler
+  type: Class
+  assemblies:
+  - NuvTools.Security.AspNetCore.Entra
+  namespace: NuvTools.Security.AspNetCore.Entra
+  summary: >-
+    The calling side of <xref href="NuvTools.Security.AspNetCore.Entra.AuthenticationBuilderExtensions.AddEntraWorkload(Microsoft.AspNetCore.Authentication.AuthenticationBuilder%2cSystem.String%2cSystem.Action%7bNuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions%7d)" data-throw-if-not-resolved="false"></xref>: puts an Entra
+
+    workload token for one scope on every request.
+  remarks: >-
+    The credential is normally the app's managed identity (<code>DefaultAzureCredential</code>, selected by
+
+    <code>AZURE_CLIENT_ID</code>). It caches the token and renews it before it expires, so asking on every
+
+    request reaches Entra about once an hour. Nothing on either side holds a secret.
+  example: []
+  syntax:
+    content: 'public class EntraWorkloadTokenHandler : DelegatingHandler, IDisposable'
+    content.vb: Public Class EntraWorkloadTokenHandler Inherits DelegatingHandler Implements IDisposable
+  inheritance:
+  - System.Object
+  - System.Net.Http.HttpMessageHandler
+  - System.Net.Http.DelegatingHandler
+  implements:
+  - System.IDisposable
+  inheritedMembers:
+  - System.Net.Http.DelegatingHandler.Dispose(System.Boolean)
+  - System.Net.Http.DelegatingHandler.Send(System.Net.Http.HttpRequestMessage,System.Threading.CancellationToken)
+  - System.Net.Http.DelegatingHandler.InnerHandler
+  - System.Net.Http.HttpMessageHandler.Dispose
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: NuvTools.Security.AspNetCore.Entra.EntraWorkloadTokenHandler.#ctor(Azure.Core.TokenCredential,System.String)
+  commentId: M:NuvTools.Security.AspNetCore.Entra.EntraWorkloadTokenHandler.#ctor(Azure.Core.TokenCredential,System.String)
+  id: '#ctor(Azure.Core.TokenCredential,System.String)'
+  parent: NuvTools.Security.AspNetCore.Entra.EntraWorkloadTokenHandler
+  langs:
+  - csharp
+  - vb
+  name: EntraWorkloadTokenHandler(TokenCredential, string)
+  nameWithType: EntraWorkloadTokenHandler.EntraWorkloadTokenHandler(TokenCredential, string)
+  fullName: NuvTools.Security.AspNetCore.Entra.EntraWorkloadTokenHandler.EntraWorkloadTokenHandler(Azure.Core.TokenCredential, string)
+  type: Constructor
+  assemblies:
+  - NuvTools.Security.AspNetCore.Entra
+  namespace: NuvTools.Security.AspNetCore.Entra
+  summary: >-
+    The calling side of <xref href="NuvTools.Security.AspNetCore.Entra.AuthenticationBuilderExtensions.AddEntraWorkload(Microsoft.AspNetCore.Authentication.AuthenticationBuilder%2cSystem.String%2cSystem.Action%7bNuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions%7d)" data-throw-if-not-resolved="false"></xref>: puts an Entra
+
+    workload token for one scope on every request.
+  remarks: >-
+    The credential is normally the app's managed identity (<code>DefaultAzureCredential</code>, selected by
+
+    <code>AZURE_CLIENT_ID</code>). It caches the token and renews it before it expires, so asking on every
+
+    request reaches Entra about once an hour. Nothing on either side holds a secret.
+  example: []
+  syntax:
+    content: public EntraWorkloadTokenHandler(TokenCredential credential, string scope)
+    parameters:
+    - id: credential
+      type: Azure.Core.TokenCredential
+      description: The identity the token is issued to.
+    - id: scope
+      type: System.String
+      description: The receiving API's scope, usually its application ID URI followed by <code>/.default</code>.
+    content.vb: Public Sub New(credential As TokenCredential, scope As String)
+  overload: NuvTools.Security.AspNetCore.Entra.EntraWorkloadTokenHandler.#ctor*
+  nameWithType.vb: EntraWorkloadTokenHandler.New(TokenCredential, String)
+  fullName.vb: NuvTools.Security.AspNetCore.Entra.EntraWorkloadTokenHandler.New(Azure.Core.TokenCredential, String)
+  name.vb: New(TokenCredential, String)
+- uid: NuvTools.Security.AspNetCore.Entra.EntraWorkloadTokenHandler.SendAsync(System.Net.Http.HttpRequestMessage,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Security.AspNetCore.Entra.EntraWorkloadTokenHandler.SendAsync(System.Net.Http.HttpRequestMessage,System.Threading.CancellationToken)
+  id: SendAsync(System.Net.Http.HttpRequestMessage,System.Threading.CancellationToken)
+  parent: NuvTools.Security.AspNetCore.Entra.EntraWorkloadTokenHandler
+  langs:
+  - csharp
+  - vb
+  name: SendAsync(HttpRequestMessage, CancellationToken)
+  nameWithType: EntraWorkloadTokenHandler.SendAsync(HttpRequestMessage, CancellationToken)
+  fullName: NuvTools.Security.AspNetCore.Entra.EntraWorkloadTokenHandler.SendAsync(System.Net.Http.HttpRequestMessage, System.Threading.CancellationToken)
+  type: Method
+  assemblies:
+  - NuvTools.Security.AspNetCore.Entra
+  namespace: NuvTools.Security.AspNetCore.Entra
+  summary: Sends an HTTP request to the inner handler to send to the server as an asynchronous operation.
+  example: []
+  syntax:
+    content: protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+    parameters:
+    - id: request
+      type: System.Net.Http.HttpRequestMessage
+      description: The HTTP request message to send to the server.
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+      description: A cancellation token to cancel operation.
+    return:
+      type: System.Threading.Tasks.Task{System.Net.Http.HttpResponseMessage}
+      description: The task object representing the asynchronous operation.
+    content.vb: Protected Overrides Function SendAsync(request As HttpRequestMessage, cancellationToken As CancellationToken) As Task(Of HttpResponseMessage)
+  overridden: System.Net.Http.DelegatingHandler.SendAsync(System.Net.Http.HttpRequestMessage,System.Threading.CancellationToken)
+  overload: NuvTools.Security.AspNetCore.Entra.EntraWorkloadTokenHandler.SendAsync*
+  exceptions:
+  - type: System.ArgumentNullException
+    commentId: T:System.ArgumentNullException
+    description: The <code class="paramref">request</code> was <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.
+  - type: System.OperationCanceledException
+    commentId: T:System.OperationCanceledException
+    description: The cancellation token was canceled. This exception is stored into the returned task.
+references:
+- uid: NuvTools.Security.AspNetCore.Entra.AuthenticationBuilderExtensions.AddEntraWorkload(Microsoft.AspNetCore.Authentication.AuthenticationBuilder,System.String,System.Action{NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions})
+  commentId: M:NuvTools.Security.AspNetCore.Entra.AuthenticationBuilderExtensions.AddEntraWorkload(Microsoft.AspNetCore.Authentication.AuthenticationBuilder,System.String,System.Action{NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions})
+  isExternal: true
+  href: NuvTools.Security.AspNetCore.Entra.AuthenticationBuilderExtensions.html#NuvTools_Security_AspNetCore_Entra_AuthenticationBuilderExtensions_AddEntraWorkload_Microsoft_AspNetCore_Authentication_AuthenticationBuilder_System_String_System_Action_NuvTools_Security_AspNetCore_Entra_EntraWorkloadOptions__
+  name: AddEntraWorkload(AuthenticationBuilder, string, Action<EntraWorkloadOptions>)
+  nameWithType: AuthenticationBuilderExtensions.AddEntraWorkload(AuthenticationBuilder, string, Action<EntraWorkloadOptions>)
+  fullName: NuvTools.Security.AspNetCore.Entra.AuthenticationBuilderExtensions.AddEntraWorkload(Microsoft.AspNetCore.Authentication.AuthenticationBuilder, string, System.Action<NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions>)
+  nameWithType.vb: AuthenticationBuilderExtensions.AddEntraWorkload(AuthenticationBuilder, String, Action(Of EntraWorkloadOptions))
+  fullName.vb: NuvTools.Security.AspNetCore.Entra.AuthenticationBuilderExtensions.AddEntraWorkload(Microsoft.AspNetCore.Authentication.AuthenticationBuilder, String, System.Action(Of NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions))
+  name.vb: AddEntraWorkload(AuthenticationBuilder, String, Action(Of EntraWorkloadOptions))
+  spec.csharp:
+  - uid: NuvTools.Security.AspNetCore.Entra.AuthenticationBuilderExtensions.AddEntraWorkload(Microsoft.AspNetCore.Authentication.AuthenticationBuilder,System.String,System.Action{NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions})
+    name: AddEntraWorkload
+    href: NuvTools.Security.AspNetCore.Entra.AuthenticationBuilderExtensions.html#NuvTools_Security_AspNetCore_Entra_AuthenticationBuilderExtensions_AddEntraWorkload_Microsoft_AspNetCore_Authentication_AuthenticationBuilder_System_String_System_Action_NuvTools_Security_AspNetCore_Entra_EntraWorkloadOptions__
+  - name: (
+  - uid: Microsoft.AspNetCore.Authentication.AuthenticationBuilder
+    name: AuthenticationBuilder
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.authentication.authenticationbuilder
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - uid: NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions
+    name: EntraWorkloadOptions
+    href: NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions.html
+  - name: '>'
+  - name: )
+  spec.vb:
+  - uid: NuvTools.Security.AspNetCore.Entra.AuthenticationBuilderExtensions.AddEntraWorkload(Microsoft.AspNetCore.Authentication.AuthenticationBuilder,System.String,System.Action{NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions})
+    name: AddEntraWorkload
+    href: NuvTools.Security.AspNetCore.Entra.AuthenticationBuilderExtensions.html#NuvTools_Security_AspNetCore_Entra_AuthenticationBuilderExtensions_AddEntraWorkload_Microsoft_AspNetCore_Authentication_AuthenticationBuilder_System_String_System_Action_NuvTools_Security_AspNetCore_Entra_EntraWorkloadOptions__
+  - name: (
+  - uid: Microsoft.AspNetCore.Authentication.AuthenticationBuilder
+    name: AuthenticationBuilder
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.authentication.authenticationbuilder
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions
+    name: EntraWorkloadOptions
+    href: NuvTools.Security.AspNetCore.Entra.EntraWorkloadOptions.html
+  - name: )
+  - name: )
+- uid: NuvTools.Security.AspNetCore.Entra
+  commentId: N:NuvTools.Security.AspNetCore.Entra
+  name: NuvTools.Security.AspNetCore.Entra
+  nameWithType: NuvTools.Security.AspNetCore.Entra
+  fullName: NuvTools.Security.AspNetCore.Entra
+  spec.csharp:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Security
+    name: Security
+  - name: .
+  - uid: NuvTools.Security.AspNetCore
+    name: AspNetCore
+  - name: .
+  - uid: NuvTools.Security.AspNetCore.Entra
+    name: Entra
+  spec.vb:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Security
+    name: Security
+  - name: .
+  - uid: NuvTools.Security.AspNetCore
+    name: AspNetCore
+  - name: .
+  - uid: NuvTools.Security.AspNetCore.Entra
+    name: Entra
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Net.Http.HttpMessageHandler
+  commentId: T:System.Net.Http.HttpMessageHandler
+  parent: System.Net.Http
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.net.http.httpmessagehandler
+  name: HttpMessageHandler
+  nameWithType: HttpMessageHandler
+  fullName: System.Net.Http.HttpMessageHandler
+- uid: System.Net.Http.DelegatingHandler
+  commentId: T:System.Net.Http.DelegatingHandler
+  parent: System.Net.Http
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.net.http.delegatinghandler
+  name: DelegatingHandler
+  nameWithType: DelegatingHandler
+  fullName: System.Net.Http.DelegatingHandler
+- uid: System.IDisposable
+  commentId: T:System.IDisposable
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.idisposable
+  name: IDisposable
+  nameWithType: IDisposable
+  fullName: System.IDisposable
+- uid: System.Net.Http.DelegatingHandler.Dispose(System.Boolean)
+  commentId: M:System.Net.Http.DelegatingHandler.Dispose(System.Boolean)
+  parent: System.Net.Http.DelegatingHandler
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.net.http.delegatinghandler.dispose
+  name: Dispose(bool)
+  nameWithType: DelegatingHandler.Dispose(bool)
+  fullName: System.Net.Http.DelegatingHandler.Dispose(bool)
+  nameWithType.vb: DelegatingHandler.Dispose(Boolean)
+  fullName.vb: System.Net.Http.DelegatingHandler.Dispose(Boolean)
+  name.vb: Dispose(Boolean)
+  spec.csharp:
+  - uid: System.Net.Http.DelegatingHandler.Dispose(System.Boolean)
+    name: Dispose
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.net.http.delegatinghandler.dispose
+  - name: (
+  - uid: System.Boolean
+    name: bool
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: )
+  spec.vb:
+  - uid: System.Net.Http.DelegatingHandler.Dispose(System.Boolean)
+    name: Dispose
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.net.http.delegatinghandler.dispose
+  - name: (
+  - uid: System.Boolean
+    name: Boolean
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: )
+- uid: System.Net.Http.DelegatingHandler.Send(System.Net.Http.HttpRequestMessage,System.Threading.CancellationToken)
+  commentId: M:System.Net.Http.DelegatingHandler.Send(System.Net.Http.HttpRequestMessage,System.Threading.CancellationToken)
+  parent: System.Net.Http.DelegatingHandler
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.net.http.delegatinghandler.send
+  name: Send(HttpRequestMessage, CancellationToken)
+  nameWithType: DelegatingHandler.Send(HttpRequestMessage, CancellationToken)
+  fullName: System.Net.Http.DelegatingHandler.Send(System.Net.Http.HttpRequestMessage, System.Threading.CancellationToken)
+  spec.csharp:
+  - uid: System.Net.Http.DelegatingHandler.Send(System.Net.Http.HttpRequestMessage,System.Threading.CancellationToken)
+    name: Send
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.net.http.delegatinghandler.send
+  - name: (
+  - uid: System.Net.Http.HttpRequestMessage
+    name: HttpRequestMessage
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.net.http.httprequestmessage
+  - name: ','
+  - name: " "
+  - uid: System.Threading.CancellationToken
+    name: CancellationToken
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  - name: )
+  spec.vb:
+  - uid: System.Net.Http.DelegatingHandler.Send(System.Net.Http.HttpRequestMessage,System.Threading.CancellationToken)
+    name: Send
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.net.http.delegatinghandler.send
+  - name: (
+  - uid: System.Net.Http.HttpRequestMessage
+    name: HttpRequestMessage
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.net.http.httprequestmessage
+  - name: ','
+  - name: " "
+  - uid: System.Threading.CancellationToken
+    name: CancellationToken
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  - name: )
+- uid: System.Net.Http.DelegatingHandler.InnerHandler
+  commentId: P:System.Net.Http.DelegatingHandler.InnerHandler
+  parent: System.Net.Http.DelegatingHandler
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.net.http.delegatinghandler.innerhandler
+  name: InnerHandler
+  nameWithType: DelegatingHandler.InnerHandler
+  fullName: System.Net.Http.DelegatingHandler.InnerHandler
+- uid: System.Net.Http.HttpMessageHandler.Dispose
+  commentId: M:System.Net.Http.HttpMessageHandler.Dispose
+  parent: System.Net.Http.HttpMessageHandler
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.net.http.httpmessagehandler.dispose#system-net-http-httpmessagehandler-dispose
+  name: Dispose()
+  nameWithType: HttpMessageHandler.Dispose()
+  fullName: System.Net.Http.HttpMessageHandler.Dispose()
+  spec.csharp:
+  - uid: System.Net.Http.HttpMessageHandler.Dispose
+    name: Dispose
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.net.http.httpmessagehandler.dispose#system-net-http-httpmessagehandler-dispose
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Net.Http.HttpMessageHandler.Dispose
+    name: Dispose
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.net.http.httpmessagehandler.dispose#system-net-http-httpmessagehandler-dispose
+  - name: (
+  - name: )
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.Net.Http
+  commentId: N:System.Net.Http
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Net.Http
+  nameWithType: System.Net.Http
+  fullName: System.Net.Http
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Net
+    name: Net
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.net
+  - name: .
+  - uid: System.Net.Http
+    name: Http
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.net.http
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Net
+    name: Net
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.net
+  - name: .
+  - uid: System.Net.Http
+    name: Http
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.net.http
+- uid: NuvTools.Security.AspNetCore.Entra.EntraWorkloadTokenHandler.#ctor*
+  commentId: Overload:NuvTools.Security.AspNetCore.Entra.EntraWorkloadTokenHandler.#ctor
+  href: NuvTools.Security.AspNetCore.Entra.EntraWorkloadTokenHandler.html#NuvTools_Security_AspNetCore_Entra_EntraWorkloadTokenHandler__ctor_Azure_Core_TokenCredential_System_String_
+  name: EntraWorkloadTokenHandler
+  nameWithType: EntraWorkloadTokenHandler.EntraWorkloadTokenHandler
+  fullName: NuvTools.Security.AspNetCore.Entra.EntraWorkloadTokenHandler.EntraWorkloadTokenHandler
+  nameWithType.vb: EntraWorkloadTokenHandler.New
+  fullName.vb: NuvTools.Security.AspNetCore.Entra.EntraWorkloadTokenHandler.New
+  name.vb: New
+- uid: Azure.Core.TokenCredential
+  commentId: T:Azure.Core.TokenCredential
+  parent: Azure.Core
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/azure.core.tokencredential
+  name: TokenCredential
+  nameWithType: TokenCredential
+  fullName: Azure.Core.TokenCredential
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: Azure.Core
+  commentId: N:Azure.Core
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/azure
+  name: Azure.Core
+  nameWithType: Azure.Core
+  fullName: Azure.Core
+  spec.csharp:
+  - uid: Azure
+    name: Azure
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/azure
+  - name: .
+  - uid: Azure.Core
+    name: Core
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/azure.core
+  spec.vb:
+  - uid: Azure
+    name: Azure
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/azure
+  - name: .
+  - uid: Azure.Core
+    name: Core
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/azure.core
+- uid: System.ArgumentNullException
+  commentId: T:System.ArgumentNullException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.argumentnullexception
+  name: ArgumentNullException
+  nameWithType: ArgumentNullException
+  fullName: System.ArgumentNullException
+- uid: System.OperationCanceledException
+  commentId: T:System.OperationCanceledException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.operationcanceledexception
+  name: OperationCanceledException
+  nameWithType: OperationCanceledException
+  fullName: System.OperationCanceledException
+- uid: System.Net.Http.DelegatingHandler.SendAsync(System.Net.Http.HttpRequestMessage,System.Threading.CancellationToken)
+  commentId: M:System.Net.Http.DelegatingHandler.SendAsync(System.Net.Http.HttpRequestMessage,System.Threading.CancellationToken)
+  parent: System.Net.Http.DelegatingHandler
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.net.http.delegatinghandler.sendasync
+  name: SendAsync(HttpRequestMessage, CancellationToken)
+  nameWithType: DelegatingHandler.SendAsync(HttpRequestMessage, CancellationToken)
+  fullName: System.Net.Http.DelegatingHandler.SendAsync(System.Net.Http.HttpRequestMessage, System.Threading.CancellationToken)
+  spec.csharp:
+  - uid: System.Net.Http.DelegatingHandler.SendAsync(System.Net.Http.HttpRequestMessage,System.Threading.CancellationToken)
+    name: SendAsync
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.net.http.delegatinghandler.sendasync
+  - name: (
+  - uid: System.Net.Http.HttpRequestMessage
+    name: HttpRequestMessage
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.net.http.httprequestmessage
+  - name: ','
+  - name: " "
+  - uid: System.Threading.CancellationToken
+    name: CancellationToken
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  - name: )
+  spec.vb:
+  - uid: System.Net.Http.DelegatingHandler.SendAsync(System.Net.Http.HttpRequestMessage,System.Threading.CancellationToken)
+    name: SendAsync
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.net.http.delegatinghandler.sendasync
+  - name: (
+  - uid: System.Net.Http.HttpRequestMessage
+    name: HttpRequestMessage
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.net.http.httprequestmessage
+  - name: ','
+  - name: " "
+  - uid: System.Threading.CancellationToken
+    name: CancellationToken
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  - name: )
+- uid: NuvTools.Security.AspNetCore.Entra.EntraWorkloadTokenHandler.SendAsync*
+  commentId: Overload:NuvTools.Security.AspNetCore.Entra.EntraWorkloadTokenHandler.SendAsync
+  href: NuvTools.Security.AspNetCore.Entra.EntraWorkloadTokenHandler.html#NuvTools_Security_AspNetCore_Entra_EntraWorkloadTokenHandler_SendAsync_System_Net_Http_HttpRequestMessage_System_Threading_CancellationToken_
+  name: SendAsync
+  nameWithType: EntraWorkloadTokenHandler.SendAsync
+  fullName: NuvTools.Security.AspNetCore.Entra.EntraWorkloadTokenHandler.SendAsync
+- uid: System.Net.Http.HttpRequestMessage
+  commentId: T:System.Net.Http.HttpRequestMessage
+  parent: System.Net.Http
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.net.http.httprequestmessage
+  name: HttpRequestMessage
+  nameWithType: HttpRequestMessage
+  fullName: System.Net.Http.HttpRequestMessage
+- uid: System.Threading.CancellationToken
+  commentId: T:System.Threading.CancellationToken
+  parent: System.Threading
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  name: CancellationToken
+  nameWithType: CancellationToken
+  fullName: System.Threading.CancellationToken
+- uid: System.Threading.Tasks.Task{System.Net.Http.HttpResponseMessage}
+  commentId: T:System.Threading.Tasks.Task{System.Net.Http.HttpResponseMessage}
+  parent: System.Threading.Tasks
+  definition: System.Threading.Tasks.Task`1
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<HttpResponseMessage>
+  nameWithType: Task<HttpResponseMessage>
+  fullName: System.Threading.Tasks.Task<System.Net.Http.HttpResponseMessage>
+  nameWithType.vb: Task(Of HttpResponseMessage)
+  fullName.vb: System.Threading.Tasks.Task(Of System.Net.Http.HttpResponseMessage)
+  name.vb: Task(Of HttpResponseMessage)
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - uid: System.Net.Http.HttpResponseMessage
+    name: HttpResponseMessage
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.net.http.httpresponsemessage
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Net.Http.HttpResponseMessage
+    name: HttpResponseMessage
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.net.http.httpresponsemessage
+  - name: )
+- uid: System.Threading
+  commentId: N:System.Threading
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Threading
+  nameWithType: System.Threading
+  fullName: System.Threading
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+- uid: System.Threading.Tasks.Task`1
+  commentId: T:System.Threading.Tasks.Task`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<TResult>
+  nameWithType: Task<TResult>
+  fullName: System.Threading.Tasks.Task<TResult>
+  nameWithType.vb: Task(Of TResult)
+  fullName.vb: System.Threading.Tasks.Task(Of TResult)
+  name.vb: Task(Of TResult)
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - name: TResult
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TResult
+  - name: )
+- uid: System.Threading.Tasks
+  commentId: N:System.Threading.Tasks
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Threading.Tasks
+  nameWithType: System.Threading.Tasks
+  fullName: System.Threading.Tasks
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks

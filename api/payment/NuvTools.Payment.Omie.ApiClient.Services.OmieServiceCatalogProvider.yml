@@ -5,10 +5,11 @@ items:
   id: OmieServiceCatalogProvider
   parent: NuvTools.Payment.Omie.ApiClient.Services
   children:
-  - NuvTools.Payment.Omie.ApiClient.Services.OmieServiceCatalogProvider.#ctor(NuvTools.Payment.Omie.ApiClient.Contracts.IOmieApiClient,Microsoft.Extensions.Caching.Memory.IMemoryCache)
+  - NuvTools.Payment.Omie.ApiClient.Services.OmieServiceCatalogProvider.#ctor(NuvTools.Payment.Omie.ApiClient.Contracts.IOmieApiClient,Microsoft.Extensions.Caching.Memory.IMemoryCache,System.TimeProvider)
   - NuvTools.Payment.Omie.ApiClient.Services.OmieServiceCatalogProvider.GetByCodeAsync(System.Boolean,System.Threading.CancellationToken)
   - NuvTools.Payment.Omie.ApiClient.Services.OmieServiceCatalogProvider.GetByServiceCodeAsync(System.Threading.CancellationToken)
   - NuvTools.Payment.Omie.ApiClient.Services.OmieServiceCatalogProvider.GetServiceDetailAsync(System.Int64,System.Threading.CancellationToken)
+  - NuvTools.Payment.Omie.ApiClient.Services.OmieServiceCatalogProvider.GetServiceDetailAsync(System.Int64,System.TimeSpan,System.Threading.CancellationToken)
   langs:
   - csharp
   - vb
@@ -52,16 +53,16 @@ items:
   - System.Object.MemberwiseClone
   - System.Object.ReferenceEquals(System.Object,System.Object)
   - System.Object.ToString
-- uid: NuvTools.Payment.Omie.ApiClient.Services.OmieServiceCatalogProvider.#ctor(NuvTools.Payment.Omie.ApiClient.Contracts.IOmieApiClient,Microsoft.Extensions.Caching.Memory.IMemoryCache)
-  commentId: M:NuvTools.Payment.Omie.ApiClient.Services.OmieServiceCatalogProvider.#ctor(NuvTools.Payment.Omie.ApiClient.Contracts.IOmieApiClient,Microsoft.Extensions.Caching.Memory.IMemoryCache)
-  id: '#ctor(NuvTools.Payment.Omie.ApiClient.Contracts.IOmieApiClient,Microsoft.Extensions.Caching.Memory.IMemoryCache)'
+- uid: NuvTools.Payment.Omie.ApiClient.Services.OmieServiceCatalogProvider.#ctor(NuvTools.Payment.Omie.ApiClient.Contracts.IOmieApiClient,Microsoft.Extensions.Caching.Memory.IMemoryCache,System.TimeProvider)
+  commentId: M:NuvTools.Payment.Omie.ApiClient.Services.OmieServiceCatalogProvider.#ctor(NuvTools.Payment.Omie.ApiClient.Contracts.IOmieApiClient,Microsoft.Extensions.Caching.Memory.IMemoryCache,System.TimeProvider)
+  id: '#ctor(NuvTools.Payment.Omie.ApiClient.Contracts.IOmieApiClient,Microsoft.Extensions.Caching.Memory.IMemoryCache,System.TimeProvider)'
   parent: NuvTools.Payment.Omie.ApiClient.Services.OmieServiceCatalogProvider
   langs:
   - csharp
   - vb
-  name: OmieServiceCatalogProvider(IOmieApiClient, IMemoryCache)
-  nameWithType: OmieServiceCatalogProvider.OmieServiceCatalogProvider(IOmieApiClient, IMemoryCache)
-  fullName: NuvTools.Payment.Omie.ApiClient.Services.OmieServiceCatalogProvider.OmieServiceCatalogProvider(NuvTools.Payment.Omie.ApiClient.Contracts.IOmieApiClient, Microsoft.Extensions.Caching.Memory.IMemoryCache)
+  name: OmieServiceCatalogProvider(IOmieApiClient, IMemoryCache, TimeProvider)
+  nameWithType: OmieServiceCatalogProvider.OmieServiceCatalogProvider(IOmieApiClient, IMemoryCache, TimeProvider)
+  fullName: NuvTools.Payment.Omie.ApiClient.Services.OmieServiceCatalogProvider.OmieServiceCatalogProvider(NuvTools.Payment.Omie.ApiClient.Contracts.IOmieApiClient, Microsoft.Extensions.Caching.Memory.IMemoryCache, System.TimeProvider)
   type: Constructor
   assemblies:
   - NuvTools.Payment.Omie.ApiClient
@@ -87,17 +88,19 @@ items:
     </p>
   example: []
   syntax:
-    content: public OmieServiceCatalogProvider(IOmieApiClient omie, IMemoryCache cache)
+    content: public OmieServiceCatalogProvider(IOmieApiClient omie, IMemoryCache cache, TimeProvider timeProvider)
     parameters:
     - id: omie
       type: NuvTools.Payment.Omie.ApiClient.Contracts.IOmieApiClient
     - id: cache
       type: Microsoft.Extensions.Caching.Memory.IMemoryCache
-    content.vb: Public Sub New(omie As IOmieApiClient, cache As IMemoryCache)
+    - id: timeProvider
+      type: System.TimeProvider
+    content.vb: Public Sub New(omie As IOmieApiClient, cache As IMemoryCache, timeProvider As TimeProvider)
   overload: NuvTools.Payment.Omie.ApiClient.Services.OmieServiceCatalogProvider.#ctor*
-  nameWithType.vb: OmieServiceCatalogProvider.New(IOmieApiClient, IMemoryCache)
-  fullName.vb: NuvTools.Payment.Omie.ApiClient.Services.OmieServiceCatalogProvider.New(NuvTools.Payment.Omie.ApiClient.Contracts.IOmieApiClient, Microsoft.Extensions.Caching.Memory.IMemoryCache)
-  name.vb: New(IOmieApiClient, IMemoryCache)
+  nameWithType.vb: OmieServiceCatalogProvider.New(IOmieApiClient, IMemoryCache, TimeProvider)
+  fullName.vb: NuvTools.Payment.Omie.ApiClient.Services.OmieServiceCatalogProvider.New(NuvTools.Payment.Omie.ApiClient.Contracts.IOmieApiClient, Microsoft.Extensions.Caching.Memory.IMemoryCache, System.TimeProvider)
+  name.vb: New(IOmieApiClient, IMemoryCache, TimeProvider)
 - uid: NuvTools.Payment.Omie.ApiClient.Services.OmieServiceCatalogProvider.GetByCodeAsync(System.Boolean,System.Threading.CancellationToken)
   commentId: M:NuvTools.Payment.Omie.ApiClient.Services.OmieServiceCatalogProvider.GetByCodeAsync(System.Boolean,System.Threading.CancellationToken)
   id: GetByCodeAsync(System.Boolean,System.Threading.CancellationToken)
@@ -148,9 +151,9 @@ items:
   summary: >-
     Full registration of a service (<code>ConsultarCadastroServico</code>) — it carries what the listing does not and
 
-    the service order inclusion requires: LC 116, municipal code and tax classification. Cached per service,
+    the service order inclusion requires: LC 116, municipal code and tax classification. Cached per service for
 
-    because the same two or three services repeat across every client.
+    <xref href="NuvTools.Payment.Omie.ApiClient.Services.OmieServiceCatalogProvider.CacheDuration" data-throw-if-not-resolved="false"></xref>, because the same two or three services repeat across every client.
   example: []
   syntax:
     content: public Task<IResult<OmieServiceDetail>> GetServiceDetailAsync(long serviceCode, CancellationToken cancellationToken)
@@ -166,6 +169,70 @@ items:
   nameWithType.vb: OmieServiceCatalogProvider.GetServiceDetailAsync(Long, CancellationToken)
   fullName.vb: NuvTools.Payment.Omie.ApiClient.Services.OmieServiceCatalogProvider.GetServiceDetailAsync(Long, System.Threading.CancellationToken)
   name.vb: GetServiceDetailAsync(Long, CancellationToken)
+- uid: NuvTools.Payment.Omie.ApiClient.Services.OmieServiceCatalogProvider.GetServiceDetailAsync(System.Int64,System.TimeSpan,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Omie.ApiClient.Services.OmieServiceCatalogProvider.GetServiceDetailAsync(System.Int64,System.TimeSpan,System.Threading.CancellationToken)
+  id: GetServiceDetailAsync(System.Int64,System.TimeSpan,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Omie.ApiClient.Services.OmieServiceCatalogProvider
+  langs:
+  - csharp
+  - vb
+  name: GetServiceDetailAsync(long, TimeSpan, CancellationToken)
+  nameWithType: OmieServiceCatalogProvider.GetServiceDetailAsync(long, TimeSpan, CancellationToken)
+  fullName: NuvTools.Payment.Omie.ApiClient.Services.OmieServiceCatalogProvider.GetServiceDetailAsync(long, System.TimeSpan, System.Threading.CancellationToken)
+  type: Method
+  assemblies:
+  - NuvTools.Payment.Omie.ApiClient
+  namespace: NuvTools.Payment.Omie.ApiClient.Services
+  summary: >-
+    Full registration of a service, re-read from Omie when the cached copy is older than
+
+    <code class="paramref">maxAge</code>. This is the overload for whoever <b>sends</b> the registration back to Omie — a
+
+    service order item carries the tax classification it was given, so a copy read before the user edited the
+
+    service would issue the invoice with the old taxation. A short <code class="paramref">maxAge</code> still lets a batch
+
+    of orders for the same service share one read, which is what keeps Omie from refusing the repeated call as
+
+    redundant consumption.
+
+
+    <p>
+
+    The cache is per process: on a host with several replicas each one keeps its own copy, which is why the
+
+    freshness is decided by age and not by an explicit "clear cache" action — a reload on one replica would not
+
+    reach the replica that issues the order.
+
+    </p>
+
+    <p>
+
+    When the re-read is refused (redundant consumption, Omie unavailable) the stale copy is <b>not</b> returned:
+
+    serving it is exactly the outdated data the caller asked to avoid. The failure carries Omie's message, so a
+
+    throttled call can be told apart and retried after the wait Omie reports.
+
+    </p>
+  example: []
+  syntax:
+    content: public Task<IResult<OmieServiceDetail>> GetServiceDetailAsync(long serviceCode, TimeSpan maxAge, CancellationToken cancellationToken)
+    parameters:
+    - id: serviceCode
+      type: System.Int64
+    - id: maxAge
+      type: System.TimeSpan
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+    return:
+      type: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail}}
+    content.vb: Public Function GetServiceDetailAsync(serviceCode As Long, maxAge As TimeSpan, cancellationToken As CancellationToken) As Task(Of IResult(Of OmieServiceDetail))
+  overload: NuvTools.Payment.Omie.ApiClient.Services.OmieServiceCatalogProvider.GetServiceDetailAsync*
+  nameWithType.vb: OmieServiceCatalogProvider.GetServiceDetailAsync(Long, TimeSpan, CancellationToken)
+  fullName.vb: NuvTools.Payment.Omie.ApiClient.Services.OmieServiceCatalogProvider.GetServiceDetailAsync(Long, System.TimeSpan, System.Threading.CancellationToken)
+  name.vb: GetServiceDetailAsync(Long, TimeSpan, CancellationToken)
 - uid: NuvTools.Payment.Omie.ApiClient.Services.OmieServiceCatalogProvider.GetByServiceCodeAsync(System.Threading.CancellationToken)
   commentId: M:NuvTools.Payment.Omie.ApiClient.Services.OmieServiceCatalogProvider.GetByServiceCodeAsync(System.Threading.CancellationToken)
   id: GetByServiceCodeAsync(System.Threading.CancellationToken)
@@ -474,7 +541,7 @@ references:
   fullName: System
 - uid: NuvTools.Payment.Omie.ApiClient.Services.OmieServiceCatalogProvider.#ctor*
   commentId: Overload:NuvTools.Payment.Omie.ApiClient.Services.OmieServiceCatalogProvider.#ctor
-  href: NuvTools.Payment.Omie.ApiClient.Services.OmieServiceCatalogProvider.html#NuvTools_Payment_Omie_ApiClient_Services_OmieServiceCatalogProvider__ctor_NuvTools_Payment_Omie_ApiClient_Contracts_IOmieApiClient_Microsoft_Extensions_Caching_Memory_IMemoryCache_
+  href: NuvTools.Payment.Omie.ApiClient.Services.OmieServiceCatalogProvider.html#NuvTools_Payment_Omie_ApiClient_Services_OmieServiceCatalogProvider__ctor_NuvTools_Payment_Omie_ApiClient_Contracts_IOmieApiClient_Microsoft_Extensions_Caching_Memory_IMemoryCache_System_TimeProvider_
   name: OmieServiceCatalogProvider
   nameWithType: OmieServiceCatalogProvider.OmieServiceCatalogProvider
   fullName: NuvTools.Payment.Omie.ApiClient.Services.OmieServiceCatalogProvider.OmieServiceCatalogProvider
@@ -496,6 +563,14 @@ references:
   name: IMemoryCache
   nameWithType: IMemoryCache
   fullName: Microsoft.Extensions.Caching.Memory.IMemoryCache
+- uid: System.TimeProvider
+  commentId: T:System.TimeProvider
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.timeprovider
+  name: TimeProvider
+  nameWithType: TimeProvider
+  fullName: System.TimeProvider
 - uid: NuvTools.Payment.Omie.ApiClient.Contracts
   commentId: N:NuvTools.Payment.Omie.ApiClient.Contracts
   name: NuvTools.Payment.Omie.ApiClient.Contracts
@@ -828,6 +903,14 @@ references:
     href: NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.html
   - name: )
   - name: )
+- uid: System.TimeSpan
+  commentId: T:System.TimeSpan
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.timespan
+  name: TimeSpan
+  nameWithType: TimeSpan
+  fullName: System.TimeSpan
 - uid: NuvTools.Payment.Omie.ApiClient.Services.OmieServiceCatalogProvider.GetByServiceCodeAsync*
   commentId: Overload:NuvTools.Payment.Omie.ApiClient.Services.OmieServiceCatalogProvider.GetByServiceCodeAsync
   href: NuvTools.Payment.Omie.ApiClient.Services.OmieServiceCatalogProvider.html#NuvTools_Payment_Omie_ApiClient_Services_OmieServiceCatalogProvider_GetByServiceCodeAsync_System_Threading_CancellationToken_

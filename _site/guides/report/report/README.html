@@ -89,7 +89,7 @@
 
 <p><a href="https://www.nuget.org/packages/NuvTools.Report/"><img src="https://img.shields.io/nuget/v/NuvTools.Report.svg" alt="NuGet"></a>
 <a href="https://github.com/nuvtools/nuvtools-report/blob/main/LICENSE"><img src="https://img.shields.io/github/license/nuvtools/nuvtools-report.svg" alt="License"></a></p>
-<p>A .NET library suite for generating reports in PDF, Excel, and CSV formats, plus reading/importing CSV and fixed-length (positional) files. Build structured table-based reports with styling, company branding, and reflection-based data binding. Targets .NET 8, .NET 9, and .NET 10.</p>
+<p>A .NET library suite for generating reports in PDF, Excel, and CSV formats, plus reading/importing CSV and fixed-length (positional) files. Build structured table-based reports with styling, company branding, and reflection-based data binding. Targets .NET 8, .NET 9, .NET 10, and .NET 11.</p>
 <h2 id="libraries">Libraries</h2>
 <table>
 <thead>
@@ -277,6 +277,20 @@ startup, before the first export:</p>
 <pre><code class="lang-csharp">QuestPDF.Settings.License = QuestPDF.Infrastructure.LicenseType.Community; // or Professional / Enterprise
 </code></pre>
 <p>See <a href="https://www.questpdf.com/license/">QuestPDF licensing</a> for which one applies to you.</p>
+<h3 id="billing-documents">Billing documents</h3>
+<p><code>IBillingDocumentRenderer</code> (in <code>NuvTools.Report.Documents</code>, implemented by <code>NuvTools.Report.Pdf</code> and registered by
+<code>AddPdfReportServices</code>) renders an invoice, a receipt or a
+credit note from a <code>BillingDocumentModel</code>: the issuer and the customer, the lines, the totals, how it
+was paid and the period it bills. The application names the document, translates the fixed words with
+<code>BillingDocumentLabels</code> and picks the culture and the accent colour; the layout is the package's, on as
+many A4 pages as the lines need.</p>
+<pre><code class="lang-csharp">var pdf = renderer.Render(new BillingDocumentModel(
+    &quot;Fatura&quot;, &quot;NUV-2026-000001&quot;, DateTimeOffset.UtcNow,
+    new BillingDocumentParty(&quot;Nuv Tools&quot;, &quot;CNPJ 12.345.678/0001-90&quot;),
+    new BillingDocumentParty(&quot;Acme Ltda&quot;, &quot;CNPJ 11.222.333/0001-81&quot;),
+    &quot;BRL&quot;, [new BillingDocumentLine(&quot;Geography API&quot;, 15.50m)], 15.50m, &quot;pt-BR&quot;));
+</code></pre>
+<p>The QuestPDF license applies here too.</p>
 <h3 id="excel-export">Excel Export</h3>
 <pre><code class="lang-csharp">using NuvTools.Report.Sheet.Excel;
 
@@ -546,7 +560,7 @@ public class FinancialRecord
 <li>No external runtime dependencies (only the base <code>NuvTools.Report</code> package)</li>
 </ul>
 <h2 id="building">Building</h2>
-<p>This solution uses the <code>.slnx</code> (XML-based solution) format.</p>
+<p>This solution uses the <code>.slnx</code> (XML-based solution) format. Building requires the .NET 11 SDK (consuming the packages works on any of .NET 8–11).</p>
 <pre><code class="lang-bash">dotnet build NuvTools.Report.slnx
 dotnet build NuvTools.Report.slnx -c Release
 dotnet test NuvTools.Report.slnx

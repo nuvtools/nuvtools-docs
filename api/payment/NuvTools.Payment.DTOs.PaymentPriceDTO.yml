@@ -1,0 +1,652 @@
+### YamlMime:ManagedReference
+items:
+- uid: NuvTools.Payment.DTOs.PaymentPriceDTO
+  commentId: T:NuvTools.Payment.DTOs.PaymentPriceDTO
+  id: PaymentPriceDTO
+  parent: NuvTools.Payment.DTOs
+  children:
+  - NuvTools.Payment.DTOs.PaymentPriceDTO.#ctor(System.String,System.Nullable{System.Int64},System.String,System.String,System.Nullable{System.Int32})
+  - NuvTools.Payment.DTOs.PaymentPriceDTO.AmountMinor
+  - NuvTools.Payment.DTOs.PaymentPriceDTO.CurrencyCode
+  - NuvTools.Payment.DTOs.PaymentPriceDTO.Interval
+  - NuvTools.Payment.DTOs.PaymentPriceDTO.IntervalCount
+  - NuvTools.Payment.DTOs.PaymentPriceDTO.LookupKey
+  langs:
+  - csharp
+  - vb
+  name: PaymentPriceDTO
+  nameWithType: PaymentPriceDTO
+  fullName: NuvTools.Payment.DTOs.PaymentPriceDTO
+  type: Class
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs
+  summary: One price as the provider holds it.
+  example: []
+  syntax:
+    content: 'public record PaymentPriceDTO : IEquatable<PaymentPriceDTO>'
+    content.vb: Public Class PaymentPriceDTO Implements IEquatable(Of PaymentPriceDTO)
+  inheritance:
+  - System.Object
+  implements:
+  - System.IEquatable{NuvTools.Payment.DTOs.PaymentPriceDTO}
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: NuvTools.Payment.DTOs.PaymentPriceDTO.#ctor(System.String,System.Nullable{System.Int64},System.String,System.String,System.Nullable{System.Int32})
+  commentId: M:NuvTools.Payment.DTOs.PaymentPriceDTO.#ctor(System.String,System.Nullable{System.Int64},System.String,System.String,System.Nullable{System.Int32})
+  id: '#ctor(System.String,System.Nullable{System.Int64},System.String,System.String,System.Nullable{System.Int32})'
+  parent: NuvTools.Payment.DTOs.PaymentPriceDTO
+  langs:
+  - csharp
+  - vb
+  name: PaymentPriceDTO(string, long?, string, string?, int?)
+  nameWithType: PaymentPriceDTO.PaymentPriceDTO(string, long?, string, string?, int?)
+  fullName: NuvTools.Payment.DTOs.PaymentPriceDTO.PaymentPriceDTO(string, long?, string, string?, int?)
+  type: Constructor
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs
+  summary: One price as the provider holds it.
+  example: []
+  syntax:
+    content: public PaymentPriceDTO(string LookupKey, long? AmountMinor, string CurrencyCode, string? Interval, int? IntervalCount)
+    parameters:
+    - id: LookupKey
+      type: System.String
+      description: The lookup key it was found by.
+    - id: AmountMinor
+      type: System.Nullable{System.Int64}
+      description: >-
+        What one unit costs, in the currency's minor units, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> when the price is not
+
+        a fixed amount (tiered or metered), which a caller shows as "on request" rather than as zero.
+    - id: CurrencyCode
+      type: System.String
+      description: ISO 4217, upper case.
+    - id: Interval
+      type: System.String
+      description: >-
+        How often a recurring price charges — <code>month</code>, <code>year</code> — or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> for a
+
+        one-off price.
+    - id: IntervalCount
+      type: System.Nullable{System.Int32}
+      description: How many intervals between charges — 3 with <code>month</code> is quarterly.
+    content.vb: Public Sub New(LookupKey As String, AmountMinor As Long?, CurrencyCode As String, Interval As String, IntervalCount As Integer?)
+  overload: NuvTools.Payment.DTOs.PaymentPriceDTO.#ctor*
+  nameWithType.vb: PaymentPriceDTO.New(String, Long?, String, String, Integer?)
+  fullName.vb: NuvTools.Payment.DTOs.PaymentPriceDTO.New(String, Long?, String, String, Integer?)
+  name.vb: New(String, Long?, String, String, Integer?)
+- uid: NuvTools.Payment.DTOs.PaymentPriceDTO.LookupKey
+  commentId: P:NuvTools.Payment.DTOs.PaymentPriceDTO.LookupKey
+  id: LookupKey
+  parent: NuvTools.Payment.DTOs.PaymentPriceDTO
+  langs:
+  - csharp
+  - vb
+  name: LookupKey
+  nameWithType: PaymentPriceDTO.LookupKey
+  fullName: NuvTools.Payment.DTOs.PaymentPriceDTO.LookupKey
+  type: Property
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs
+  summary: The lookup key it was found by.
+  example: []
+  syntax:
+    content: public string LookupKey { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property LookupKey As String
+  overload: NuvTools.Payment.DTOs.PaymentPriceDTO.LookupKey*
+- uid: NuvTools.Payment.DTOs.PaymentPriceDTO.AmountMinor
+  commentId: P:NuvTools.Payment.DTOs.PaymentPriceDTO.AmountMinor
+  id: AmountMinor
+  parent: NuvTools.Payment.DTOs.PaymentPriceDTO
+  langs:
+  - csharp
+  - vb
+  name: AmountMinor
+  nameWithType: PaymentPriceDTO.AmountMinor
+  fullName: NuvTools.Payment.DTOs.PaymentPriceDTO.AmountMinor
+  type: Property
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs
+  summary: >-
+    What one unit costs, in the currency's minor units, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> when the price is not
+
+    a fixed amount (tiered or metered), which a caller shows as "on request" rather than as zero.
+  example: []
+  syntax:
+    content: public long? AmountMinor { get; init; }
+    parameters: []
+    return:
+      type: System.Nullable{System.Int64}
+    content.vb: Public Property AmountMinor As Long?
+  overload: NuvTools.Payment.DTOs.PaymentPriceDTO.AmountMinor*
+- uid: NuvTools.Payment.DTOs.PaymentPriceDTO.CurrencyCode
+  commentId: P:NuvTools.Payment.DTOs.PaymentPriceDTO.CurrencyCode
+  id: CurrencyCode
+  parent: NuvTools.Payment.DTOs.PaymentPriceDTO
+  langs:
+  - csharp
+  - vb
+  name: CurrencyCode
+  nameWithType: PaymentPriceDTO.CurrencyCode
+  fullName: NuvTools.Payment.DTOs.PaymentPriceDTO.CurrencyCode
+  type: Property
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs
+  summary: ISO 4217, upper case.
+  example: []
+  syntax:
+    content: public string CurrencyCode { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property CurrencyCode As String
+  overload: NuvTools.Payment.DTOs.PaymentPriceDTO.CurrencyCode*
+- uid: NuvTools.Payment.DTOs.PaymentPriceDTO.Interval
+  commentId: P:NuvTools.Payment.DTOs.PaymentPriceDTO.Interval
+  id: Interval
+  parent: NuvTools.Payment.DTOs.PaymentPriceDTO
+  langs:
+  - csharp
+  - vb
+  name: Interval
+  nameWithType: PaymentPriceDTO.Interval
+  fullName: NuvTools.Payment.DTOs.PaymentPriceDTO.Interval
+  type: Property
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs
+  summary: >-
+    How often a recurring price charges — <code>month</code>, <code>year</code> — or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> for a
+
+    one-off price.
+  example: []
+  syntax:
+    content: public string? Interval { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property Interval As String
+  overload: NuvTools.Payment.DTOs.PaymentPriceDTO.Interval*
+- uid: NuvTools.Payment.DTOs.PaymentPriceDTO.IntervalCount
+  commentId: P:NuvTools.Payment.DTOs.PaymentPriceDTO.IntervalCount
+  id: IntervalCount
+  parent: NuvTools.Payment.DTOs.PaymentPriceDTO
+  langs:
+  - csharp
+  - vb
+  name: IntervalCount
+  nameWithType: PaymentPriceDTO.IntervalCount
+  fullName: NuvTools.Payment.DTOs.PaymentPriceDTO.IntervalCount
+  type: Property
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs
+  summary: How many intervals between charges — 3 with <code>month</code> is quarterly.
+  example: []
+  syntax:
+    content: public int? IntervalCount { get; init; }
+    parameters: []
+    return:
+      type: System.Nullable{System.Int32}
+    content.vb: Public Property IntervalCount As Integer?
+  overload: NuvTools.Payment.DTOs.PaymentPriceDTO.IntervalCount*
+references:
+- uid: NuvTools.Payment.DTOs
+  commentId: N:NuvTools.Payment.DTOs
+  name: NuvTools.Payment.DTOs
+  nameWithType: NuvTools.Payment.DTOs
+  fullName: NuvTools.Payment.DTOs
+  spec.csharp:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Payment
+    name: Payment
+  - name: .
+  - uid: NuvTools.Payment.DTOs
+    name: DTOs
+  spec.vb:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Payment
+    name: Payment
+  - name: .
+  - uid: NuvTools.Payment.DTOs
+    name: DTOs
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.IEquatable{NuvTools.Payment.DTOs.PaymentPriceDTO}
+  commentId: T:System.IEquatable{NuvTools.Payment.DTOs.PaymentPriceDTO}
+  parent: System
+  definition: System.IEquatable`1
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<PaymentPriceDTO>
+  nameWithType: IEquatable<PaymentPriceDTO>
+  fullName: System.IEquatable<NuvTools.Payment.DTOs.PaymentPriceDTO>
+  nameWithType.vb: IEquatable(Of PaymentPriceDTO)
+  fullName.vb: System.IEquatable(Of NuvTools.Payment.DTOs.PaymentPriceDTO)
+  name.vb: IEquatable(Of PaymentPriceDTO)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - uid: NuvTools.Payment.DTOs.PaymentPriceDTO
+    name: PaymentPriceDTO
+    href: NuvTools.Payment.DTOs.PaymentPriceDTO.html
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: NuvTools.Payment.DTOs.PaymentPriceDTO
+    name: PaymentPriceDTO
+    href: NuvTools.Payment.DTOs.PaymentPriceDTO.html
+  - name: )
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.IEquatable`1
+  commentId: T:System.IEquatable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<T>
+  nameWithType: IEquatable<T>
+  fullName: System.IEquatable<T>
+  nameWithType.vb: IEquatable(Of T)
+  fullName.vb: System.IEquatable(Of T)
+  name.vb: IEquatable(Of T)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: NuvTools.Payment.DTOs.PaymentPriceDTO.#ctor*
+  commentId: Overload:NuvTools.Payment.DTOs.PaymentPriceDTO.#ctor
+  href: NuvTools.Payment.DTOs.PaymentPriceDTO.html#NuvTools_Payment_DTOs_PaymentPriceDTO__ctor_System_String_System_Nullable_System_Int64__System_String_System_String_System_Nullable_System_Int32__
+  name: PaymentPriceDTO
+  nameWithType: PaymentPriceDTO.PaymentPriceDTO
+  fullName: NuvTools.Payment.DTOs.PaymentPriceDTO.PaymentPriceDTO
+  nameWithType.vb: PaymentPriceDTO.New
+  fullName.vb: NuvTools.Payment.DTOs.PaymentPriceDTO.New
+  name.vb: New
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: System.Nullable{System.Int64}
+  commentId: T:System.Nullable{System.Int64}
+  parent: System
+  definition: System.Nullable`1
+  href: https://learn.microsoft.com/dotnet/api/system.int64
+  name: long?
+  nameWithType: long?
+  fullName: long?
+  nameWithType.vb: Long?
+  fullName.vb: Long?
+  name.vb: Long?
+  spec.csharp:
+  - uid: System.Int64
+    name: long
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int64
+  - name: '?'
+  spec.vb:
+  - uid: System.Int64
+    name: Long
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int64
+  - name: '?'
+- uid: System.Nullable{System.Int32}
+  commentId: T:System.Nullable{System.Int32}
+  parent: System
+  definition: System.Nullable`1
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int?
+  nameWithType: int?
+  fullName: int?
+  nameWithType.vb: Integer?
+  fullName.vb: Integer?
+  name.vb: Integer?
+  spec.csharp:
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: '?'
+  spec.vb:
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: '?'
+- uid: System.Nullable`1
+  commentId: T:System.Nullable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  name: Nullable<T>
+  nameWithType: Nullable<T>
+  fullName: System.Nullable<T>
+  nameWithType.vb: Nullable(Of T)
+  fullName.vb: System.Nullable(Of T)
+  name.vb: Nullable(Of T)
+  spec.csharp:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: NuvTools.Payment.DTOs.PaymentPriceDTO.LookupKey*
+  commentId: Overload:NuvTools.Payment.DTOs.PaymentPriceDTO.LookupKey
+  href: NuvTools.Payment.DTOs.PaymentPriceDTO.html#NuvTools_Payment_DTOs_PaymentPriceDTO_LookupKey
+  name: LookupKey
+  nameWithType: PaymentPriceDTO.LookupKey
+  fullName: NuvTools.Payment.DTOs.PaymentPriceDTO.LookupKey
+- uid: NuvTools.Payment.DTOs.PaymentPriceDTO.AmountMinor*
+  commentId: Overload:NuvTools.Payment.DTOs.PaymentPriceDTO.AmountMinor
+  href: NuvTools.Payment.DTOs.PaymentPriceDTO.html#NuvTools_Payment_DTOs_PaymentPriceDTO_AmountMinor
+  name: AmountMinor
+  nameWithType: PaymentPriceDTO.AmountMinor
+  fullName: NuvTools.Payment.DTOs.PaymentPriceDTO.AmountMinor
+- uid: NuvTools.Payment.DTOs.PaymentPriceDTO.CurrencyCode*
+  commentId: Overload:NuvTools.Payment.DTOs.PaymentPriceDTO.CurrencyCode
+  href: NuvTools.Payment.DTOs.PaymentPriceDTO.html#NuvTools_Payment_DTOs_PaymentPriceDTO_CurrencyCode
+  name: CurrencyCode
+  nameWithType: PaymentPriceDTO.CurrencyCode
+  fullName: NuvTools.Payment.DTOs.PaymentPriceDTO.CurrencyCode
+- uid: NuvTools.Payment.DTOs.PaymentPriceDTO.Interval*
+  commentId: Overload:NuvTools.Payment.DTOs.PaymentPriceDTO.Interval
+  href: NuvTools.Payment.DTOs.PaymentPriceDTO.html#NuvTools_Payment_DTOs_PaymentPriceDTO_Interval
+  name: Interval
+  nameWithType: PaymentPriceDTO.Interval
+  fullName: NuvTools.Payment.DTOs.PaymentPriceDTO.Interval
+- uid: NuvTools.Payment.DTOs.PaymentPriceDTO.IntervalCount*
+  commentId: Overload:NuvTools.Payment.DTOs.PaymentPriceDTO.IntervalCount
+  href: NuvTools.Payment.DTOs.PaymentPriceDTO.html#NuvTools_Payment_DTOs_PaymentPriceDTO_IntervalCount
+  name: IntervalCount
+  nameWithType: PaymentPriceDTO.IntervalCount
+  fullName: NuvTools.Payment.DTOs.PaymentPriceDTO.IntervalCount

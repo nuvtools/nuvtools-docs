@@ -20,8 +20,17 @@ items:
   - uid: NuvTools.Payment.Contracts.IPaymentCustomerClient
     name: IPaymentCustomerClient
     type: Interface
+  - uid: NuvTools.Payment.Contracts.IPaymentInvoiceClient
+    name: IPaymentInvoiceClient
+    type: Interface
+  - uid: NuvTools.Payment.Contracts.IPaymentPriceClient
+    name: IPaymentPriceClient
+    type: Interface
   - uid: NuvTools.Payment.Contracts.IPaymentRefundClient
     name: IPaymentRefundClient
+    type: Interface
+  - uid: NuvTools.Payment.Contracts.IPaymentSubscriptionClient
+    name: IPaymentSubscriptionClient
     type: Interface
   - uid: NuvTools.Payment.Contracts.IPaymentWebhookVerifier
     name: IPaymentWebhookVerifier
@@ -33,11 +42,38 @@ items:
   - uid: NuvTools.Payment.DTOs.PayeeAccountDTO
     name: PayeeAccountDTO
     type: Class
+  - uid: NuvTools.Payment.DTOs.PayeePayoutDestinationDTO
+    name: PayeePayoutDestinationDTO
+    type: Class
+  - uid: NuvTools.Payment.DTOs.PayeePersonDTO
+    name: PayeePersonDTO
+    type: Class
+  - uid: NuvTools.Payment.DTOs.PayeeRequirementErrorDTO
+    name: PayeeRequirementErrorDTO
+    type: Class
+  - uid: NuvTools.Payment.DTOs.PayeeRequirementsDTO
+    name: PayeeRequirementsDTO
+    type: Class
+  - uid: NuvTools.Payment.DTOs.PaymentCreditNoteDTO
+    name: PaymentCreditNoteDTO
+    type: Class
   - uid: NuvTools.Payment.DTOs.PaymentDTO
     name: PaymentDTO
     type: Class
+  - uid: NuvTools.Payment.DTOs.PaymentDocumentDTO
+    name: PaymentDocumentDTO
+    type: Class
   - uid: NuvTools.Payment.DTOs.PaymentEventDTO
     name: PaymentEventDTO
+    type: Class
+  - uid: NuvTools.Payment.DTOs.PaymentInvoiceDTO
+    name: PaymentInvoiceDTO
+    type: Class
+  - uid: NuvTools.Payment.DTOs.PaymentInvoiceLineDTO
+    name: PaymentInvoiceLineDTO
+    type: Class
+  - uid: NuvTools.Payment.DTOs.PaymentInvoicePageDTO
+    name: PaymentInvoicePageDTO
     type: Class
   - uid: NuvTools.Payment.DTOs.PaymentMethodDTO
     name: PaymentMethodDTO
@@ -45,8 +81,20 @@ items:
   - uid: NuvTools.Payment.DTOs.PaymentMethodIntentDTO
     name: PaymentMethodIntentDTO
     type: Class
+  - uid: NuvTools.Payment.DTOs.PaymentPriceDTO
+    name: PaymentPriceDTO
+    type: Class
   - uid: NuvTools.Payment.DTOs.PaymentRefundDTO
     name: PaymentRefundDTO
+    type: Class
+  - uid: NuvTools.Payment.DTOs.PaymentSubscriptionDTO
+    name: PaymentSubscriptionDTO
+    type: Class
+  - uid: NuvTools.Payment.DTOs.PaymentSubscriptionItemDTO
+    name: PaymentSubscriptionItemDTO
+    type: Class
+  - uid: NuvTools.Payment.DTOs.PaymentSubscriptionStartDTO
+    name: PaymentSubscriptionStartDTO
     type: Class
   - uid: NuvTools.Payment.DTOs.PaymentTransferDTO
     name: PaymentTransferDTO
@@ -58,8 +106,32 @@ items:
   - uid: NuvTools.Payment.DTOs.Requests.HostedPaymentMethodPageRequest
     name: HostedPaymentMethodPageRequest
     type: Class
+  - uid: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest
+    name: PayeeAccountRequest
+    type: Class
+  - uid: NuvTools.Payment.DTOs.Requests.PayeeAccountUpdateRequest
+    name: PayeeAccountUpdateRequest
+    type: Class
+  - uid: NuvTools.Payment.DTOs.Requests.PayeeBusinessProfile
+    name: PayeeBusinessProfile
+    type: Class
+  - uid: NuvTools.Payment.DTOs.Requests.PayeeCompany
+    name: PayeeCompany
+    type: Class
+  - uid: NuvTools.Payment.DTOs.Requests.PayeeIndividual
+    name: PayeeIndividual
+    type: Class
   - uid: NuvTools.Payment.DTOs.Requests.PaymentChargeRequest
     name: PaymentChargeRequest
+    type: Class
+  - uid: NuvTools.Payment.DTOs.Requests.PaymentCreditNoteRequest
+    name: PaymentCreditNoteRequest
+    type: Class
+  - uid: NuvTools.Payment.DTOs.Requests.PaymentInvoiceLineRequest
+    name: PaymentInvoiceLineRequest
+    type: Class
+  - uid: NuvTools.Payment.DTOs.Requests.PaymentInvoiceRequest
+    name: PaymentInvoiceRequest
     type: Class
   - uid: NuvTools.Payment.DTOs.Requests.PaymentRefundRequest
     name: PaymentRefundRequest
@@ -67,15 +139,33 @@ items:
   - uid: NuvTools.Payment.DTOs.Requests.PaymentTransferRequest
     name: PaymentTransferRequest
     type: Class
+  - uid: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest
+    name: SubscriptionCheckoutRequest
+    type: Class
+  - uid: NuvTools.Payment.DTOs.Requests.SubscriptionRequest
+    name: SubscriptionRequest
+    type: Class
 - uid: NuvTools.Payment.Enumerations
   name: NuvTools.Payment.Enumerations
   type: Namespace
   items:
+  - uid: NuvTools.Payment.Enumerations.PayeeBusinessType
+    name: PayeeBusinessType
+    type: Enum
+  - uid: NuvTools.Payment.Enumerations.PaymentCheckoutType
+    name: PaymentCheckoutType
+    type: Enum
   - uid: NuvTools.Payment.Enumerations.PaymentEventType
     name: PaymentEventType
     type: Enum
+  - uid: NuvTools.Payment.Enumerations.PaymentInvoiceStatusType
+    name: PaymentInvoiceStatusType
+    type: Enum
   - uid: NuvTools.Payment.Enumerations.PaymentStatusType
     name: PaymentStatusType
+    type: Enum
+  - uid: NuvTools.Payment.Enumerations.PaymentSubscriptionStatusType
+    name: PaymentSubscriptionStatusType
     type: Enum
   - uid: NuvTools.Payment.Enumerations.PaymentWebhookEndpointType
     name: PaymentWebhookEndpointType
@@ -338,8 +428,17 @@ items:
   - uid: NuvTools.Payment.Stripe.ApiClient.Services.StripeCustomerApiClient
     name: StripeCustomerApiClient
     type: Class
+  - uid: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient
+    name: StripeInvoiceApiClient
+    type: Class
+  - uid: NuvTools.Payment.Stripe.ApiClient.Services.StripePriceApiClient
+    name: StripePriceApiClient
+    type: Class
   - uid: NuvTools.Payment.Stripe.ApiClient.Services.StripeRefundApiClient
     name: StripeRefundApiClient
+    type: Class
+  - uid: NuvTools.Payment.Stripe.ApiClient.Services.StripeSubscriptionApiClient
+    name: StripeSubscriptionApiClient
     type: Class
   - uid: NuvTools.Payment.Stripe.ApiClient.Services.StripeWebhookVerifier
     name: StripeWebhookVerifier

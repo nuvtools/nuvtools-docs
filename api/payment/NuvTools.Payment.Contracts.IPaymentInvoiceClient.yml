@@ -1,0 +1,777 @@
+### YamlMime:ManagedReference
+items:
+- uid: NuvTools.Payment.Contracts.IPaymentInvoiceClient
+  commentId: T:NuvTools.Payment.Contracts.IPaymentInvoiceClient
+  id: IPaymentInvoiceClient
+  parent: NuvTools.Payment.Contracts
+  children:
+  - NuvTools.Payment.Contracts.IPaymentInvoiceClient.CreateCreditNoteAsync(NuvTools.Payment.DTOs.Requests.PaymentCreditNoteRequest,System.Threading.CancellationToken)
+  - NuvTools.Payment.Contracts.IPaymentInvoiceClient.CreateInvoiceAsync(NuvTools.Payment.DTOs.Requests.PaymentInvoiceRequest,System.Threading.CancellationToken)
+  - NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetCreditNoteAsync(System.String,System.Threading.CancellationToken)
+  - NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetCreditNotePdfAsync(System.String,System.Threading.CancellationToken)
+  - NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetInvoiceAsync(System.String,System.Threading.CancellationToken)
+  - NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetInvoicePdfAsync(System.String,System.Threading.CancellationToken)
+  - NuvTools.Payment.Contracts.IPaymentInvoiceClient.ListInvoicesAsync(System.String,System.String,System.Int32,System.Threading.CancellationToken)
+  - NuvTools.Payment.Contracts.IPaymentInvoiceClient.PayInvoiceAsync(System.String,System.Threading.CancellationToken)
+  langs:
+  - csharp
+  - vb
+  name: IPaymentInvoiceClient
+  nameWithType: IPaymentInvoiceClient
+  fullName: NuvTools.Payment.Contracts.IPaymentInvoiceClient
+  type: Interface
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.Contracts
+  summary: >-
+    Invoices kept by the provider: the ones its subscriptions issue, and the ones the caller issues for
+
+    what it measured itself. Listing them, serving their PDF, paying one again, and crediting one back.
+  remarks: >-
+    The provider numbers, renders, charges and retries the invoice. A caller keeps a copy of what it
+
+    lists and refreshes it from <xref href="NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetInvoiceAsync(System.String%2cSystem.Threading.CancellationToken)" data-throw-if-not-resolved="false"></xref> when an event about it arrives.
+  example: []
+  syntax:
+    content: public interface IPaymentInvoiceClient
+    content.vb: Public Interface IPaymentInvoiceClient
+  derivedClasses:
+  - NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient
+- uid: NuvTools.Payment.Contracts.IPaymentInvoiceClient.CreateInvoiceAsync(NuvTools.Payment.DTOs.Requests.PaymentInvoiceRequest,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Contracts.IPaymentInvoiceClient.CreateInvoiceAsync(NuvTools.Payment.DTOs.Requests.PaymentInvoiceRequest,System.Threading.CancellationToken)
+  id: CreateInvoiceAsync(NuvTools.Payment.DTOs.Requests.PaymentInvoiceRequest,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Contracts.IPaymentInvoiceClient
+  langs:
+  - csharp
+  - vb
+  name: CreateInvoiceAsync(PaymentInvoiceRequest, CancellationToken)
+  nameWithType: IPaymentInvoiceClient.CreateInvoiceAsync(PaymentInvoiceRequest, CancellationToken)
+  fullName: NuvTools.Payment.Contracts.IPaymentInvoiceClient.CreateInvoiceAsync(NuvTools.Payment.DTOs.Requests.PaymentInvoiceRequest, System.Threading.CancellationToken)
+  type: Method
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.Contracts
+  summary: >-
+    Issues an invoice with the caller's lines and, unless asked otherwise, has the provider charge the
+
+    customer's default payment method for it straight away.
+  remarks: >-
+    The charge's outcome arrives by webhook. The invoice returned is as it stood once issued — open,
+
+    usually, with its first charge on its way.
+  example: []
+  syntax:
+    content: Task<IResult<PaymentInvoiceDTO>> CreateInvoiceAsync(PaymentInvoiceRequest request, CancellationToken cancellationToken = default)
+    parameters:
+    - id: request
+      type: NuvTools.Payment.DTOs.Requests.PaymentInvoiceRequest
+      description: Who owes it, for what, and the key that makes a repeat harmless.
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+      description: Cancels the call.
+    return:
+      type: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{NuvTools.Payment.DTOs.PaymentInvoiceDTO}}
+    content.vb: Function CreateInvoiceAsync(request As PaymentInvoiceRequest, cancellationToken As CancellationToken = Nothing) As Task(Of IResult(Of PaymentInvoiceDTO))
+  overload: NuvTools.Payment.Contracts.IPaymentInvoiceClient.CreateInvoiceAsync*
+- uid: NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetInvoiceAsync(System.String,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetInvoiceAsync(System.String,System.Threading.CancellationToken)
+  id: GetInvoiceAsync(System.String,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Contracts.IPaymentInvoiceClient
+  langs:
+  - csharp
+  - vb
+  name: GetInvoiceAsync(string, CancellationToken)
+  nameWithType: IPaymentInvoiceClient.GetInvoiceAsync(string, CancellationToken)
+  fullName: NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetInvoiceAsync(string, System.Threading.CancellationToken)
+  type: Method
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.Contracts
+  summary: An invoice as the provider holds it now.
+  example: []
+  syntax:
+    content: Task<IResult<PaymentInvoiceDTO>> GetInvoiceAsync(string invoiceId, CancellationToken cancellationToken = default)
+    parameters:
+    - id: invoiceId
+      type: System.String
+      description: The provider's identifier for it.
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+      description: Cancels the call.
+    return:
+      type: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{NuvTools.Payment.DTOs.PaymentInvoiceDTO}}
+    content.vb: Function GetInvoiceAsync(invoiceId As String, cancellationToken As CancellationToken = Nothing) As Task(Of IResult(Of PaymentInvoiceDTO))
+  overload: NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetInvoiceAsync*
+  nameWithType.vb: IPaymentInvoiceClient.GetInvoiceAsync(String, CancellationToken)
+  fullName.vb: NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetInvoiceAsync(String, System.Threading.CancellationToken)
+  name.vb: GetInvoiceAsync(String, CancellationToken)
+- uid: NuvTools.Payment.Contracts.IPaymentInvoiceClient.ListInvoicesAsync(System.String,System.String,System.Int32,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Contracts.IPaymentInvoiceClient.ListInvoicesAsync(System.String,System.String,System.Int32,System.Threading.CancellationToken)
+  id: ListInvoicesAsync(System.String,System.String,System.Int32,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Contracts.IPaymentInvoiceClient
+  langs:
+  - csharp
+  - vb
+  name: ListInvoicesAsync(string, string?, int, CancellationToken)
+  nameWithType: IPaymentInvoiceClient.ListInvoicesAsync(string, string?, int, CancellationToken)
+  fullName: NuvTools.Payment.Contracts.IPaymentInvoiceClient.ListInvoicesAsync(string, string?, int, System.Threading.CancellationToken)
+  type: Method
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.Contracts
+  summary: A customer's invoices, newest first, drafts left out.
+  example: []
+  syntax:
+    content: Task<IResult<PaymentInvoicePageDTO>> ListInvoicesAsync(string customerId, string? startingAfter = null, int limit = 20, CancellationToken cancellationToken = default)
+    parameters:
+    - id: customerId
+      type: System.String
+      description: Whose invoices.
+    - id: startingAfter
+      type: System.String
+      description: The last invoice of the previous page, to read the next.
+    - id: limit
+      type: System.Int32
+      description: How many, 1 to 100.
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+      description: Cancels the call.
+    return:
+      type: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{NuvTools.Payment.DTOs.PaymentInvoicePageDTO}}
+    content.vb: Function ListInvoicesAsync(customerId As String, startingAfter As String = Nothing, limit As Integer = 20, cancellationToken As CancellationToken = Nothing) As Task(Of IResult(Of PaymentInvoicePageDTO))
+  overload: NuvTools.Payment.Contracts.IPaymentInvoiceClient.ListInvoicesAsync*
+  nameWithType.vb: IPaymentInvoiceClient.ListInvoicesAsync(String, String, Integer, CancellationToken)
+  fullName.vb: NuvTools.Payment.Contracts.IPaymentInvoiceClient.ListInvoicesAsync(String, String, Integer, System.Threading.CancellationToken)
+  name.vb: ListInvoicesAsync(String, String, Integer, CancellationToken)
+- uid: NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetInvoicePdfAsync(System.String,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetInvoicePdfAsync(System.String,System.Threading.CancellationToken)
+  id: GetInvoicePdfAsync(System.String,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Contracts.IPaymentInvoiceClient
+  langs:
+  - csharp
+  - vb
+  name: GetInvoicePdfAsync(string, CancellationToken)
+  nameWithType: IPaymentInvoiceClient.GetInvoicePdfAsync(string, CancellationToken)
+  fullName: NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetInvoicePdfAsync(string, System.Threading.CancellationToken)
+  type: Method
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.Contracts
+  summary: The invoice's PDF, fetched by the server so the provider's link never reaches a browser.
+  example: []
+  syntax:
+    content: Task<IResult<PaymentDocumentDTO>> GetInvoicePdfAsync(string invoiceId, CancellationToken cancellationToken = default)
+    parameters:
+    - id: invoiceId
+      type: System.String
+      description: The provider's identifier for it.
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+      description: Cancels the call.
+    return:
+      type: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{NuvTools.Payment.DTOs.PaymentDocumentDTO}}
+    content.vb: Function GetInvoicePdfAsync(invoiceId As String, cancellationToken As CancellationToken = Nothing) As Task(Of IResult(Of PaymentDocumentDTO))
+  overload: NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetInvoicePdfAsync*
+  nameWithType.vb: IPaymentInvoiceClient.GetInvoicePdfAsync(String, CancellationToken)
+  fullName.vb: NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetInvoicePdfAsync(String, System.Threading.CancellationToken)
+  name.vb: GetInvoicePdfAsync(String, CancellationToken)
+- uid: NuvTools.Payment.Contracts.IPaymentInvoiceClient.PayInvoiceAsync(System.String,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Contracts.IPaymentInvoiceClient.PayInvoiceAsync(System.String,System.Threading.CancellationToken)
+  id: PayInvoiceAsync(System.String,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Contracts.IPaymentInvoiceClient
+  langs:
+  - csharp
+  - vb
+  name: PayInvoiceAsync(string, CancellationToken)
+  nameWithType: IPaymentInvoiceClient.PayInvoiceAsync(string, CancellationToken)
+  fullName: NuvTools.Payment.Contracts.IPaymentInvoiceClient.PayInvoiceAsync(string, System.Threading.CancellationToken)
+  type: Method
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.Contracts
+  summary: Charges an open invoice again, from the customer's default payment method now.
+  remarks: For after the customer replaced a card that was refused.
+  example: []
+  syntax:
+    content: Task<IResult<PaymentInvoiceDTO>> PayInvoiceAsync(string invoiceId, CancellationToken cancellationToken = default)
+    parameters:
+    - id: invoiceId
+      type: System.String
+      description: The provider's identifier for it.
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+      description: Cancels the call.
+    return:
+      type: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{NuvTools.Payment.DTOs.PaymentInvoiceDTO}}
+    content.vb: Function PayInvoiceAsync(invoiceId As String, cancellationToken As CancellationToken = Nothing) As Task(Of IResult(Of PaymentInvoiceDTO))
+  overload: NuvTools.Payment.Contracts.IPaymentInvoiceClient.PayInvoiceAsync*
+  nameWithType.vb: IPaymentInvoiceClient.PayInvoiceAsync(String, CancellationToken)
+  fullName.vb: NuvTools.Payment.Contracts.IPaymentInvoiceClient.PayInvoiceAsync(String, System.Threading.CancellationToken)
+  name.vb: PayInvoiceAsync(String, CancellationToken)
+- uid: NuvTools.Payment.Contracts.IPaymentInvoiceClient.CreateCreditNoteAsync(NuvTools.Payment.DTOs.Requests.PaymentCreditNoteRequest,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Contracts.IPaymentInvoiceClient.CreateCreditNoteAsync(NuvTools.Payment.DTOs.Requests.PaymentCreditNoteRequest,System.Threading.CancellationToken)
+  id: CreateCreditNoteAsync(NuvTools.Payment.DTOs.Requests.PaymentCreditNoteRequest,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Contracts.IPaymentInvoiceClient
+  langs:
+  - csharp
+  - vb
+  name: CreateCreditNoteAsync(PaymentCreditNoteRequest, CancellationToken)
+  nameWithType: IPaymentInvoiceClient.CreateCreditNoteAsync(PaymentCreditNoteRequest, CancellationToken)
+  fullName: NuvTools.Payment.Contracts.IPaymentInvoiceClient.CreateCreditNoteAsync(NuvTools.Payment.DTOs.Requests.PaymentCreditNoteRequest, System.Threading.CancellationToken)
+  type: Method
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.Contracts
+  summary: 'Gives back part or all of a paid invoice: a credit note, with the money refunded to the card.'
+  example: []
+  syntax:
+    content: Task<IResult<PaymentCreditNoteDTO>> CreateCreditNoteAsync(PaymentCreditNoteRequest request, CancellationToken cancellationToken = default)
+    parameters:
+    - id: request
+      type: NuvTools.Payment.DTOs.Requests.PaymentCreditNoteRequest
+      description: Which invoice, how much, and the key that makes a repeat harmless.
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+      description: Cancels the call.
+    return:
+      type: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{NuvTools.Payment.DTOs.PaymentCreditNoteDTO}}
+    content.vb: Function CreateCreditNoteAsync(request As PaymentCreditNoteRequest, cancellationToken As CancellationToken = Nothing) As Task(Of IResult(Of PaymentCreditNoteDTO))
+  overload: NuvTools.Payment.Contracts.IPaymentInvoiceClient.CreateCreditNoteAsync*
+- uid: NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetCreditNoteAsync(System.String,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetCreditNoteAsync(System.String,System.Threading.CancellationToken)
+  id: GetCreditNoteAsync(System.String,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Contracts.IPaymentInvoiceClient
+  langs:
+  - csharp
+  - vb
+  name: GetCreditNoteAsync(string, CancellationToken)
+  nameWithType: IPaymentInvoiceClient.GetCreditNoteAsync(string, CancellationToken)
+  fullName: NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetCreditNoteAsync(string, System.Threading.CancellationToken)
+  type: Method
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.Contracts
+  summary: A credit note as the provider holds it now.
+  example: []
+  syntax:
+    content: Task<IResult<PaymentCreditNoteDTO>> GetCreditNoteAsync(string creditNoteId, CancellationToken cancellationToken = default)
+    parameters:
+    - id: creditNoteId
+      type: System.String
+      description: The provider's identifier for it.
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+      description: Cancels the call.
+    return:
+      type: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{NuvTools.Payment.DTOs.PaymentCreditNoteDTO}}
+    content.vb: Function GetCreditNoteAsync(creditNoteId As String, cancellationToken As CancellationToken = Nothing) As Task(Of IResult(Of PaymentCreditNoteDTO))
+  overload: NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetCreditNoteAsync*
+  nameWithType.vb: IPaymentInvoiceClient.GetCreditNoteAsync(String, CancellationToken)
+  fullName.vb: NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetCreditNoteAsync(String, System.Threading.CancellationToken)
+  name.vb: GetCreditNoteAsync(String, CancellationToken)
+- uid: NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetCreditNotePdfAsync(System.String,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetCreditNotePdfAsync(System.String,System.Threading.CancellationToken)
+  id: GetCreditNotePdfAsync(System.String,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Contracts.IPaymentInvoiceClient
+  langs:
+  - csharp
+  - vb
+  name: GetCreditNotePdfAsync(string, CancellationToken)
+  nameWithType: IPaymentInvoiceClient.GetCreditNotePdfAsync(string, CancellationToken)
+  fullName: NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetCreditNotePdfAsync(string, System.Threading.CancellationToken)
+  type: Method
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.Contracts
+  summary: The credit note's PDF, fetched by the server.
+  example: []
+  syntax:
+    content: Task<IResult<PaymentDocumentDTO>> GetCreditNotePdfAsync(string creditNoteId, CancellationToken cancellationToken = default)
+    parameters:
+    - id: creditNoteId
+      type: System.String
+      description: The provider's identifier for it.
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+      description: Cancels the call.
+    return:
+      type: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{NuvTools.Payment.DTOs.PaymentDocumentDTO}}
+    content.vb: Function GetCreditNotePdfAsync(creditNoteId As String, cancellationToken As CancellationToken = Nothing) As Task(Of IResult(Of PaymentDocumentDTO))
+  overload: NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetCreditNotePdfAsync*
+  nameWithType.vb: IPaymentInvoiceClient.GetCreditNotePdfAsync(String, CancellationToken)
+  fullName.vb: NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetCreditNotePdfAsync(String, System.Threading.CancellationToken)
+  name.vb: GetCreditNotePdfAsync(String, CancellationToken)
+references:
+- uid: NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetInvoiceAsync(System.String,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetInvoiceAsync(System.String,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Contracts.IPaymentInvoiceClient
+  isExternal: true
+  href: NuvTools.Payment.Contracts.IPaymentInvoiceClient.html#NuvTools_Payment_Contracts_IPaymentInvoiceClient_GetInvoiceAsync_System_String_System_Threading_CancellationToken_
+  name: GetInvoiceAsync(string, CancellationToken)
+  nameWithType: IPaymentInvoiceClient.GetInvoiceAsync(string, CancellationToken)
+  fullName: NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetInvoiceAsync(string, System.Threading.CancellationToken)
+  nameWithType.vb: IPaymentInvoiceClient.GetInvoiceAsync(String, CancellationToken)
+  fullName.vb: NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetInvoiceAsync(String, System.Threading.CancellationToken)
+  name.vb: GetInvoiceAsync(String, CancellationToken)
+  spec.csharp:
+  - uid: NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetInvoiceAsync(System.String,System.Threading.CancellationToken)
+    name: GetInvoiceAsync
+    href: NuvTools.Payment.Contracts.IPaymentInvoiceClient.html#NuvTools_Payment_Contracts_IPaymentInvoiceClient_GetInvoiceAsync_System_String_System_Threading_CancellationToken_
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Threading.CancellationToken
+    name: CancellationToken
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  - name: )
+  spec.vb:
+  - uid: NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetInvoiceAsync(System.String,System.Threading.CancellationToken)
+    name: GetInvoiceAsync
+    href: NuvTools.Payment.Contracts.IPaymentInvoiceClient.html#NuvTools_Payment_Contracts_IPaymentInvoiceClient_GetInvoiceAsync_System_String_System_Threading_CancellationToken_
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Threading.CancellationToken
+    name: CancellationToken
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  - name: )
+- uid: NuvTools.Payment.Contracts
+  commentId: N:NuvTools.Payment.Contracts
+  name: NuvTools.Payment.Contracts
+  nameWithType: NuvTools.Payment.Contracts
+  fullName: NuvTools.Payment.Contracts
+  spec.csharp:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Payment
+    name: Payment
+  - name: .
+  - uid: NuvTools.Payment.Contracts
+    name: Contracts
+  spec.vb:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Payment
+    name: Payment
+  - name: .
+  - uid: NuvTools.Payment.Contracts
+    name: Contracts
+- uid: NuvTools.Payment.Contracts.IPaymentInvoiceClient
+  commentId: T:NuvTools.Payment.Contracts.IPaymentInvoiceClient
+  parent: NuvTools.Payment.Contracts
+  href: NuvTools.Payment.Contracts.IPaymentInvoiceClient.html
+  name: IPaymentInvoiceClient
+  nameWithType: IPaymentInvoiceClient
+  fullName: NuvTools.Payment.Contracts.IPaymentInvoiceClient
+- uid: NuvTools.Payment.Contracts.IPaymentInvoiceClient.CreateInvoiceAsync*
+  commentId: Overload:NuvTools.Payment.Contracts.IPaymentInvoiceClient.CreateInvoiceAsync
+  href: NuvTools.Payment.Contracts.IPaymentInvoiceClient.html#NuvTools_Payment_Contracts_IPaymentInvoiceClient_CreateInvoiceAsync_NuvTools_Payment_DTOs_Requests_PaymentInvoiceRequest_System_Threading_CancellationToken_
+  name: CreateInvoiceAsync
+  nameWithType: IPaymentInvoiceClient.CreateInvoiceAsync
+  fullName: NuvTools.Payment.Contracts.IPaymentInvoiceClient.CreateInvoiceAsync
+- uid: NuvTools.Payment.DTOs.Requests.PaymentInvoiceRequest
+  commentId: T:NuvTools.Payment.DTOs.Requests.PaymentInvoiceRequest
+  parent: NuvTools.Payment.DTOs.Requests
+  href: NuvTools.Payment.DTOs.Requests.PaymentInvoiceRequest.html
+  name: PaymentInvoiceRequest
+  nameWithType: PaymentInvoiceRequest
+  fullName: NuvTools.Payment.DTOs.Requests.PaymentInvoiceRequest
+- uid: System.Threading.CancellationToken
+  commentId: T:System.Threading.CancellationToken
+  parent: System.Threading
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  name: CancellationToken
+  nameWithType: CancellationToken
+  fullName: System.Threading.CancellationToken
+- uid: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{NuvTools.Payment.DTOs.PaymentInvoiceDTO}}
+  commentId: T:System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{NuvTools.Payment.DTOs.PaymentInvoiceDTO}}
+  parent: System.Threading.Tasks
+  definition: System.Threading.Tasks.Task`1
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<IResult<PaymentInvoiceDTO>>
+  nameWithType: Task<IResult<PaymentInvoiceDTO>>
+  fullName: System.Threading.Tasks.Task<NuvTools.Common.ResultWrapper.IResult<NuvTools.Payment.DTOs.PaymentInvoiceDTO>>
+  nameWithType.vb: Task(Of IResult(Of PaymentInvoiceDTO))
+  fullName.vb: System.Threading.Tasks.Task(Of NuvTools.Common.ResultWrapper.IResult(Of NuvTools.Payment.DTOs.PaymentInvoiceDTO))
+  name.vb: Task(Of IResult(Of PaymentInvoiceDTO))
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - uid: NuvTools.Common.ResultWrapper.IResult`1
+    name: IResult
+    isExternal: true
+  - name: <
+  - uid: NuvTools.Payment.DTOs.PaymentInvoiceDTO
+    name: PaymentInvoiceDTO
+    href: NuvTools.Payment.DTOs.PaymentInvoiceDTO.html
+  - name: '>'
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: NuvTools.Common.ResultWrapper.IResult`1
+    name: IResult
+    isExternal: true
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: NuvTools.Payment.DTOs.PaymentInvoiceDTO
+    name: PaymentInvoiceDTO
+    href: NuvTools.Payment.DTOs.PaymentInvoiceDTO.html
+  - name: )
+  - name: )
+- uid: NuvTools.Payment.DTOs.Requests
+  commentId: N:NuvTools.Payment.DTOs.Requests
+  name: NuvTools.Payment.DTOs.Requests
+  nameWithType: NuvTools.Payment.DTOs.Requests
+  fullName: NuvTools.Payment.DTOs.Requests
+  spec.csharp:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Payment
+    name: Payment
+  - name: .
+  - uid: NuvTools.Payment.DTOs
+    name: DTOs
+  - name: .
+  - uid: NuvTools.Payment.DTOs.Requests
+    name: Requests
+  spec.vb:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Payment
+    name: Payment
+  - name: .
+  - uid: NuvTools.Payment.DTOs
+    name: DTOs
+  - name: .
+  - uid: NuvTools.Payment.DTOs.Requests
+    name: Requests
+- uid: System.Threading
+  commentId: N:System.Threading
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Threading
+  nameWithType: System.Threading
+  fullName: System.Threading
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+- uid: System.Threading.Tasks.Task`1
+  commentId: T:System.Threading.Tasks.Task`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<TResult>
+  nameWithType: Task<TResult>
+  fullName: System.Threading.Tasks.Task<TResult>
+  nameWithType.vb: Task(Of TResult)
+  fullName.vb: System.Threading.Tasks.Task(Of TResult)
+  name.vb: Task(Of TResult)
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - name: TResult
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TResult
+  - name: )
+- uid: System.Threading.Tasks
+  commentId: N:System.Threading.Tasks
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Threading.Tasks
+  nameWithType: System.Threading.Tasks
+  fullName: System.Threading.Tasks
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+- uid: NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetInvoiceAsync*
+  commentId: Overload:NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetInvoiceAsync
+  href: NuvTools.Payment.Contracts.IPaymentInvoiceClient.html#NuvTools_Payment_Contracts_IPaymentInvoiceClient_GetInvoiceAsync_System_String_System_Threading_CancellationToken_
+  name: GetInvoiceAsync
+  nameWithType: IPaymentInvoiceClient.GetInvoiceAsync
+  fullName: NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetInvoiceAsync
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: NuvTools.Payment.Contracts.IPaymentInvoiceClient.ListInvoicesAsync*
+  commentId: Overload:NuvTools.Payment.Contracts.IPaymentInvoiceClient.ListInvoicesAsync
+  href: NuvTools.Payment.Contracts.IPaymentInvoiceClient.html#NuvTools_Payment_Contracts_IPaymentInvoiceClient_ListInvoicesAsync_System_String_System_String_System_Int32_System_Threading_CancellationToken_
+  name: ListInvoicesAsync
+  nameWithType: IPaymentInvoiceClient.ListInvoicesAsync
+  fullName: NuvTools.Payment.Contracts.IPaymentInvoiceClient.ListInvoicesAsync
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{NuvTools.Payment.DTOs.PaymentInvoicePageDTO}}
+  commentId: T:System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{NuvTools.Payment.DTOs.PaymentInvoicePageDTO}}
+  parent: System.Threading.Tasks
+  definition: System.Threading.Tasks.Task`1
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<IResult<PaymentInvoicePageDTO>>
+  nameWithType: Task<IResult<PaymentInvoicePageDTO>>
+  fullName: System.Threading.Tasks.Task<NuvTools.Common.ResultWrapper.IResult<NuvTools.Payment.DTOs.PaymentInvoicePageDTO>>
+  nameWithType.vb: Task(Of IResult(Of PaymentInvoicePageDTO))
+  fullName.vb: System.Threading.Tasks.Task(Of NuvTools.Common.ResultWrapper.IResult(Of NuvTools.Payment.DTOs.PaymentInvoicePageDTO))
+  name.vb: Task(Of IResult(Of PaymentInvoicePageDTO))
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - uid: NuvTools.Common.ResultWrapper.IResult`1
+    name: IResult
+    isExternal: true
+  - name: <
+  - uid: NuvTools.Payment.DTOs.PaymentInvoicePageDTO
+    name: PaymentInvoicePageDTO
+    href: NuvTools.Payment.DTOs.PaymentInvoicePageDTO.html
+  - name: '>'
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: NuvTools.Common.ResultWrapper.IResult`1
+    name: IResult
+    isExternal: true
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: NuvTools.Payment.DTOs.PaymentInvoicePageDTO
+    name: PaymentInvoicePageDTO
+    href: NuvTools.Payment.DTOs.PaymentInvoicePageDTO.html
+  - name: )
+  - name: )
+- uid: NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetInvoicePdfAsync*
+  commentId: Overload:NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetInvoicePdfAsync
+  href: NuvTools.Payment.Contracts.IPaymentInvoiceClient.html#NuvTools_Payment_Contracts_IPaymentInvoiceClient_GetInvoicePdfAsync_System_String_System_Threading_CancellationToken_
+  name: GetInvoicePdfAsync
+  nameWithType: IPaymentInvoiceClient.GetInvoicePdfAsync
+  fullName: NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetInvoicePdfAsync
+- uid: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{NuvTools.Payment.DTOs.PaymentDocumentDTO}}
+  commentId: T:System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{NuvTools.Payment.DTOs.PaymentDocumentDTO}}
+  parent: System.Threading.Tasks
+  definition: System.Threading.Tasks.Task`1
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<IResult<PaymentDocumentDTO>>
+  nameWithType: Task<IResult<PaymentDocumentDTO>>
+  fullName: System.Threading.Tasks.Task<NuvTools.Common.ResultWrapper.IResult<NuvTools.Payment.DTOs.PaymentDocumentDTO>>
+  nameWithType.vb: Task(Of IResult(Of PaymentDocumentDTO))
+  fullName.vb: System.Threading.Tasks.Task(Of NuvTools.Common.ResultWrapper.IResult(Of NuvTools.Payment.DTOs.PaymentDocumentDTO))
+  name.vb: Task(Of IResult(Of PaymentDocumentDTO))
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - uid: NuvTools.Common.ResultWrapper.IResult`1
+    name: IResult
+    isExternal: true
+  - name: <
+  - uid: NuvTools.Payment.DTOs.PaymentDocumentDTO
+    name: PaymentDocumentDTO
+    href: NuvTools.Payment.DTOs.PaymentDocumentDTO.html
+  - name: '>'
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: NuvTools.Common.ResultWrapper.IResult`1
+    name: IResult
+    isExternal: true
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: NuvTools.Payment.DTOs.PaymentDocumentDTO
+    name: PaymentDocumentDTO
+    href: NuvTools.Payment.DTOs.PaymentDocumentDTO.html
+  - name: )
+  - name: )
+- uid: NuvTools.Payment.Contracts.IPaymentInvoiceClient.PayInvoiceAsync*
+  commentId: Overload:NuvTools.Payment.Contracts.IPaymentInvoiceClient.PayInvoiceAsync
+  href: NuvTools.Payment.Contracts.IPaymentInvoiceClient.html#NuvTools_Payment_Contracts_IPaymentInvoiceClient_PayInvoiceAsync_System_String_System_Threading_CancellationToken_
+  name: PayInvoiceAsync
+  nameWithType: IPaymentInvoiceClient.PayInvoiceAsync
+  fullName: NuvTools.Payment.Contracts.IPaymentInvoiceClient.PayInvoiceAsync
+- uid: NuvTools.Payment.Contracts.IPaymentInvoiceClient.CreateCreditNoteAsync*
+  commentId: Overload:NuvTools.Payment.Contracts.IPaymentInvoiceClient.CreateCreditNoteAsync
+  href: NuvTools.Payment.Contracts.IPaymentInvoiceClient.html#NuvTools_Payment_Contracts_IPaymentInvoiceClient_CreateCreditNoteAsync_NuvTools_Payment_DTOs_Requests_PaymentCreditNoteRequest_System_Threading_CancellationToken_
+  name: CreateCreditNoteAsync
+  nameWithType: IPaymentInvoiceClient.CreateCreditNoteAsync
+  fullName: NuvTools.Payment.Contracts.IPaymentInvoiceClient.CreateCreditNoteAsync
+- uid: NuvTools.Payment.DTOs.Requests.PaymentCreditNoteRequest
+  commentId: T:NuvTools.Payment.DTOs.Requests.PaymentCreditNoteRequest
+  parent: NuvTools.Payment.DTOs.Requests
+  href: NuvTools.Payment.DTOs.Requests.PaymentCreditNoteRequest.html
+  name: PaymentCreditNoteRequest
+  nameWithType: PaymentCreditNoteRequest
+  fullName: NuvTools.Payment.DTOs.Requests.PaymentCreditNoteRequest
+- uid: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{NuvTools.Payment.DTOs.PaymentCreditNoteDTO}}
+  commentId: T:System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{NuvTools.Payment.DTOs.PaymentCreditNoteDTO}}
+  parent: System.Threading.Tasks
+  definition: System.Threading.Tasks.Task`1
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<IResult<PaymentCreditNoteDTO>>
+  nameWithType: Task<IResult<PaymentCreditNoteDTO>>
+  fullName: System.Threading.Tasks.Task<NuvTools.Common.ResultWrapper.IResult<NuvTools.Payment.DTOs.PaymentCreditNoteDTO>>
+  nameWithType.vb: Task(Of IResult(Of PaymentCreditNoteDTO))
+  fullName.vb: System.Threading.Tasks.Task(Of NuvTools.Common.ResultWrapper.IResult(Of NuvTools.Payment.DTOs.PaymentCreditNoteDTO))
+  name.vb: Task(Of IResult(Of PaymentCreditNoteDTO))
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - uid: NuvTools.Common.ResultWrapper.IResult`1
+    name: IResult
+    isExternal: true
+  - name: <
+  - uid: NuvTools.Payment.DTOs.PaymentCreditNoteDTO
+    name: PaymentCreditNoteDTO
+    href: NuvTools.Payment.DTOs.PaymentCreditNoteDTO.html
+  - name: '>'
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: NuvTools.Common.ResultWrapper.IResult`1
+    name: IResult
+    isExternal: true
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: NuvTools.Payment.DTOs.PaymentCreditNoteDTO
+    name: PaymentCreditNoteDTO
+    href: NuvTools.Payment.DTOs.PaymentCreditNoteDTO.html
+  - name: )
+  - name: )
+- uid: NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetCreditNoteAsync*
+  commentId: Overload:NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetCreditNoteAsync
+  href: NuvTools.Payment.Contracts.IPaymentInvoiceClient.html#NuvTools_Payment_Contracts_IPaymentInvoiceClient_GetCreditNoteAsync_System_String_System_Threading_CancellationToken_
+  name: GetCreditNoteAsync
+  nameWithType: IPaymentInvoiceClient.GetCreditNoteAsync
+  fullName: NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetCreditNoteAsync
+- uid: NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetCreditNotePdfAsync*
+  commentId: Overload:NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetCreditNotePdfAsync
+  href: NuvTools.Payment.Contracts.IPaymentInvoiceClient.html#NuvTools_Payment_Contracts_IPaymentInvoiceClient_GetCreditNotePdfAsync_System_String_System_Threading_CancellationToken_
+  name: GetCreditNotePdfAsync
+  nameWithType: IPaymentInvoiceClient.GetCreditNotePdfAsync
+  fullName: NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetCreditNotePdfAsync

@@ -89,7 +89,7 @@
 
 <p><a href="https://www.nuget.org/packages/NuvTools.Security.Identity"><img src="https://img.shields.io/nuget/v/NuvTools.Security.Identity.svg" alt="NuGet"></a>
 <a href="https://github.com/nuvtools/nuvtools-security-identity/blob/main/LICENSE"><img src="https://img.shields.io/github/license/nuvtools/nuvtools-security-identity.svg" alt="License"></a></p>
-<p>A modular library suite for ASP.NET Identity integration targeting .NET 8, .NET 9, and .NET 10. Provides identity models, permission-based authorization, user management services, and Entity Framework Core persistence.</p>
+<p>A modular library suite for ASP.NET Identity integration targeting .NET 8, .NET 9, .NET 10, and .NET 11. Provides identity models, permission-based authorization, user management services, and Entity Framework Core persistence.</p>
 <h2 id="libraries">Libraries</h2>
 <table>
 <thead>
@@ -136,6 +136,7 @@ dotnet add package NuvTools.Security.Identity.EntityFrameworkCore
 <li><code>RoleBase&lt;TKey&gt;</code> -- Abstract role entity extending <code>IdentityRole&lt;TKey&gt;</code> with Name and Claims</li>
 <li>Form models: <code>LoginForm</code>, <code>UserForm</code>, <code>UserWithPasswordForm</code>, <code>ChangePasswordForm</code>, <code>ForgotPasswordForm</code>, <code>ResetPasswordForm</code>, <code>SetPasswordForm</code>, <code>UpdateProfileForm</code></li>
 <li>Two-factor form models: <code>LoginWithTwoFactorForm</code>, <code>LoginWithRecoveryCodeForm</code>, <code>EnableAuthenticatorForm</code></li>
+<li>Phone number form models: <code>PhoneNumberForm</code> (the number as typed) and <code>VerifyPhoneNumberForm</code> (the code it received)</li>
 <li>API models: <code>TokenResponse</code>, <code>RefreshTokenRequest</code></li>
 <li><code>UserRoles</code> -- DTO for user-role associations</li>
 </ul>
@@ -231,7 +232,7 @@ public class ApplicationDbContext : IdentityDbContextBase&lt;ApplicationUser, Ap
 }
 </code></pre>
 <h2 id="building">Building</h2>
-<p>This solution uses the <code>.slnx</code> (XML-based solution) format.</p>
+<p>This solution uses the <code>.slnx</code> (XML-based solution) format. Building requires the .NET 11 SDK (the packages can be consumed from any of .NET 8–11).</p>
 <pre><code class="lang-bash">dotnet build NuvTools.Security.Identity.slnx
 dotnet build NuvTools.Security.Identity.slnx -c Release
 </code></pre>

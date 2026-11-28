@@ -1,0 +1,1568 @@
+### YamlMime:ManagedReference
+items:
+- uid: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient
+  commentId: T:NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient
+  id: StripeInvoiceApiClient
+  parent: NuvTools.Payment.Stripe.ApiClient.Services
+  children:
+  - NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.#ctor(Stripe.IStripeClient,System.Net.Http.IHttpClientFactory,Microsoft.Extensions.Logging.ILogger{NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient})
+  - NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.CreateCreditNoteAsync(NuvTools.Payment.DTOs.Requests.PaymentCreditNoteRequest,System.Threading.CancellationToken)
+  - NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.CreateInvoiceAsync(NuvTools.Payment.DTOs.Requests.PaymentInvoiceRequest,System.Threading.CancellationToken)
+  - NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.GetCreditNoteAsync(System.String,System.Threading.CancellationToken)
+  - NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.GetCreditNotePdfAsync(System.String,System.Threading.CancellationToken)
+  - NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.GetInvoiceAsync(System.String,System.Threading.CancellationToken)
+  - NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.GetInvoicePdfAsync(System.String,System.Threading.CancellationToken)
+  - NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.ListInvoicesAsync(System.String,System.String,System.Int32,System.Threading.CancellationToken)
+  - NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.PayInvoiceAsync(System.String,System.Threading.CancellationToken)
+  langs:
+  - csharp
+  - vb
+  name: StripeInvoiceApiClient
+  nameWithType: StripeInvoiceApiClient
+  fullName: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient
+  type: Class
+  assemblies:
+  - NuvTools.Payment.Stripe.ApiClient
+  namespace: NuvTools.Payment.Stripe.ApiClient.Services
+  summary: >-
+    Invoices kept by the provider: the ones its subscriptions issue, and the ones the caller issues for
+
+    what it measured itself. Listing them, serving their PDF, paying one again, and crediting one back.
+  remarks: >-
+    The provider numbers, renders, charges and retries the invoice. A caller keeps a copy of what it
+
+    lists and refreshes it from <xref href="NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetInvoiceAsync(System.String%2cSystem.Threading.CancellationToken)" data-throw-if-not-resolved="false"></xref> when an event about it arrives.
+  example: []
+  syntax:
+    content: 'public class StripeInvoiceApiClient : IPaymentInvoiceClient'
+    content.vb: Public Class StripeInvoiceApiClient Implements IPaymentInvoiceClient
+  inheritance:
+  - System.Object
+  implements:
+  - NuvTools.Payment.Contracts.IPaymentInvoiceClient
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.#ctor(Stripe.IStripeClient,System.Net.Http.IHttpClientFactory,Microsoft.Extensions.Logging.ILogger{NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient})
+  commentId: M:NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.#ctor(Stripe.IStripeClient,System.Net.Http.IHttpClientFactory,Microsoft.Extensions.Logging.ILogger{NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient})
+  id: '#ctor(Stripe.IStripeClient,System.Net.Http.IHttpClientFactory,Microsoft.Extensions.Logging.ILogger{NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient})'
+  parent: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient
+  langs:
+  - csharp
+  - vb
+  name: StripeInvoiceApiClient(IStripeClient, IHttpClientFactory, ILogger<StripeInvoiceApiClient>)
+  nameWithType: StripeInvoiceApiClient.StripeInvoiceApiClient(IStripeClient, IHttpClientFactory, ILogger<StripeInvoiceApiClient>)
+  fullName: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.StripeInvoiceApiClient(Stripe.IStripeClient, System.Net.Http.IHttpClientFactory, Microsoft.Extensions.Logging.ILogger<NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient>)
+  type: Constructor
+  assemblies:
+  - NuvTools.Payment.Stripe.ApiClient
+  namespace: NuvTools.Payment.Stripe.ApiClient.Services
+  summary: >-
+    Invoices kept by the provider: the ones its subscriptions issue, and the ones the caller issues for
+
+    what it measured itself. Listing them, serving their PDF, paying one again, and crediting one back.
+  remarks: >-
+    The provider numbers, renders, charges and retries the invoice. A caller keeps a copy of what it
+
+    lists and refreshes it from <xref href="NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetInvoiceAsync(System.String%2cSystem.Threading.CancellationToken)" data-throw-if-not-resolved="false"></xref> when an event about it arrives.
+  example: []
+  syntax:
+    content: public StripeInvoiceApiClient(IStripeClient client, IHttpClientFactory httpClientFactory, ILogger<StripeInvoiceApiClient> logger)
+    parameters:
+    - id: client
+      type: Stripe.IStripeClient
+    - id: httpClientFactory
+      type: System.Net.Http.IHttpClientFactory
+    - id: logger
+      type: Microsoft.Extensions.Logging.ILogger{NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient}
+    content.vb: Public Sub New(client As IStripeClient, httpClientFactory As IHttpClientFactory, logger As ILogger(Of StripeInvoiceApiClient))
+  overload: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.#ctor*
+  nameWithType.vb: StripeInvoiceApiClient.New(IStripeClient, IHttpClientFactory, ILogger(Of StripeInvoiceApiClient))
+  fullName.vb: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.New(Stripe.IStripeClient, System.Net.Http.IHttpClientFactory, Microsoft.Extensions.Logging.ILogger(Of NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient))
+  name.vb: New(IStripeClient, IHttpClientFactory, ILogger(Of StripeInvoiceApiClient))
+- uid: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.CreateInvoiceAsync(NuvTools.Payment.DTOs.Requests.PaymentInvoiceRequest,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.CreateInvoiceAsync(NuvTools.Payment.DTOs.Requests.PaymentInvoiceRequest,System.Threading.CancellationToken)
+  id: CreateInvoiceAsync(NuvTools.Payment.DTOs.Requests.PaymentInvoiceRequest,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient
+  langs:
+  - csharp
+  - vb
+  name: CreateInvoiceAsync(PaymentInvoiceRequest, CancellationToken)
+  nameWithType: StripeInvoiceApiClient.CreateInvoiceAsync(PaymentInvoiceRequest, CancellationToken)
+  fullName: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.CreateInvoiceAsync(NuvTools.Payment.DTOs.Requests.PaymentInvoiceRequest, System.Threading.CancellationToken)
+  type: Method
+  assemblies:
+  - NuvTools.Payment.Stripe.ApiClient
+  namespace: NuvTools.Payment.Stripe.ApiClient.Services
+  summary: >-
+    Issues an invoice with the caller's lines and, unless asked otherwise, has the provider charge the
+
+    customer's default payment method for it straight away.
+  remarks: >-
+    The charge's outcome arrives by webhook. The invoice returned is as it stood once issued — open,
+
+    usually, with its first charge on its way.
+  example: []
+  syntax:
+    content: public Task<IResult<PaymentInvoiceDTO>> CreateInvoiceAsync(PaymentInvoiceRequest request, CancellationToken cancellationToken = default)
+    parameters:
+    - id: request
+      type: NuvTools.Payment.DTOs.Requests.PaymentInvoiceRequest
+      description: Who owes it, for what, and the key that makes a repeat harmless.
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+      description: Cancels the call.
+    return:
+      type: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{NuvTools.Payment.DTOs.PaymentInvoiceDTO}}
+    content.vb: Public Function CreateInvoiceAsync(request As PaymentInvoiceRequest, cancellationToken As CancellationToken = Nothing) As Task(Of IResult(Of PaymentInvoiceDTO))
+  overload: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.CreateInvoiceAsync*
+  implements:
+  - NuvTools.Payment.Contracts.IPaymentInvoiceClient.CreateInvoiceAsync(NuvTools.Payment.DTOs.Requests.PaymentInvoiceRequest,System.Threading.CancellationToken)
+- uid: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.GetInvoiceAsync(System.String,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.GetInvoiceAsync(System.String,System.Threading.CancellationToken)
+  id: GetInvoiceAsync(System.String,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient
+  langs:
+  - csharp
+  - vb
+  name: GetInvoiceAsync(string, CancellationToken)
+  nameWithType: StripeInvoiceApiClient.GetInvoiceAsync(string, CancellationToken)
+  fullName: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.GetInvoiceAsync(string, System.Threading.CancellationToken)
+  type: Method
+  assemblies:
+  - NuvTools.Payment.Stripe.ApiClient
+  namespace: NuvTools.Payment.Stripe.ApiClient.Services
+  summary: An invoice as the provider holds it now.
+  example: []
+  syntax:
+    content: public Task<IResult<PaymentInvoiceDTO>> GetInvoiceAsync(string invoiceId, CancellationToken cancellationToken = default)
+    parameters:
+    - id: invoiceId
+      type: System.String
+      description: The provider's identifier for it.
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+      description: Cancels the call.
+    return:
+      type: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{NuvTools.Payment.DTOs.PaymentInvoiceDTO}}
+    content.vb: Public Function GetInvoiceAsync(invoiceId As String, cancellationToken As CancellationToken = Nothing) As Task(Of IResult(Of PaymentInvoiceDTO))
+  overload: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.GetInvoiceAsync*
+  implements:
+  - NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetInvoiceAsync(System.String,System.Threading.CancellationToken)
+  nameWithType.vb: StripeInvoiceApiClient.GetInvoiceAsync(String, CancellationToken)
+  fullName.vb: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.GetInvoiceAsync(String, System.Threading.CancellationToken)
+  name.vb: GetInvoiceAsync(String, CancellationToken)
+- uid: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.ListInvoicesAsync(System.String,System.String,System.Int32,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.ListInvoicesAsync(System.String,System.String,System.Int32,System.Threading.CancellationToken)
+  id: ListInvoicesAsync(System.String,System.String,System.Int32,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient
+  langs:
+  - csharp
+  - vb
+  name: ListInvoicesAsync(string, string?, int, CancellationToken)
+  nameWithType: StripeInvoiceApiClient.ListInvoicesAsync(string, string?, int, CancellationToken)
+  fullName: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.ListInvoicesAsync(string, string?, int, System.Threading.CancellationToken)
+  type: Method
+  assemblies:
+  - NuvTools.Payment.Stripe.ApiClient
+  namespace: NuvTools.Payment.Stripe.ApiClient.Services
+  summary: A customer's invoices, newest first, drafts left out.
+  example: []
+  syntax:
+    content: public Task<IResult<PaymentInvoicePageDTO>> ListInvoicesAsync(string customerId, string? startingAfter = null, int limit = 20, CancellationToken cancellationToken = default)
+    parameters:
+    - id: customerId
+      type: System.String
+      description: Whose invoices.
+    - id: startingAfter
+      type: System.String
+      description: The last invoice of the previous page, to read the next.
+    - id: limit
+      type: System.Int32
+      description: How many, 1 to 100.
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+      description: Cancels the call.
+    return:
+      type: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{NuvTools.Payment.DTOs.PaymentInvoicePageDTO}}
+    content.vb: Public Function ListInvoicesAsync(customerId As String, startingAfter As String = Nothing, limit As Integer = 20, cancellationToken As CancellationToken = Nothing) As Task(Of IResult(Of PaymentInvoicePageDTO))
+  overload: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.ListInvoicesAsync*
+  implements:
+  - NuvTools.Payment.Contracts.IPaymentInvoiceClient.ListInvoicesAsync(System.String,System.String,System.Int32,System.Threading.CancellationToken)
+  nameWithType.vb: StripeInvoiceApiClient.ListInvoicesAsync(String, String, Integer, CancellationToken)
+  fullName.vb: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.ListInvoicesAsync(String, String, Integer, System.Threading.CancellationToken)
+  name.vb: ListInvoicesAsync(String, String, Integer, CancellationToken)
+- uid: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.GetInvoicePdfAsync(System.String,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.GetInvoicePdfAsync(System.String,System.Threading.CancellationToken)
+  id: GetInvoicePdfAsync(System.String,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient
+  langs:
+  - csharp
+  - vb
+  name: GetInvoicePdfAsync(string, CancellationToken)
+  nameWithType: StripeInvoiceApiClient.GetInvoicePdfAsync(string, CancellationToken)
+  fullName: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.GetInvoicePdfAsync(string, System.Threading.CancellationToken)
+  type: Method
+  assemblies:
+  - NuvTools.Payment.Stripe.ApiClient
+  namespace: NuvTools.Payment.Stripe.ApiClient.Services
+  summary: The invoice's PDF, fetched by the server so the provider's link never reaches a browser.
+  example: []
+  syntax:
+    content: public Task<IResult<PaymentDocumentDTO>> GetInvoicePdfAsync(string invoiceId, CancellationToken cancellationToken = default)
+    parameters:
+    - id: invoiceId
+      type: System.String
+      description: The provider's identifier for it.
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+      description: Cancels the call.
+    return:
+      type: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{NuvTools.Payment.DTOs.PaymentDocumentDTO}}
+    content.vb: Public Function GetInvoicePdfAsync(invoiceId As String, cancellationToken As CancellationToken = Nothing) As Task(Of IResult(Of PaymentDocumentDTO))
+  overload: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.GetInvoicePdfAsync*
+  implements:
+  - NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetInvoicePdfAsync(System.String,System.Threading.CancellationToken)
+  nameWithType.vb: StripeInvoiceApiClient.GetInvoicePdfAsync(String, CancellationToken)
+  fullName.vb: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.GetInvoicePdfAsync(String, System.Threading.CancellationToken)
+  name.vb: GetInvoicePdfAsync(String, CancellationToken)
+- uid: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.PayInvoiceAsync(System.String,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.PayInvoiceAsync(System.String,System.Threading.CancellationToken)
+  id: PayInvoiceAsync(System.String,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient
+  langs:
+  - csharp
+  - vb
+  name: PayInvoiceAsync(string, CancellationToken)
+  nameWithType: StripeInvoiceApiClient.PayInvoiceAsync(string, CancellationToken)
+  fullName: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.PayInvoiceAsync(string, System.Threading.CancellationToken)
+  type: Method
+  assemblies:
+  - NuvTools.Payment.Stripe.ApiClient
+  namespace: NuvTools.Payment.Stripe.ApiClient.Services
+  summary: Charges an open invoice again, from the customer's default payment method now.
+  remarks: For after the customer replaced a card that was refused.
+  example: []
+  syntax:
+    content: public Task<IResult<PaymentInvoiceDTO>> PayInvoiceAsync(string invoiceId, CancellationToken cancellationToken = default)
+    parameters:
+    - id: invoiceId
+      type: System.String
+      description: The provider's identifier for it.
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+      description: Cancels the call.
+    return:
+      type: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{NuvTools.Payment.DTOs.PaymentInvoiceDTO}}
+    content.vb: Public Function PayInvoiceAsync(invoiceId As String, cancellationToken As CancellationToken = Nothing) As Task(Of IResult(Of PaymentInvoiceDTO))
+  overload: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.PayInvoiceAsync*
+  implements:
+  - NuvTools.Payment.Contracts.IPaymentInvoiceClient.PayInvoiceAsync(System.String,System.Threading.CancellationToken)
+  nameWithType.vb: StripeInvoiceApiClient.PayInvoiceAsync(String, CancellationToken)
+  fullName.vb: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.PayInvoiceAsync(String, System.Threading.CancellationToken)
+  name.vb: PayInvoiceAsync(String, CancellationToken)
+- uid: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.CreateCreditNoteAsync(NuvTools.Payment.DTOs.Requests.PaymentCreditNoteRequest,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.CreateCreditNoteAsync(NuvTools.Payment.DTOs.Requests.PaymentCreditNoteRequest,System.Threading.CancellationToken)
+  id: CreateCreditNoteAsync(NuvTools.Payment.DTOs.Requests.PaymentCreditNoteRequest,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient
+  langs:
+  - csharp
+  - vb
+  name: CreateCreditNoteAsync(PaymentCreditNoteRequest, CancellationToken)
+  nameWithType: StripeInvoiceApiClient.CreateCreditNoteAsync(PaymentCreditNoteRequest, CancellationToken)
+  fullName: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.CreateCreditNoteAsync(NuvTools.Payment.DTOs.Requests.PaymentCreditNoteRequest, System.Threading.CancellationToken)
+  type: Method
+  assemblies:
+  - NuvTools.Payment.Stripe.ApiClient
+  namespace: NuvTools.Payment.Stripe.ApiClient.Services
+  summary: 'Gives back part or all of a paid invoice: a credit note, with the money refunded to the card.'
+  example: []
+  syntax:
+    content: public Task<IResult<PaymentCreditNoteDTO>> CreateCreditNoteAsync(PaymentCreditNoteRequest request, CancellationToken cancellationToken = default)
+    parameters:
+    - id: request
+      type: NuvTools.Payment.DTOs.Requests.PaymentCreditNoteRequest
+      description: Which invoice, how much, and the key that makes a repeat harmless.
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+      description: Cancels the call.
+    return:
+      type: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{NuvTools.Payment.DTOs.PaymentCreditNoteDTO}}
+    content.vb: Public Function CreateCreditNoteAsync(request As PaymentCreditNoteRequest, cancellationToken As CancellationToken = Nothing) As Task(Of IResult(Of PaymentCreditNoteDTO))
+  overload: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.CreateCreditNoteAsync*
+  implements:
+  - NuvTools.Payment.Contracts.IPaymentInvoiceClient.CreateCreditNoteAsync(NuvTools.Payment.DTOs.Requests.PaymentCreditNoteRequest,System.Threading.CancellationToken)
+- uid: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.GetCreditNoteAsync(System.String,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.GetCreditNoteAsync(System.String,System.Threading.CancellationToken)
+  id: GetCreditNoteAsync(System.String,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient
+  langs:
+  - csharp
+  - vb
+  name: GetCreditNoteAsync(string, CancellationToken)
+  nameWithType: StripeInvoiceApiClient.GetCreditNoteAsync(string, CancellationToken)
+  fullName: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.GetCreditNoteAsync(string, System.Threading.CancellationToken)
+  type: Method
+  assemblies:
+  - NuvTools.Payment.Stripe.ApiClient
+  namespace: NuvTools.Payment.Stripe.ApiClient.Services
+  summary: A credit note as the provider holds it now.
+  example: []
+  syntax:
+    content: public Task<IResult<PaymentCreditNoteDTO>> GetCreditNoteAsync(string creditNoteId, CancellationToken cancellationToken = default)
+    parameters:
+    - id: creditNoteId
+      type: System.String
+      description: The provider's identifier for it.
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+      description: Cancels the call.
+    return:
+      type: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{NuvTools.Payment.DTOs.PaymentCreditNoteDTO}}
+    content.vb: Public Function GetCreditNoteAsync(creditNoteId As String, cancellationToken As CancellationToken = Nothing) As Task(Of IResult(Of PaymentCreditNoteDTO))
+  overload: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.GetCreditNoteAsync*
+  implements:
+  - NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetCreditNoteAsync(System.String,System.Threading.CancellationToken)
+  nameWithType.vb: StripeInvoiceApiClient.GetCreditNoteAsync(String, CancellationToken)
+  fullName.vb: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.GetCreditNoteAsync(String, System.Threading.CancellationToken)
+  name.vb: GetCreditNoteAsync(String, CancellationToken)
+- uid: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.GetCreditNotePdfAsync(System.String,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.GetCreditNotePdfAsync(System.String,System.Threading.CancellationToken)
+  id: GetCreditNotePdfAsync(System.String,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient
+  langs:
+  - csharp
+  - vb
+  name: GetCreditNotePdfAsync(string, CancellationToken)
+  nameWithType: StripeInvoiceApiClient.GetCreditNotePdfAsync(string, CancellationToken)
+  fullName: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.GetCreditNotePdfAsync(string, System.Threading.CancellationToken)
+  type: Method
+  assemblies:
+  - NuvTools.Payment.Stripe.ApiClient
+  namespace: NuvTools.Payment.Stripe.ApiClient.Services
+  summary: The credit note's PDF, fetched by the server.
+  example: []
+  syntax:
+    content: public Task<IResult<PaymentDocumentDTO>> GetCreditNotePdfAsync(string creditNoteId, CancellationToken cancellationToken = default)
+    parameters:
+    - id: creditNoteId
+      type: System.String
+      description: The provider's identifier for it.
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+      description: Cancels the call.
+    return:
+      type: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{NuvTools.Payment.DTOs.PaymentDocumentDTO}}
+    content.vb: Public Function GetCreditNotePdfAsync(creditNoteId As String, cancellationToken As CancellationToken = Nothing) As Task(Of IResult(Of PaymentDocumentDTO))
+  overload: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.GetCreditNotePdfAsync*
+  implements:
+  - NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetCreditNotePdfAsync(System.String,System.Threading.CancellationToken)
+  nameWithType.vb: StripeInvoiceApiClient.GetCreditNotePdfAsync(String, CancellationToken)
+  fullName.vb: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.GetCreditNotePdfAsync(String, System.Threading.CancellationToken)
+  name.vb: GetCreditNotePdfAsync(String, CancellationToken)
+references:
+- uid: NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetInvoiceAsync(System.String,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetInvoiceAsync(System.String,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Contracts.IPaymentInvoiceClient
+  isExternal: true
+  href: NuvTools.Payment.Contracts.IPaymentInvoiceClient.html#NuvTools_Payment_Contracts_IPaymentInvoiceClient_GetInvoiceAsync_System_String_System_Threading_CancellationToken_
+  name: GetInvoiceAsync(string, CancellationToken)
+  nameWithType: IPaymentInvoiceClient.GetInvoiceAsync(string, CancellationToken)
+  fullName: NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetInvoiceAsync(string, System.Threading.CancellationToken)
+  nameWithType.vb: IPaymentInvoiceClient.GetInvoiceAsync(String, CancellationToken)
+  fullName.vb: NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetInvoiceAsync(String, System.Threading.CancellationToken)
+  name.vb: GetInvoiceAsync(String, CancellationToken)
+  spec.csharp:
+  - uid: NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetInvoiceAsync(System.String,System.Threading.CancellationToken)
+    name: GetInvoiceAsync
+    href: NuvTools.Payment.Contracts.IPaymentInvoiceClient.html#NuvTools_Payment_Contracts_IPaymentInvoiceClient_GetInvoiceAsync_System_String_System_Threading_CancellationToken_
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Threading.CancellationToken
+    name: CancellationToken
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  - name: )
+  spec.vb:
+  - uid: NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetInvoiceAsync(System.String,System.Threading.CancellationToken)
+    name: GetInvoiceAsync
+    href: NuvTools.Payment.Contracts.IPaymentInvoiceClient.html#NuvTools_Payment_Contracts_IPaymentInvoiceClient_GetInvoiceAsync_System_String_System_Threading_CancellationToken_
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Threading.CancellationToken
+    name: CancellationToken
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  - name: )
+- uid: NuvTools.Payment.Stripe.ApiClient.Services
+  commentId: N:NuvTools.Payment.Stripe.ApiClient.Services
+  name: NuvTools.Payment.Stripe.ApiClient.Services
+  nameWithType: NuvTools.Payment.Stripe.ApiClient.Services
+  fullName: NuvTools.Payment.Stripe.ApiClient.Services
+  spec.csharp:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Payment
+    name: Payment
+  - name: .
+  - uid: NuvTools.Payment.Stripe
+    name: Stripe
+  - name: .
+  - uid: NuvTools.Payment.Stripe.ApiClient
+    name: ApiClient
+  - name: .
+  - uid: NuvTools.Payment.Stripe.ApiClient.Services
+    name: Services
+  spec.vb:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Payment
+    name: Payment
+  - name: .
+  - uid: NuvTools.Payment.Stripe
+    name: Stripe
+  - name: .
+  - uid: NuvTools.Payment.Stripe.ApiClient
+    name: ApiClient
+  - name: .
+  - uid: NuvTools.Payment.Stripe.ApiClient.Services
+    name: Services
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: NuvTools.Payment.Contracts.IPaymentInvoiceClient
+  commentId: T:NuvTools.Payment.Contracts.IPaymentInvoiceClient
+  parent: NuvTools.Payment.Contracts
+  href: NuvTools.Payment.Contracts.IPaymentInvoiceClient.html
+  name: IPaymentInvoiceClient
+  nameWithType: IPaymentInvoiceClient
+  fullName: NuvTools.Payment.Contracts.IPaymentInvoiceClient
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: NuvTools.Payment.Contracts
+  commentId: N:NuvTools.Payment.Contracts
+  name: NuvTools.Payment.Contracts
+  nameWithType: NuvTools.Payment.Contracts
+  fullName: NuvTools.Payment.Contracts
+  spec.csharp:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Payment
+    name: Payment
+  - name: .
+  - uid: NuvTools.Payment.Contracts
+    name: Contracts
+  spec.vb:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Payment
+    name: Payment
+  - name: .
+  - uid: NuvTools.Payment.Contracts
+    name: Contracts
+- uid: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.#ctor*
+  commentId: Overload:NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.#ctor
+  href: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.html#NuvTools_Payment_Stripe_ApiClient_Services_StripeInvoiceApiClient__ctor_Stripe_IStripeClient_System_Net_Http_IHttpClientFactory_Microsoft_Extensions_Logging_ILogger_NuvTools_Payment_Stripe_ApiClient_Services_StripeInvoiceApiClient__
+  name: StripeInvoiceApiClient
+  nameWithType: StripeInvoiceApiClient.StripeInvoiceApiClient
+  fullName: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.StripeInvoiceApiClient
+  nameWithType.vb: StripeInvoiceApiClient.New
+  fullName.vb: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.New
+  name.vb: New
+- uid: Stripe.IStripeClient
+  commentId: T:Stripe.IStripeClient
+  parent: Stripe
+  isExternal: true
+  name: IStripeClient
+  nameWithType: IStripeClient
+  fullName: Stripe.IStripeClient
+- uid: System.Net.Http.IHttpClientFactory
+  commentId: T:System.Net.Http.IHttpClientFactory
+  parent: System.Net.Http
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.net.http.ihttpclientfactory
+  name: IHttpClientFactory
+  nameWithType: IHttpClientFactory
+  fullName: System.Net.Http.IHttpClientFactory
+- uid: Microsoft.Extensions.Logging.ILogger{NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient}
+  commentId: T:Microsoft.Extensions.Logging.ILogger{NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient}
+  parent: Microsoft.Extensions.Logging
+  definition: Microsoft.Extensions.Logging.ILogger`1
+  href: https://learn.microsoft.com/dotnet/api/microsoft.extensions.logging.ilogger-1
+  name: ILogger<StripeInvoiceApiClient>
+  nameWithType: ILogger<StripeInvoiceApiClient>
+  fullName: Microsoft.Extensions.Logging.ILogger<NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient>
+  nameWithType.vb: ILogger(Of StripeInvoiceApiClient)
+  fullName.vb: Microsoft.Extensions.Logging.ILogger(Of NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient)
+  name.vb: ILogger(Of StripeInvoiceApiClient)
+  spec.csharp:
+  - uid: Microsoft.Extensions.Logging.ILogger`1
+    name: ILogger
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.extensions.logging.ilogger-1
+  - name: <
+  - uid: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient
+    name: StripeInvoiceApiClient
+    href: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.html
+  - name: '>'
+  spec.vb:
+  - uid: Microsoft.Extensions.Logging.ILogger`1
+    name: ILogger
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.extensions.logging.ilogger-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient
+    name: StripeInvoiceApiClient
+    href: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.html
+  - name: )
+- uid: Stripe
+  commentId: N:Stripe
+  isExternal: true
+  name: Stripe
+  nameWithType: Stripe
+  fullName: Stripe
+- uid: System.Net.Http
+  commentId: N:System.Net.Http
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Net.Http
+  nameWithType: System.Net.Http
+  fullName: System.Net.Http
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Net
+    name: Net
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.net
+  - name: .
+  - uid: System.Net.Http
+    name: Http
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.net.http
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Net
+    name: Net
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.net
+  - name: .
+  - uid: System.Net.Http
+    name: Http
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.net.http
+- uid: Microsoft.Extensions.Logging.ILogger`1
+  commentId: T:Microsoft.Extensions.Logging.ILogger`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft.extensions.logging.ilogger-1
+  name: ILogger<TCategoryName>
+  nameWithType: ILogger<TCategoryName>
+  fullName: Microsoft.Extensions.Logging.ILogger<TCategoryName>
+  nameWithType.vb: ILogger(Of TCategoryName)
+  fullName.vb: Microsoft.Extensions.Logging.ILogger(Of TCategoryName)
+  name.vb: ILogger(Of TCategoryName)
+  spec.csharp:
+  - uid: Microsoft.Extensions.Logging.ILogger`1
+    name: ILogger
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.extensions.logging.ilogger-1
+  - name: <
+  - name: TCategoryName
+  - name: '>'
+  spec.vb:
+  - uid: Microsoft.Extensions.Logging.ILogger`1
+    name: ILogger
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.extensions.logging.ilogger-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TCategoryName
+  - name: )
+- uid: Microsoft.Extensions.Logging
+  commentId: N:Microsoft.Extensions.Logging
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft
+  name: Microsoft.Extensions.Logging
+  nameWithType: Microsoft.Extensions.Logging
+  fullName: Microsoft.Extensions.Logging
+  spec.csharp:
+  - uid: Microsoft
+    name: Microsoft
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft
+  - name: .
+  - uid: Microsoft.Extensions
+    name: Extensions
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.extensions
+  - name: .
+  - uid: Microsoft.Extensions.Logging
+    name: Logging
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.extensions.logging
+  spec.vb:
+  - uid: Microsoft
+    name: Microsoft
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft
+  - name: .
+  - uid: Microsoft.Extensions
+    name: Extensions
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.extensions
+  - name: .
+  - uid: Microsoft.Extensions.Logging
+    name: Logging
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.extensions.logging
+- uid: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.CreateInvoiceAsync*
+  commentId: Overload:NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.CreateInvoiceAsync
+  href: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.html#NuvTools_Payment_Stripe_ApiClient_Services_StripeInvoiceApiClient_CreateInvoiceAsync_NuvTools_Payment_DTOs_Requests_PaymentInvoiceRequest_System_Threading_CancellationToken_
+  name: CreateInvoiceAsync
+  nameWithType: StripeInvoiceApiClient.CreateInvoiceAsync
+  fullName: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.CreateInvoiceAsync
+- uid: NuvTools.Payment.Contracts.IPaymentInvoiceClient.CreateInvoiceAsync(NuvTools.Payment.DTOs.Requests.PaymentInvoiceRequest,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Contracts.IPaymentInvoiceClient.CreateInvoiceAsync(NuvTools.Payment.DTOs.Requests.PaymentInvoiceRequest,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Contracts.IPaymentInvoiceClient
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  name: CreateInvoiceAsync(PaymentInvoiceRequest, CancellationToken)
+  nameWithType: IPaymentInvoiceClient.CreateInvoiceAsync(PaymentInvoiceRequest, CancellationToken)
+  fullName: NuvTools.Payment.Contracts.IPaymentInvoiceClient.CreateInvoiceAsync(NuvTools.Payment.DTOs.Requests.PaymentInvoiceRequest, System.Threading.CancellationToken)
+  spec.csharp:
+  - uid: NuvTools.Payment.Contracts.IPaymentInvoiceClient.CreateInvoiceAsync(NuvTools.Payment.DTOs.Requests.PaymentInvoiceRequest,System.Threading.CancellationToken)
+    name: CreateInvoiceAsync
+  - name: (
+  - uid: NuvTools.Payment.DTOs.Requests.PaymentInvoiceRequest
+    name: PaymentInvoiceRequest
+  - name: ','
+  - name: " "
+  - uid: System.Threading.CancellationToken
+    name: CancellationToken
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  - name: )
+  spec.vb:
+  - uid: NuvTools.Payment.Contracts.IPaymentInvoiceClient.CreateInvoiceAsync(NuvTools.Payment.DTOs.Requests.PaymentInvoiceRequest,System.Threading.CancellationToken)
+    name: CreateInvoiceAsync
+  - name: (
+  - uid: NuvTools.Payment.DTOs.Requests.PaymentInvoiceRequest
+    name: PaymentInvoiceRequest
+  - name: ','
+  - name: " "
+  - uid: System.Threading.CancellationToken
+    name: CancellationToken
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  - name: )
+- uid: NuvTools.Payment.DTOs.Requests.PaymentInvoiceRequest
+  commentId: T:NuvTools.Payment.DTOs.Requests.PaymentInvoiceRequest
+  parent: NuvTools.Payment.DTOs.Requests
+  href: NuvTools.Payment.DTOs.Requests.PaymentInvoiceRequest.html
+  name: PaymentInvoiceRequest
+  nameWithType: PaymentInvoiceRequest
+  fullName: NuvTools.Payment.DTOs.Requests.PaymentInvoiceRequest
+- uid: System.Threading.CancellationToken
+  commentId: T:System.Threading.CancellationToken
+  parent: System.Threading
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  name: CancellationToken
+  nameWithType: CancellationToken
+  fullName: System.Threading.CancellationToken
+- uid: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{NuvTools.Payment.DTOs.PaymentInvoiceDTO}}
+  commentId: T:System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{NuvTools.Payment.DTOs.PaymentInvoiceDTO}}
+  parent: System.Threading.Tasks
+  definition: System.Threading.Tasks.Task`1
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<IResult<PaymentInvoiceDTO>>
+  nameWithType: Task<IResult<PaymentInvoiceDTO>>
+  fullName: System.Threading.Tasks.Task<NuvTools.Common.ResultWrapper.IResult<NuvTools.Payment.DTOs.PaymentInvoiceDTO>>
+  nameWithType.vb: Task(Of IResult(Of PaymentInvoiceDTO))
+  fullName.vb: System.Threading.Tasks.Task(Of NuvTools.Common.ResultWrapper.IResult(Of NuvTools.Payment.DTOs.PaymentInvoiceDTO))
+  name.vb: Task(Of IResult(Of PaymentInvoiceDTO))
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - uid: NuvTools.Common.ResultWrapper.IResult`1
+    name: IResult
+    isExternal: true
+  - name: <
+  - uid: NuvTools.Payment.DTOs.PaymentInvoiceDTO
+    name: PaymentInvoiceDTO
+    href: NuvTools.Payment.DTOs.PaymentInvoiceDTO.html
+  - name: '>'
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: NuvTools.Common.ResultWrapper.IResult`1
+    name: IResult
+    isExternal: true
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: NuvTools.Payment.DTOs.PaymentInvoiceDTO
+    name: PaymentInvoiceDTO
+    href: NuvTools.Payment.DTOs.PaymentInvoiceDTO.html
+  - name: )
+  - name: )
+- uid: NuvTools.Payment.DTOs.Requests
+  commentId: N:NuvTools.Payment.DTOs.Requests
+  name: NuvTools.Payment.DTOs.Requests
+  nameWithType: NuvTools.Payment.DTOs.Requests
+  fullName: NuvTools.Payment.DTOs.Requests
+  spec.csharp:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Payment
+    name: Payment
+  - name: .
+  - uid: NuvTools.Payment.DTOs
+    name: DTOs
+  - name: .
+  - uid: NuvTools.Payment.DTOs.Requests
+    name: Requests
+  spec.vb:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Payment
+    name: Payment
+  - name: .
+  - uid: NuvTools.Payment.DTOs
+    name: DTOs
+  - name: .
+  - uid: NuvTools.Payment.DTOs.Requests
+    name: Requests
+- uid: System.Threading
+  commentId: N:System.Threading
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Threading
+  nameWithType: System.Threading
+  fullName: System.Threading
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+- uid: System.Threading.Tasks.Task`1
+  commentId: T:System.Threading.Tasks.Task`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<TResult>
+  nameWithType: Task<TResult>
+  fullName: System.Threading.Tasks.Task<TResult>
+  nameWithType.vb: Task(Of TResult)
+  fullName.vb: System.Threading.Tasks.Task(Of TResult)
+  name.vb: Task(Of TResult)
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - name: TResult
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TResult
+  - name: )
+- uid: System.Threading.Tasks
+  commentId: N:System.Threading.Tasks
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Threading.Tasks
+  nameWithType: System.Threading.Tasks
+  fullName: System.Threading.Tasks
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+- uid: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.GetInvoiceAsync*
+  commentId: Overload:NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.GetInvoiceAsync
+  href: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.html#NuvTools_Payment_Stripe_ApiClient_Services_StripeInvoiceApiClient_GetInvoiceAsync_System_String_System_Threading_CancellationToken_
+  name: GetInvoiceAsync
+  nameWithType: StripeInvoiceApiClient.GetInvoiceAsync
+  fullName: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.GetInvoiceAsync
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.ListInvoicesAsync*
+  commentId: Overload:NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.ListInvoicesAsync
+  href: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.html#NuvTools_Payment_Stripe_ApiClient_Services_StripeInvoiceApiClient_ListInvoicesAsync_System_String_System_String_System_Int32_System_Threading_CancellationToken_
+  name: ListInvoicesAsync
+  nameWithType: StripeInvoiceApiClient.ListInvoicesAsync
+  fullName: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.ListInvoicesAsync
+- uid: NuvTools.Payment.Contracts.IPaymentInvoiceClient.ListInvoicesAsync(System.String,System.String,System.Int32,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Contracts.IPaymentInvoiceClient.ListInvoicesAsync(System.String,System.String,System.Int32,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Contracts.IPaymentInvoiceClient
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: ListInvoicesAsync(string, string, int, CancellationToken)
+  nameWithType: IPaymentInvoiceClient.ListInvoicesAsync(string, string, int, CancellationToken)
+  fullName: NuvTools.Payment.Contracts.IPaymentInvoiceClient.ListInvoicesAsync(string, string, int, System.Threading.CancellationToken)
+  nameWithType.vb: IPaymentInvoiceClient.ListInvoicesAsync(String, String, Integer, CancellationToken)
+  fullName.vb: NuvTools.Payment.Contracts.IPaymentInvoiceClient.ListInvoicesAsync(String, String, Integer, System.Threading.CancellationToken)
+  name.vb: ListInvoicesAsync(String, String, Integer, CancellationToken)
+  spec.csharp:
+  - uid: NuvTools.Payment.Contracts.IPaymentInvoiceClient.ListInvoicesAsync(System.String,System.String,System.Int32,System.Threading.CancellationToken)
+    name: ListInvoicesAsync
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Threading.CancellationToken
+    name: CancellationToken
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  - name: )
+  spec.vb:
+  - uid: NuvTools.Payment.Contracts.IPaymentInvoiceClient.ListInvoicesAsync(System.String,System.String,System.Int32,System.Threading.CancellationToken)
+    name: ListInvoicesAsync
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: ','
+  - name: " "
+  - uid: System.Threading.CancellationToken
+    name: CancellationToken
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  - name: )
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{NuvTools.Payment.DTOs.PaymentInvoicePageDTO}}
+  commentId: T:System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{NuvTools.Payment.DTOs.PaymentInvoicePageDTO}}
+  parent: System.Threading.Tasks
+  definition: System.Threading.Tasks.Task`1
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<IResult<PaymentInvoicePageDTO>>
+  nameWithType: Task<IResult<PaymentInvoicePageDTO>>
+  fullName: System.Threading.Tasks.Task<NuvTools.Common.ResultWrapper.IResult<NuvTools.Payment.DTOs.PaymentInvoicePageDTO>>
+  nameWithType.vb: Task(Of IResult(Of PaymentInvoicePageDTO))
+  fullName.vb: System.Threading.Tasks.Task(Of NuvTools.Common.ResultWrapper.IResult(Of NuvTools.Payment.DTOs.PaymentInvoicePageDTO))
+  name.vb: Task(Of IResult(Of PaymentInvoicePageDTO))
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - uid: NuvTools.Common.ResultWrapper.IResult`1
+    name: IResult
+    isExternal: true
+  - name: <
+  - uid: NuvTools.Payment.DTOs.PaymentInvoicePageDTO
+    name: PaymentInvoicePageDTO
+    href: NuvTools.Payment.DTOs.PaymentInvoicePageDTO.html
+  - name: '>'
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: NuvTools.Common.ResultWrapper.IResult`1
+    name: IResult
+    isExternal: true
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: NuvTools.Payment.DTOs.PaymentInvoicePageDTO
+    name: PaymentInvoicePageDTO
+    href: NuvTools.Payment.DTOs.PaymentInvoicePageDTO.html
+  - name: )
+  - name: )
+- uid: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.GetInvoicePdfAsync*
+  commentId: Overload:NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.GetInvoicePdfAsync
+  href: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.html#NuvTools_Payment_Stripe_ApiClient_Services_StripeInvoiceApiClient_GetInvoicePdfAsync_System_String_System_Threading_CancellationToken_
+  name: GetInvoicePdfAsync
+  nameWithType: StripeInvoiceApiClient.GetInvoicePdfAsync
+  fullName: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.GetInvoicePdfAsync
+- uid: NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetInvoicePdfAsync(System.String,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetInvoicePdfAsync(System.String,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Contracts.IPaymentInvoiceClient
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: GetInvoicePdfAsync(string, CancellationToken)
+  nameWithType: IPaymentInvoiceClient.GetInvoicePdfAsync(string, CancellationToken)
+  fullName: NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetInvoicePdfAsync(string, System.Threading.CancellationToken)
+  nameWithType.vb: IPaymentInvoiceClient.GetInvoicePdfAsync(String, CancellationToken)
+  fullName.vb: NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetInvoicePdfAsync(String, System.Threading.CancellationToken)
+  name.vb: GetInvoicePdfAsync(String, CancellationToken)
+  spec.csharp:
+  - uid: NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetInvoicePdfAsync(System.String,System.Threading.CancellationToken)
+    name: GetInvoicePdfAsync
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Threading.CancellationToken
+    name: CancellationToken
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  - name: )
+  spec.vb:
+  - uid: NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetInvoicePdfAsync(System.String,System.Threading.CancellationToken)
+    name: GetInvoicePdfAsync
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Threading.CancellationToken
+    name: CancellationToken
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  - name: )
+- uid: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{NuvTools.Payment.DTOs.PaymentDocumentDTO}}
+  commentId: T:System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{NuvTools.Payment.DTOs.PaymentDocumentDTO}}
+  parent: System.Threading.Tasks
+  definition: System.Threading.Tasks.Task`1
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<IResult<PaymentDocumentDTO>>
+  nameWithType: Task<IResult<PaymentDocumentDTO>>
+  fullName: System.Threading.Tasks.Task<NuvTools.Common.ResultWrapper.IResult<NuvTools.Payment.DTOs.PaymentDocumentDTO>>
+  nameWithType.vb: Task(Of IResult(Of PaymentDocumentDTO))
+  fullName.vb: System.Threading.Tasks.Task(Of NuvTools.Common.ResultWrapper.IResult(Of NuvTools.Payment.DTOs.PaymentDocumentDTO))
+  name.vb: Task(Of IResult(Of PaymentDocumentDTO))
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - uid: NuvTools.Common.ResultWrapper.IResult`1
+    name: IResult
+    isExternal: true
+  - name: <
+  - uid: NuvTools.Payment.DTOs.PaymentDocumentDTO
+    name: PaymentDocumentDTO
+    href: NuvTools.Payment.DTOs.PaymentDocumentDTO.html
+  - name: '>'
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: NuvTools.Common.ResultWrapper.IResult`1
+    name: IResult
+    isExternal: true
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: NuvTools.Payment.DTOs.PaymentDocumentDTO
+    name: PaymentDocumentDTO
+    href: NuvTools.Payment.DTOs.PaymentDocumentDTO.html
+  - name: )
+  - name: )
+- uid: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.PayInvoiceAsync*
+  commentId: Overload:NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.PayInvoiceAsync
+  href: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.html#NuvTools_Payment_Stripe_ApiClient_Services_StripeInvoiceApiClient_PayInvoiceAsync_System_String_System_Threading_CancellationToken_
+  name: PayInvoiceAsync
+  nameWithType: StripeInvoiceApiClient.PayInvoiceAsync
+  fullName: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.PayInvoiceAsync
+- uid: NuvTools.Payment.Contracts.IPaymentInvoiceClient.PayInvoiceAsync(System.String,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Contracts.IPaymentInvoiceClient.PayInvoiceAsync(System.String,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Contracts.IPaymentInvoiceClient
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: PayInvoiceAsync(string, CancellationToken)
+  nameWithType: IPaymentInvoiceClient.PayInvoiceAsync(string, CancellationToken)
+  fullName: NuvTools.Payment.Contracts.IPaymentInvoiceClient.PayInvoiceAsync(string, System.Threading.CancellationToken)
+  nameWithType.vb: IPaymentInvoiceClient.PayInvoiceAsync(String, CancellationToken)
+  fullName.vb: NuvTools.Payment.Contracts.IPaymentInvoiceClient.PayInvoiceAsync(String, System.Threading.CancellationToken)
+  name.vb: PayInvoiceAsync(String, CancellationToken)
+  spec.csharp:
+  - uid: NuvTools.Payment.Contracts.IPaymentInvoiceClient.PayInvoiceAsync(System.String,System.Threading.CancellationToken)
+    name: PayInvoiceAsync
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Threading.CancellationToken
+    name: CancellationToken
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  - name: )
+  spec.vb:
+  - uid: NuvTools.Payment.Contracts.IPaymentInvoiceClient.PayInvoiceAsync(System.String,System.Threading.CancellationToken)
+    name: PayInvoiceAsync
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Threading.CancellationToken
+    name: CancellationToken
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  - name: )
+- uid: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.CreateCreditNoteAsync*
+  commentId: Overload:NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.CreateCreditNoteAsync
+  href: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.html#NuvTools_Payment_Stripe_ApiClient_Services_StripeInvoiceApiClient_CreateCreditNoteAsync_NuvTools_Payment_DTOs_Requests_PaymentCreditNoteRequest_System_Threading_CancellationToken_
+  name: CreateCreditNoteAsync
+  nameWithType: StripeInvoiceApiClient.CreateCreditNoteAsync
+  fullName: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.CreateCreditNoteAsync
+- uid: NuvTools.Payment.Contracts.IPaymentInvoiceClient.CreateCreditNoteAsync(NuvTools.Payment.DTOs.Requests.PaymentCreditNoteRequest,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Contracts.IPaymentInvoiceClient.CreateCreditNoteAsync(NuvTools.Payment.DTOs.Requests.PaymentCreditNoteRequest,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Contracts.IPaymentInvoiceClient
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  name: CreateCreditNoteAsync(PaymentCreditNoteRequest, CancellationToken)
+  nameWithType: IPaymentInvoiceClient.CreateCreditNoteAsync(PaymentCreditNoteRequest, CancellationToken)
+  fullName: NuvTools.Payment.Contracts.IPaymentInvoiceClient.CreateCreditNoteAsync(NuvTools.Payment.DTOs.Requests.PaymentCreditNoteRequest, System.Threading.CancellationToken)
+  spec.csharp:
+  - uid: NuvTools.Payment.Contracts.IPaymentInvoiceClient.CreateCreditNoteAsync(NuvTools.Payment.DTOs.Requests.PaymentCreditNoteRequest,System.Threading.CancellationToken)
+    name: CreateCreditNoteAsync
+  - name: (
+  - uid: NuvTools.Payment.DTOs.Requests.PaymentCreditNoteRequest
+    name: PaymentCreditNoteRequest
+  - name: ','
+  - name: " "
+  - uid: System.Threading.CancellationToken
+    name: CancellationToken
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  - name: )
+  spec.vb:
+  - uid: NuvTools.Payment.Contracts.IPaymentInvoiceClient.CreateCreditNoteAsync(NuvTools.Payment.DTOs.Requests.PaymentCreditNoteRequest,System.Threading.CancellationToken)
+    name: CreateCreditNoteAsync
+  - name: (
+  - uid: NuvTools.Payment.DTOs.Requests.PaymentCreditNoteRequest
+    name: PaymentCreditNoteRequest
+  - name: ','
+  - name: " "
+  - uid: System.Threading.CancellationToken
+    name: CancellationToken
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  - name: )
+- uid: NuvTools.Payment.DTOs.Requests.PaymentCreditNoteRequest
+  commentId: T:NuvTools.Payment.DTOs.Requests.PaymentCreditNoteRequest
+  parent: NuvTools.Payment.DTOs.Requests
+  href: NuvTools.Payment.DTOs.Requests.PaymentCreditNoteRequest.html
+  name: PaymentCreditNoteRequest
+  nameWithType: PaymentCreditNoteRequest
+  fullName: NuvTools.Payment.DTOs.Requests.PaymentCreditNoteRequest
+- uid: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{NuvTools.Payment.DTOs.PaymentCreditNoteDTO}}
+  commentId: T:System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{NuvTools.Payment.DTOs.PaymentCreditNoteDTO}}
+  parent: System.Threading.Tasks
+  definition: System.Threading.Tasks.Task`1
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<IResult<PaymentCreditNoteDTO>>
+  nameWithType: Task<IResult<PaymentCreditNoteDTO>>
+  fullName: System.Threading.Tasks.Task<NuvTools.Common.ResultWrapper.IResult<NuvTools.Payment.DTOs.PaymentCreditNoteDTO>>
+  nameWithType.vb: Task(Of IResult(Of PaymentCreditNoteDTO))
+  fullName.vb: System.Threading.Tasks.Task(Of NuvTools.Common.ResultWrapper.IResult(Of NuvTools.Payment.DTOs.PaymentCreditNoteDTO))
+  name.vb: Task(Of IResult(Of PaymentCreditNoteDTO))
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - uid: NuvTools.Common.ResultWrapper.IResult`1
+    name: IResult
+    isExternal: true
+  - name: <
+  - uid: NuvTools.Payment.DTOs.PaymentCreditNoteDTO
+    name: PaymentCreditNoteDTO
+    href: NuvTools.Payment.DTOs.PaymentCreditNoteDTO.html
+  - name: '>'
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: NuvTools.Common.ResultWrapper.IResult`1
+    name: IResult
+    isExternal: true
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: NuvTools.Payment.DTOs.PaymentCreditNoteDTO
+    name: PaymentCreditNoteDTO
+    href: NuvTools.Payment.DTOs.PaymentCreditNoteDTO.html
+  - name: )
+  - name: )
+- uid: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.GetCreditNoteAsync*
+  commentId: Overload:NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.GetCreditNoteAsync
+  href: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.html#NuvTools_Payment_Stripe_ApiClient_Services_StripeInvoiceApiClient_GetCreditNoteAsync_System_String_System_Threading_CancellationToken_
+  name: GetCreditNoteAsync
+  nameWithType: StripeInvoiceApiClient.GetCreditNoteAsync
+  fullName: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.GetCreditNoteAsync
+- uid: NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetCreditNoteAsync(System.String,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetCreditNoteAsync(System.String,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Contracts.IPaymentInvoiceClient
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: GetCreditNoteAsync(string, CancellationToken)
+  nameWithType: IPaymentInvoiceClient.GetCreditNoteAsync(string, CancellationToken)
+  fullName: NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetCreditNoteAsync(string, System.Threading.CancellationToken)
+  nameWithType.vb: IPaymentInvoiceClient.GetCreditNoteAsync(String, CancellationToken)
+  fullName.vb: NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetCreditNoteAsync(String, System.Threading.CancellationToken)
+  name.vb: GetCreditNoteAsync(String, CancellationToken)
+  spec.csharp:
+  - uid: NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetCreditNoteAsync(System.String,System.Threading.CancellationToken)
+    name: GetCreditNoteAsync
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Threading.CancellationToken
+    name: CancellationToken
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  - name: )
+  spec.vb:
+  - uid: NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetCreditNoteAsync(System.String,System.Threading.CancellationToken)
+    name: GetCreditNoteAsync
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Threading.CancellationToken
+    name: CancellationToken
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  - name: )
+- uid: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.GetCreditNotePdfAsync*
+  commentId: Overload:NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.GetCreditNotePdfAsync
+  href: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.html#NuvTools_Payment_Stripe_ApiClient_Services_StripeInvoiceApiClient_GetCreditNotePdfAsync_System_String_System_Threading_CancellationToken_
+  name: GetCreditNotePdfAsync
+  nameWithType: StripeInvoiceApiClient.GetCreditNotePdfAsync
+  fullName: NuvTools.Payment.Stripe.ApiClient.Services.StripeInvoiceApiClient.GetCreditNotePdfAsync
+- uid: NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetCreditNotePdfAsync(System.String,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetCreditNotePdfAsync(System.String,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Contracts.IPaymentInvoiceClient
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: GetCreditNotePdfAsync(string, CancellationToken)
+  nameWithType: IPaymentInvoiceClient.GetCreditNotePdfAsync(string, CancellationToken)
+  fullName: NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetCreditNotePdfAsync(string, System.Threading.CancellationToken)
+  nameWithType.vb: IPaymentInvoiceClient.GetCreditNotePdfAsync(String, CancellationToken)
+  fullName.vb: NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetCreditNotePdfAsync(String, System.Threading.CancellationToken)
+  name.vb: GetCreditNotePdfAsync(String, CancellationToken)
+  spec.csharp:
+  - uid: NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetCreditNotePdfAsync(System.String,System.Threading.CancellationToken)
+    name: GetCreditNotePdfAsync
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Threading.CancellationToken
+    name: CancellationToken
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  - name: )
+  spec.vb:
+  - uid: NuvTools.Payment.Contracts.IPaymentInvoiceClient.GetCreditNotePdfAsync(System.String,System.Threading.CancellationToken)
+    name: GetCreditNotePdfAsync
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Threading.CancellationToken
+    name: CancellationToken
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  - name: )

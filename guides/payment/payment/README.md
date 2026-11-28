@@ -6,11 +6,11 @@ Payment abstraction library and API clients for Brazilian financial services. Pa
 
 | Project | Target | Description |
 |---------|--------|-------------|
-| **NuvTools.Payment** | net8.0, net9.0, net10.0 | Core payment abstractions: the card, payee, charge, refund and webhook contracts a card provider implements, their DTOs, and the shared HttpClient infrastructure. |
-| **NuvTools.Payment.BancoDoBrasil.ApiClient** | net10.0 | API client for Banco do Brasil bank slip payment services. |
-| **NuvTools.Payment.Sicoob.ApiClient** | net10.0 | API client for Sicoob bank slip services. |
-| **NuvTools.Payment.Omie.ApiClient** | net10.0 | API client for Omie ERP: service orders, accounts receivable, and bank slip (boleto) generation. |
-| **NuvTools.Payment.Stripe.ApiClient** | net10.0 | Stripe's implementation of the `NuvTools.Payment` contracts: customers and saved payment methods, Connect Express onboarding, separate charges and transfers, refunds, and webhook signature verification. |
+| **NuvTools.Payment** | net8.0, net9.0, net10.0, net11.0 | Core payment abstractions: the card, payee, charge, refund and webhook contracts a card provider implements, their DTOs, and the shared HttpClient infrastructure. |
+| **NuvTools.Payment.BancoDoBrasil.ApiClient** | net10.0, net11.0 | API client for Banco do Brasil bank slip payment services. |
+| **NuvTools.Payment.Sicoob.ApiClient** | net10.0, net11.0 | API client for Sicoob bank slip services. |
+| **NuvTools.Payment.Omie.ApiClient** | net10.0, net11.0 | API client for Omie ERP: service orders, accounts receivable, and bank slip (boleto) generation. |
+| **NuvTools.Payment.Stripe.ApiClient** | net10.0, net11.0 | Stripe's implementation of the `NuvTools.Payment` contracts: customers and saved payment methods, Connect onboarding, separate charges and transfers, refunds, and webhook signature verification. |
 
 ## NuvTools.Payment — the card-provider contracts
 
@@ -19,16 +19,24 @@ capabilities, and they are declared here so that the application layer never ref
 
 | Contract | What it is for |
 |---|---|
-| `IPaymentCustomerClient` | Who is charged, and the payment method they saved — including a provider-hosted page, so no card and no provider script reach the caller's own origin |
-| `IPayeeAccountClient` | An account the platform can pay, and the hosted onboarding that makes it payable |
+| `IPaymentCustomerClient` | Who is charged (created, renamed, deleted), and the payment methods they saved: a setup intent for the caller's own form, or a provider-hosted page; listing, removing and choosing the default card |
+| `IPayeeAccountClient` | An account the platform can pay, and the onboarding that makes it payable — the provider's screens, or the application's own form sending tokens |
 | `IPaymentChargeClient` | Charging a customer, and transferring to a payee — two calls, never one destination charge |
 | `IPaymentRefundClient` | Giving money back, in whole or in part. Its own contract because refunding is not the inverse of charging: it names a payment rather than a customer, and a caller that may charge is not automatically one that may refund |
+| `IPaymentSubscriptionClient` | Recurring billing run by the provider: a subscription to a price found by its lookup key, started from a saved card (or a hosted checkout), cancelled at the period end or resumed, and read as it stands now |
+| `IPaymentInvoiceClient` | Invoices kept by the provider — its subscriptions' and the ones the caller issues for usage it measured — listed, paid again, credited back, and their PDFs fetched server side |
+| `IPaymentPriceClient` | The provider's prices read by their lookup keys — amount, currency and interval — so a catalogue can show what a plan costs before it is bought |
 | `IPaymentWebhookVerifier` | The signature check, and the payload read into the fields a caller acts on |
 
 Amounts are always in the currency's **minor units**; `PaymentMoney` converts, rounding once.
 `PaymentStatusType` and `PaymentEventType` are the provider-neutral vocabularies a client maps its
-own onto — four payment outcomes and five kinds of event, because those are the ones that change what
-the caller does next.
+own onto — four payment outcomes and the kinds of event that change what the caller does next.
+`PaymentSubscriptionStatusType` does the same for a subscription, and a completed checkout carries a
+`PaymentCheckoutType`, so two services sharing one provider account each act only on their own.
+
+**A subscription's state is read, not pieced together from events.** Events arrive at least once and in
+no guaranteed order, so a caller that receives one about a subscription asks
+`IPaymentSubscriptionClient.GetSubscriptionAsync` for where it stands and stores that.
 
 **Refunding does not claw back a payee.** The money already transferred is the caller's to reconcile,
 by netting it off what that payee is owed next. Providers do offer a transfer reversal, and using it
@@ -50,12 +58,33 @@ Stripe's implementation of those contracts, over the official `Stripe.net` SDK.
 ### Features
 
 - Customers and saved payment methods (`SetupIntent`, off-session, and a hosted Checkout page)
-- Connect **Express** onboarding: account, hosted account link, and account status
+- Connect onboarding: account (by type, or by controller properties with `ConnectDashboardType`), hosted
+  account link, embedded account session, and account status with what is still due field by field
+- **The application's own onboarding form** without identity data on its servers: the browser turns the
+  details into account, person and bank-account tokens with Stripe.js and the publishable key, and
+  `UpdateAccountAsync` / `SavePersonAsync` pass the tokens on. The terms acceptance goes inside the
+  account token (`tos_shown_and_accepted`): Stripe refuses `tos_acceptance` next to one. Stripe.js
+  drops `political_exposure` from a person token, so `SavePersonAsync` takes it as `politicallyExposed`
+  and records it in a call of its own right after the token
 - **Separate charges and transfers** - one charge can pay several connected accounts, which a
   destination charge cannot express
 - Full and partial **refunds**, deliberately without `ReverseTransfer`
 - Caller-supplied idempotency keys on every money-moving call
-- Webhook signature verification, with a separate secret for the Connect endpoint
+- **Subscriptions** on Stripe Billing, the price found by its lookup key: started from a saved card
+  (`payment_behavior=allow_incomplete`; a card asking for 3-D Secure returns the client secret the
+  caller's page confirms with), or through Checkout; cancelled at the period end and resumed; the
+  customer portal; the subscription read with its status, price key and period
+- **Invoices** on Stripe Invoicing: one issued for the caller's own lines in keyed steps (draft, items,
+  finalization, one charge), so a repeat after a failure part-way issues nothing twice; a refused first
+  charge leaves it open rather than failing the call. Listed without drafts, paid again after a card
+  change, credited back with a credit note refunded to the card, and the invoice and credit note PDFs
+  downloaded by the server, since Stripe's link to them needs no credential
+- Saved cards listed with their expiry and the default marked, and removed (detached)
+- Transfers funded by a given charge (`SourceChargeId`, Stripe's `source_transaction`), so a payee is
+  paid out of the invoice that collected the money
+- Webhook signature verification, with a separate secret for the Connect endpoint, and the
+  subscription, checkout, invoice and credit note events read into `PaymentEventDTO.SubscriptionId`,
+  `CheckoutType` and `InvoiceId`
 
 ### Configuration
 
@@ -81,7 +110,9 @@ The rest are **the application's decisions, not this package's**:
 
 | Setting | Default | |
 |---|---|---|
-| `ConnectAccountType` | `express` | The kind of connected account created for a payee: `express`, `standard` or `custom`. |
+| `ConnectAccountType` | `express` | The kind of connected account created for a payee: `express`, `standard` or `custom`. Read only when `ConnectDashboardType` is blank. |
+| `ConnectDashboardType` | blank | `express`, `full` or `none`: creates the account by controller properties instead of a type. `none` makes the platform pay Stripe's fees and answer for losses. |
+| `ConnectRequirementCollection` | `stripe` | `application` makes the platform keep the account's information up to date, which is what lets it collect the details in a form of its own, and turns Stripe's sign-in off in the embedded onboarding. |
 | `ConnectCapabilities` | `transfers` | What a connected account asks for, by Stripe's names. Stripe decides per country which combinations it accepts — Brazil refuses `transfers` without `card_payments` — so an application lists what its payees' countries need. |
 | `PaymentMethodTypes` | empty | The methods a customer may save on the hosted page, by Stripe's names. Empty offers whatever the Stripe account has enabled for the currency of the request; an application that can only charge cards afterwards lists `card`. |
 
@@ -95,7 +126,7 @@ services.AddStripeApiClient(configuration);
 ```
 
 Injects Stripe behind `IPaymentCustomerClient`, `IPayeeAccountClient`, `IPaymentChargeClient`,
-`IPaymentRefundClient` and `IPaymentWebhookVerifier` — so this call, in the composition root, is the
+`IPaymentRefundClient`, `IPaymentSubscriptionClient`, `IPaymentInvoiceClient`, `IPaymentPriceClient` and `IPaymentWebhookVerifier` — so this call, in the composition root, is the
 only place the application names Stripe. Each method returns `IResult<T>`, so a declined card is a result to read rather than an
 exception to catch.
 
@@ -208,6 +239,8 @@ The bank-slip and ERP clients expose their own contracts (`ISicoobBankSlipApiCli
 ```bash
 dotnet build NuvTools.Payment.slnx
 ```
+
+Building requires the .NET 11 SDK. Each target framework references the .NET platform packages (`Microsoft.Extensions.*`) from its own .NET line (`net8.0` → 8.0.x, `net9.0` → 9.0.x, `net10.0` → 10.0.x, `net11.0` → 11.0.x). The test projects target `net10.0` and `net11.0`.
 
 ## Releasing
 

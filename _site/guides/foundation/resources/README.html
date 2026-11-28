@@ -97,8 +97,13 @@
 <li><strong>477+ Localized Resources</strong>: 49 actions, 311 fields, 117 messages</li>
 <li><strong>Strongly-Typed Access</strong>: Static properties with compile-time safety</li>
 <li><strong>ResourceManager Support</strong>: Runtime key lookup for dynamic scenarios</li>
-<li><strong>.NET Multi-targeting</strong>: Supports .NET 8, 9, and 10</li>
+<li><strong>.NET Multi-targeting</strong>: Supports .NET 8, 9, 10, and 11</li>
 <li><strong>FluentValidation Integration</strong>: Dedicated resources for FluentValidation messages</li>
+</ul>
+<h2 id="whats-new-in-v1100">What's New in v11.0.0</h2>
+<ul>
+<li><strong>.NET 11 Support</strong>: Now targets <code>net8.0</code>, <code>net9.0</code>, <code>net10.0</code> and <code>net11.0</code> (target framework names normalized)</li>
+<li><strong>Version Alignment</strong>: The major version follows the newest supported .NET, as with 10.x</li>
 </ul>
 <h2 id="whats-new-in-v1000">What's New in v10.0.0</h2>
 <ul>
@@ -194,6 +199,7 @@ var localizedAction = Actions.ResourceManager.GetString(&quot;Add&quot;, new Cul
 var notEmptyMsg = FluentValidationMessages.ResourceManager.GetString(&quot;NotEmpty&quot;);
 </code></pre>
 <h2 id="building-the-project">Building the Project</h2>
+<p>Building requires the .NET 11 SDK (the package itself can be consumed from any of .NET 8–11).</p>
 <pre><code class="lang-bash"># Build
 dotnet build
 
@@ -243,6 +249,7 @@ dotnet pack -c Release
 <li>.NET 8</li>
 <li>.NET 9</li>
 <li>.NET 10</li>
+<li>.NET 11</li>
 </ul>
 <h2 id="contributing">Contributing</h2>
 <p>Contributions are welcome! Please feel free to submit a Pull Request.</p>

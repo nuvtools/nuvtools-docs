@@ -5,7 +5,7 @@ Run from anywhere, with the Framework repositories checked out next to nuvtools-
     python tools/generate.py
 
 It writes:
-- docfx.json, whose API metadata section documents each area's projects (net10.0);
+- docfx.json, whose API metadata section documents each area's projects (net10.0, see build_docfx);
 - guides/<area>/index.md, an overview with the package table and a dependency diagram, read
   from each project's .csproj (description and references);
 - guides/<area>/<repo>/, a copy of each repository's README.md and docs/*.md;
@@ -217,7 +217,7 @@ def main():
         "",
         "# API reference",
         "",
-        "Every public type of the published packages, generated from their source for .NET 10. "
+        "Every public type of the published packages, generated from their source (identical on .NET 8, 9, 10 and 11). "
         "Pick a namespace below, or search from the top bar.",
         "",
     ]
@@ -230,6 +230,10 @@ def main():
             {
                 "src": [{"files": [p[1] for p in projects], "src": "../"}],
                 "dest": f"api/{key}",
+                # net10.0, not net11.0: docfx 2.81's Roslyn cannot load the .NET 11 SDK's Razor
+                # source generator, so the Blazor components only compile under a .NET 10 SDK
+                # (run docfx with DOTNET_ROOT pointing at one). The public API is the same on
+                # every target framework.
                 "properties": {"TargetFramework": "net10.0"},
                 "outputFormat": "mref",
                 "includePrivateMembers": False,

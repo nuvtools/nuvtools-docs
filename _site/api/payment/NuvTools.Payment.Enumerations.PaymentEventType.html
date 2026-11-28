@@ -117,6 +117,39 @@ Enum PaymentEventType
   <h2 id="fields">Fields
 </h2>
   <dl class="parameters">
+    <dt id="NuvTools_Payment_Enumerations_PaymentEventType_CheckoutCompleted"><code>CheckoutCompleted = 6</code></dt>
+  
+  <dd><p>A provider-hosted checkout was completed. Its purpose is in
+<a class="xref" href="NuvTools.Payment.DTOs.PaymentEventDTO.html#NuvTools_Payment_DTOs_PaymentEventDTO_CheckoutType">CheckoutType</a>; a caller acts only on the ones it opened.</p>
+</dd>
+    <dt id="NuvTools_Payment_Enumerations_PaymentEventType_CreditNoteIssued"><code>CreditNoteIssued = 15</code></dt>
+  
+  <dd><p>A credit note was issued against an invoice, refunding part or all of it.</p>
+</dd>
+    <dt id="NuvTools_Payment_Enumerations_PaymentEventType_InvoiceFinalized"><code>InvoiceFinalized = 11</code></dt>
+  
+  <dd><p>An invoice was issued: it has its number now, and its charge follows.</p>
+</dd>
+    <dt id="NuvTools_Payment_Enumerations_PaymentEventType_InvoicePaid"><code>InvoicePaid = 9</code></dt>
+  
+  <dd><p>A subscription's invoice was paid.</p>
+</dd>
+    <dt id="NuvTools_Payment_Enumerations_PaymentEventType_InvoicePaymentActionRequired"><code>InvoicePaymentActionRequired = 12</code></dt>
+  
+  <dd><p>Paying an invoice needs the customer to confirm it — a card asking for its owner.</p>
+</dd>
+    <dt id="NuvTools_Payment_Enumerations_PaymentEventType_InvoicePaymentFailed"><code>InvoicePaymentFailed = 10</code></dt>
+  
+  <dd><p>Paying a subscription's invoice failed; the provider may retry it.</p>
+</dd>
+    <dt id="NuvTools_Payment_Enumerations_PaymentEventType_InvoiceUncollectible"><code>InvoiceUncollectible = 14</code></dt>
+  
+  <dd><p>The provider gave up collecting an invoice.</p>
+</dd>
+    <dt id="NuvTools_Payment_Enumerations_PaymentEventType_InvoiceVoided"><code>InvoiceVoided = 13</code></dt>
+  
+  <dd><p>An invoice was voided; nobody owes it.</p>
+</dd>
     <dt id="NuvTools_Payment_Enumerations_PaymentEventType_PayeeAccountUpdated"><code>PayeeAccountUpdated = 1</code></dt>
   
   <dd><p>What the provider allows a payee to do has changed — being paid out, most of all.</p>
@@ -124,6 +157,10 @@ Enum PaymentEventType
     <dt id="NuvTools_Payment_Enumerations_PaymentEventType_PaymentFailed"><code>PaymentFailed = 4</code></dt>
   
   <dd><p>A payment was refused.</p>
+</dd>
+    <dt id="NuvTools_Payment_Enumerations_PaymentEventType_PaymentMethodRemoved"><code>PaymentMethodRemoved = 16</code></dt>
+  
+  <dd><p>A saved payment method was removed from its customer.</p>
 </dd>
     <dt id="NuvTools_Payment_Enumerations_PaymentEventType_PaymentMethodSaved"><code>PaymentMethodSaved = 2</code></dt>
   
@@ -140,6 +177,14 @@ caller's records are otherwise the last to know.</p>
     <dt id="NuvTools_Payment_Enumerations_PaymentEventType_PaymentSucceeded"><code>PaymentSucceeded = 3</code></dt>
   
   <dd><p>A payment settled.</p>
+</dd>
+    <dt id="NuvTools_Payment_Enumerations_PaymentEventType_SubscriptionChanged"><code>SubscriptionChanged = 7</code></dt>
+  
+  <dd><p>A subscription was started or changed — its plan, its status, its renewal.</p>
+</dd>
+    <dt id="NuvTools_Payment_Enumerations_PaymentEventType_SubscriptionEnded"><code>SubscriptionEnded = 8</code></dt>
+  
+  <dd><p>A subscription ended.</p>
 </dd>
     <dt id="NuvTools_Payment_Enumerations_PaymentEventType_Unknown"><code>Unknown = 0</code></dt>
   

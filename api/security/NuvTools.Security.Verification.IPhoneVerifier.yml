@@ -1,0 +1,412 @@
+### YamlMime:ManagedReference
+items:
+- uid: NuvTools.Security.Verification.IPhoneVerifier
+  commentId: T:NuvTools.Security.Verification.IPhoneVerifier
+  id: IPhoneVerifier
+  parent: NuvTools.Security.Verification
+  children:
+  - NuvTools.Security.Verification.IPhoneVerifier.CheckAsync(System.String,System.String,System.Threading.CancellationToken)
+  - NuvTools.Security.Verification.IPhoneVerifier.StartAsync(System.String,NuvTools.Security.Verification.PhoneVerificationChannelType,System.String,System.Threading.CancellationToken)
+  langs:
+  - csharp
+  - vb
+  name: IPhoneVerifier
+  nameWithType: IPhoneVerifier
+  fullName: NuvTools.Security.Verification.IPhoneVerifier
+  type: Interface
+  assemblies:
+  - NuvTools.Security
+  namespace: NuvTools.Security.Verification
+  summary: >-
+    Proves that a person holds a phone number: a one-time code is sent to it, and the code the person
+
+    types back is checked.
+  remarks: >-
+    <p>
+
+    The provider generates, sends, stores and expires the code. The application never sees it, so it
+
+    has nothing to store, compare or leak; it only asks whether what the person typed was right.
+
+    </p>
+
+    <p>
+
+    Numbers are in E.164 form (<code>+5511987654321</code>). <xref href="NuvTools.Security.Verification.E164PhoneNumber" data-throw-if-not-resolved="false"></xref> turns what a person
+
+    types into that form. Both operations fail closed: a provider that cannot be reached answers
+
+    <xref href="NuvTools.Security.Verification.PhoneVerificationFailureType.Unavailable" data-throw-if-not-resolved="false"></xref>, never success.
+
+    </p>
+  example: []
+  syntax:
+    content: public interface IPhoneVerifier
+    content.vb: Public Interface IPhoneVerifier
+  derivedClasses:
+  - NuvTools.Security.Verification.Twilio.TwilioPhoneVerifier
+- uid: NuvTools.Security.Verification.IPhoneVerifier.StartAsync(System.String,NuvTools.Security.Verification.PhoneVerificationChannelType,System.String,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Security.Verification.IPhoneVerifier.StartAsync(System.String,NuvTools.Security.Verification.PhoneVerificationChannelType,System.String,System.Threading.CancellationToken)
+  id: StartAsync(System.String,NuvTools.Security.Verification.PhoneVerificationChannelType,System.String,System.Threading.CancellationToken)
+  parent: NuvTools.Security.Verification.IPhoneVerifier
+  langs:
+  - csharp
+  - vb
+  name: StartAsync(string, PhoneVerificationChannelType, string?, CancellationToken)
+  nameWithType: IPhoneVerifier.StartAsync(string, PhoneVerificationChannelType, string?, CancellationToken)
+  fullName: NuvTools.Security.Verification.IPhoneVerifier.StartAsync(string, NuvTools.Security.Verification.PhoneVerificationChannelType, string?, System.Threading.CancellationToken)
+  type: Method
+  assemblies:
+  - NuvTools.Security
+  namespace: NuvTools.Security.Verification
+  summary: Sends a new code to the number, replacing any code still pending for it.
+  example: []
+  syntax:
+    content: Task<PhoneVerification> StartAsync(string phoneNumber, PhoneVerificationChannelType channel = PhoneVerificationChannelType.Sms, string? locale = null, CancellationToken cancellationToken = default)
+    parameters:
+    - id: phoneNumber
+      type: System.String
+      description: The number in E.164 form.
+    - id: channel
+      type: NuvTools.Security.Verification.PhoneVerificationChannelType
+      description: How the code reaches the person. Defaults to a text message.
+    - id: locale
+      type: System.String
+      description: >-
+        The language of the message, as an IETF tag (<code>pt-BR</code>, <code>en</code>), or <code>null</code> for the
+
+        provider's choice.
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+      description: Token to cancel the operation.
+    return:
+      type: System.Threading.Tasks.Task{NuvTools.Security.Verification.PhoneVerification}
+      description: Whether the code was sent, and why not when it was not.
+    content.vb: Function StartAsync(phoneNumber As String, channel As PhoneVerificationChannelType = PhoneVerificationChannelType.Sms, locale As String = Nothing, cancellationToken As CancellationToken = Nothing) As Task(Of PhoneVerification)
+  overload: NuvTools.Security.Verification.IPhoneVerifier.StartAsync*
+  nameWithType.vb: IPhoneVerifier.StartAsync(String, PhoneVerificationChannelType, String, CancellationToken)
+  fullName.vb: NuvTools.Security.Verification.IPhoneVerifier.StartAsync(String, NuvTools.Security.Verification.PhoneVerificationChannelType, String, System.Threading.CancellationToken)
+  name.vb: StartAsync(String, PhoneVerificationChannelType, String, CancellationToken)
+- uid: NuvTools.Security.Verification.IPhoneVerifier.CheckAsync(System.String,System.String,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Security.Verification.IPhoneVerifier.CheckAsync(System.String,System.String,System.Threading.CancellationToken)
+  id: CheckAsync(System.String,System.String,System.Threading.CancellationToken)
+  parent: NuvTools.Security.Verification.IPhoneVerifier
+  langs:
+  - csharp
+  - vb
+  name: CheckAsync(string, string, CancellationToken)
+  nameWithType: IPhoneVerifier.CheckAsync(string, string, CancellationToken)
+  fullName: NuvTools.Security.Verification.IPhoneVerifier.CheckAsync(string, string, System.Threading.CancellationToken)
+  type: Method
+  assemblies:
+  - NuvTools.Security
+  namespace: NuvTools.Security.Verification
+  summary: Checks the code the person typed against the one pending for the number.
+  example: []
+  syntax:
+    content: Task<PhoneVerification> CheckAsync(string phoneNumber, string code, CancellationToken cancellationToken = default)
+    parameters:
+    - id: phoneNumber
+      type: System.String
+      description: The number in E.164 form, as it was given to <xref href="NuvTools.Security.Verification.IPhoneVerifier.StartAsync(System.String%2cNuvTools.Security.Verification.PhoneVerificationChannelType%2cSystem.String%2cSystem.Threading.CancellationToken)" data-throw-if-not-resolved="false"></xref>.
+    - id: code
+      type: System.String
+      description: What the person typed.
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+      description: Token to cancel the operation.
+    return:
+      type: System.Threading.Tasks.Task{NuvTools.Security.Verification.PhoneVerification}
+      description: >-
+        <xref href="NuvTools.Security.Verification.PhoneVerification.Succeeded" data-throw-if-not-resolved="false"></xref> only when the code is the pending one. A code is good
+
+        once: after a success the number has no code pending.
+    content.vb: Function CheckAsync(phoneNumber As String, code As String, cancellationToken As CancellationToken = Nothing) As Task(Of PhoneVerification)
+  overload: NuvTools.Security.Verification.IPhoneVerifier.CheckAsync*
+  nameWithType.vb: IPhoneVerifier.CheckAsync(String, String, CancellationToken)
+  fullName.vb: NuvTools.Security.Verification.IPhoneVerifier.CheckAsync(String, String, System.Threading.CancellationToken)
+  name.vb: CheckAsync(String, String, CancellationToken)
+references:
+- uid: NuvTools.Security.Verification.E164PhoneNumber
+  commentId: T:NuvTools.Security.Verification.E164PhoneNumber
+  href: NuvTools.Security.Verification.E164PhoneNumber.html
+  name: E164PhoneNumber
+  nameWithType: E164PhoneNumber
+  fullName: NuvTools.Security.Verification.E164PhoneNumber
+- uid: NuvTools.Security.Verification.PhoneVerificationFailureType.Unavailable
+  commentId: F:NuvTools.Security.Verification.PhoneVerificationFailureType.Unavailable
+  href: NuvTools.Security.Verification.PhoneVerificationFailureType.html#NuvTools_Security_Verification_PhoneVerificationFailureType_Unavailable
+  name: Unavailable
+  nameWithType: PhoneVerificationFailureType.Unavailable
+  fullName: NuvTools.Security.Verification.PhoneVerificationFailureType.Unavailable
+- uid: NuvTools.Security.Verification
+  commentId: N:NuvTools.Security.Verification
+  name: NuvTools.Security.Verification
+  nameWithType: NuvTools.Security.Verification
+  fullName: NuvTools.Security.Verification
+  spec.csharp:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Security
+    name: Security
+  - name: .
+  - uid: NuvTools.Security.Verification
+    name: Verification
+  spec.vb:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Security
+    name: Security
+  - name: .
+  - uid: NuvTools.Security.Verification
+    name: Verification
+- uid: NuvTools.Security.Verification.IPhoneVerifier.StartAsync*
+  commentId: Overload:NuvTools.Security.Verification.IPhoneVerifier.StartAsync
+  href: NuvTools.Security.Verification.IPhoneVerifier.html#NuvTools_Security_Verification_IPhoneVerifier_StartAsync_System_String_NuvTools_Security_Verification_PhoneVerificationChannelType_System_String_System_Threading_CancellationToken_
+  name: StartAsync
+  nameWithType: IPhoneVerifier.StartAsync
+  fullName: NuvTools.Security.Verification.IPhoneVerifier.StartAsync
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: NuvTools.Security.Verification.PhoneVerificationChannelType
+  commentId: T:NuvTools.Security.Verification.PhoneVerificationChannelType
+  parent: NuvTools.Security.Verification
+  href: NuvTools.Security.Verification.PhoneVerificationChannelType.html
+  name: PhoneVerificationChannelType
+  nameWithType: PhoneVerificationChannelType
+  fullName: NuvTools.Security.Verification.PhoneVerificationChannelType
+- uid: System.Threading.CancellationToken
+  commentId: T:System.Threading.CancellationToken
+  parent: System.Threading
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  name: CancellationToken
+  nameWithType: CancellationToken
+  fullName: System.Threading.CancellationToken
+- uid: System.Threading.Tasks.Task{NuvTools.Security.Verification.PhoneVerification}
+  commentId: T:System.Threading.Tasks.Task{NuvTools.Security.Verification.PhoneVerification}
+  parent: System.Threading.Tasks
+  definition: System.Threading.Tasks.Task`1
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<PhoneVerification>
+  nameWithType: Task<PhoneVerification>
+  fullName: System.Threading.Tasks.Task<NuvTools.Security.Verification.PhoneVerification>
+  nameWithType.vb: Task(Of PhoneVerification)
+  fullName.vb: System.Threading.Tasks.Task(Of NuvTools.Security.Verification.PhoneVerification)
+  name.vb: Task(Of PhoneVerification)
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - uid: NuvTools.Security.Verification.PhoneVerification
+    name: PhoneVerification
+    href: NuvTools.Security.Verification.PhoneVerification.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: NuvTools.Security.Verification.PhoneVerification
+    name: PhoneVerification
+    href: NuvTools.Security.Verification.PhoneVerification.html
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.Threading
+  commentId: N:System.Threading
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Threading
+  nameWithType: System.Threading
+  fullName: System.Threading
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+- uid: System.Threading.Tasks.Task`1
+  commentId: T:System.Threading.Tasks.Task`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<TResult>
+  nameWithType: Task<TResult>
+  fullName: System.Threading.Tasks.Task<TResult>
+  nameWithType.vb: Task(Of TResult)
+  fullName.vb: System.Threading.Tasks.Task(Of TResult)
+  name.vb: Task(Of TResult)
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - name: TResult
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TResult
+  - name: )
+- uid: System.Threading.Tasks
+  commentId: N:System.Threading.Tasks
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Threading.Tasks
+  nameWithType: System.Threading.Tasks
+  fullName: System.Threading.Tasks
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+- uid: NuvTools.Security.Verification.IPhoneVerifier.StartAsync(System.String,NuvTools.Security.Verification.PhoneVerificationChannelType,System.String,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Security.Verification.IPhoneVerifier.StartAsync(System.String,NuvTools.Security.Verification.PhoneVerificationChannelType,System.String,System.Threading.CancellationToken)
+  parent: NuvTools.Security.Verification.IPhoneVerifier
+  isExternal: true
+  href: NuvTools.Security.Verification.IPhoneVerifier.html#NuvTools_Security_Verification_IPhoneVerifier_StartAsync_System_String_NuvTools_Security_Verification_PhoneVerificationChannelType_System_String_System_Threading_CancellationToken_
+  name: StartAsync(string, PhoneVerificationChannelType, string, CancellationToken)
+  nameWithType: IPhoneVerifier.StartAsync(string, PhoneVerificationChannelType, string, CancellationToken)
+  fullName: NuvTools.Security.Verification.IPhoneVerifier.StartAsync(string, NuvTools.Security.Verification.PhoneVerificationChannelType, string, System.Threading.CancellationToken)
+  nameWithType.vb: IPhoneVerifier.StartAsync(String, PhoneVerificationChannelType, String, CancellationToken)
+  fullName.vb: NuvTools.Security.Verification.IPhoneVerifier.StartAsync(String, NuvTools.Security.Verification.PhoneVerificationChannelType, String, System.Threading.CancellationToken)
+  name.vb: StartAsync(String, PhoneVerificationChannelType, String, CancellationToken)
+  spec.csharp:
+  - uid: NuvTools.Security.Verification.IPhoneVerifier.StartAsync(System.String,NuvTools.Security.Verification.PhoneVerificationChannelType,System.String,System.Threading.CancellationToken)
+    name: StartAsync
+    href: NuvTools.Security.Verification.IPhoneVerifier.html#NuvTools_Security_Verification_IPhoneVerifier_StartAsync_System_String_NuvTools_Security_Verification_PhoneVerificationChannelType_System_String_System_Threading_CancellationToken_
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: NuvTools.Security.Verification.PhoneVerificationChannelType
+    name: PhoneVerificationChannelType
+    href: NuvTools.Security.Verification.PhoneVerificationChannelType.html
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Threading.CancellationToken
+    name: CancellationToken
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  - name: )
+  spec.vb:
+  - uid: NuvTools.Security.Verification.IPhoneVerifier.StartAsync(System.String,NuvTools.Security.Verification.PhoneVerificationChannelType,System.String,System.Threading.CancellationToken)
+    name: StartAsync
+    href: NuvTools.Security.Verification.IPhoneVerifier.html#NuvTools_Security_Verification_IPhoneVerifier_StartAsync_System_String_NuvTools_Security_Verification_PhoneVerificationChannelType_System_String_System_Threading_CancellationToken_
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: NuvTools.Security.Verification.PhoneVerificationChannelType
+    name: PhoneVerificationChannelType
+    href: NuvTools.Security.Verification.PhoneVerificationChannelType.html
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Threading.CancellationToken
+    name: CancellationToken
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  - name: )
+- uid: NuvTools.Security.Verification.PhoneVerification.Succeeded
+  commentId: P:NuvTools.Security.Verification.PhoneVerification.Succeeded
+  href: NuvTools.Security.Verification.PhoneVerification.html#NuvTools_Security_Verification_PhoneVerification_Succeeded
+  name: Succeeded
+  nameWithType: PhoneVerification.Succeeded
+  fullName: NuvTools.Security.Verification.PhoneVerification.Succeeded
+- uid: NuvTools.Security.Verification.IPhoneVerifier.CheckAsync*
+  commentId: Overload:NuvTools.Security.Verification.IPhoneVerifier.CheckAsync
+  href: NuvTools.Security.Verification.IPhoneVerifier.html#NuvTools_Security_Verification_IPhoneVerifier_CheckAsync_System_String_System_String_System_Threading_CancellationToken_
+  name: CheckAsync
+  nameWithType: IPhoneVerifier.CheckAsync
+  fullName: NuvTools.Security.Verification.IPhoneVerifier.CheckAsync
+- uid: NuvTools.Security.Verification.IPhoneVerifier
+  commentId: T:NuvTools.Security.Verification.IPhoneVerifier
+  parent: NuvTools.Security.Verification
+  href: NuvTools.Security.Verification.IPhoneVerifier.html
+  name: IPhoneVerifier
+  nameWithType: IPhoneVerifier
+  fullName: NuvTools.Security.Verification.IPhoneVerifier

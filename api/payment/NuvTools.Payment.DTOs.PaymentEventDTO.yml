@@ -5,15 +5,18 @@ items:
   id: PaymentEventDTO
   parent: NuvTools.Payment.DTOs
   children:
-  - NuvTools.Payment.DTOs.PaymentEventDTO.#ctor(System.String,NuvTools.Payment.Enumerations.PaymentEventType,System.String,System.String,System.String,System.String,System.String,System.String,System.String)
+  - NuvTools.Payment.DTOs.PaymentEventDTO.#ctor(System.String,NuvTools.Payment.Enumerations.PaymentEventType,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.Nullable{NuvTools.Payment.Enumerations.PaymentCheckoutType},System.String)
+  - NuvTools.Payment.DTOs.PaymentEventDTO.CheckoutType
   - NuvTools.Payment.DTOs.PaymentEventDTO.CustomerId
   - NuvTools.Payment.DTOs.PaymentEventDTO.EventId
   - NuvTools.Payment.DTOs.PaymentEventDTO.FailureReason
+  - NuvTools.Payment.DTOs.PaymentEventDTO.InvoiceId
   - NuvTools.Payment.DTOs.PaymentEventDTO.ObjectId
   - NuvTools.Payment.DTOs.PaymentEventDTO.PayeeAccountId
   - NuvTools.Payment.DTOs.PaymentEventDTO.PayloadJson
   - NuvTools.Payment.DTOs.PaymentEventDTO.PaymentMethodId
   - NuvTools.Payment.DTOs.PaymentEventDTO.ProviderType
+  - NuvTools.Payment.DTOs.PaymentEventDTO.SubscriptionId
   - NuvTools.Payment.DTOs.PaymentEventDTO.Type
   langs:
   - csharp
@@ -60,16 +63,16 @@ items:
   - System.Object.MemberwiseClone
   - System.Object.ReferenceEquals(System.Object,System.Object)
   - System.Object.ToString
-- uid: NuvTools.Payment.DTOs.PaymentEventDTO.#ctor(System.String,NuvTools.Payment.Enumerations.PaymentEventType,System.String,System.String,System.String,System.String,System.String,System.String,System.String)
-  commentId: M:NuvTools.Payment.DTOs.PaymentEventDTO.#ctor(System.String,NuvTools.Payment.Enumerations.PaymentEventType,System.String,System.String,System.String,System.String,System.String,System.String,System.String)
-  id: '#ctor(System.String,NuvTools.Payment.Enumerations.PaymentEventType,System.String,System.String,System.String,System.String,System.String,System.String,System.String)'
+- uid: NuvTools.Payment.DTOs.PaymentEventDTO.#ctor(System.String,NuvTools.Payment.Enumerations.PaymentEventType,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.Nullable{NuvTools.Payment.Enumerations.PaymentCheckoutType},System.String)
+  commentId: M:NuvTools.Payment.DTOs.PaymentEventDTO.#ctor(System.String,NuvTools.Payment.Enumerations.PaymentEventType,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.Nullable{NuvTools.Payment.Enumerations.PaymentCheckoutType},System.String)
+  id: '#ctor(System.String,NuvTools.Payment.Enumerations.PaymentEventType,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.Nullable{NuvTools.Payment.Enumerations.PaymentCheckoutType},System.String)'
   parent: NuvTools.Payment.DTOs.PaymentEventDTO
   langs:
   - csharp
   - vb
-  name: PaymentEventDTO(string, PaymentEventType, string, string?, string?, string?, string?, string?, string)
-  nameWithType: PaymentEventDTO.PaymentEventDTO(string, PaymentEventType, string, string?, string?, string?, string?, string?, string)
-  fullName: NuvTools.Payment.DTOs.PaymentEventDTO.PaymentEventDTO(string, NuvTools.Payment.Enumerations.PaymentEventType, string, string?, string?, string?, string?, string?, string)
+  name: PaymentEventDTO(string, PaymentEventType, string, string?, string?, string?, string?, string?, string, string?, PaymentCheckoutType?, string?)
+  nameWithType: PaymentEventDTO.PaymentEventDTO(string, PaymentEventType, string, string?, string?, string?, string?, string?, string, string?, PaymentCheckoutType?, string?)
+  fullName: NuvTools.Payment.DTOs.PaymentEventDTO.PaymentEventDTO(string, NuvTools.Payment.Enumerations.PaymentEventType, string, string?, string?, string?, string?, string?, string, string?, NuvTools.Payment.Enumerations.PaymentCheckoutType?, string?)
   type: Constructor
   assemblies:
   - NuvTools.Payment
@@ -95,7 +98,7 @@ items:
     </p>
   example: []
   syntax:
-    content: public PaymentEventDTO(string EventId, PaymentEventType Type, string ProviderType, string? PayeeAccountId, string? ObjectId, string? CustomerId, string? PaymentMethodId, string? FailureReason, string PayloadJson)
+    content: public PaymentEventDTO(string EventId, PaymentEventType Type, string ProviderType, string? PayeeAccountId, string? ObjectId, string? CustomerId, string? PaymentMethodId, string? FailureReason, string PayloadJson, string? SubscriptionId = null, PaymentCheckoutType? CheckoutType = null, string? InvoiceId = null)
     parameters:
     - id: EventId
       type: System.String
@@ -130,11 +133,26 @@ items:
     - id: PayloadJson
       type: System.String
       description: The raw body, exactly as it was signed.
-    content.vb: Public Sub New(EventId As String, Type As PaymentEventType, ProviderType As String, PayeeAccountId As String, ObjectId As String, CustomerId As String, PaymentMethodId As String, FailureReason As String, PayloadJson As String)
+    - id: SubscriptionId
+      type: System.String
+      description: >-
+        The subscription the event is about — the subscription itself, the one a completed checkout
+
+        started, or the one an invoice bills — when it is about one.
+    - id: CheckoutType
+      type: System.Nullable{NuvTools.Payment.Enumerations.PaymentCheckoutType}
+      description: What a completed checkout was opened for, on <xref href="NuvTools.Payment.Enumerations.PaymentEventType.CheckoutCompleted" data-throw-if-not-resolved="false"></xref>.
+    - id: InvoiceId
+      type: System.String
+      description: >-
+        The invoice the event is about — the invoice itself, or the one a credit note credits — when it is
+
+        about one.
+    content.vb: Public Sub New(EventId As String, Type As PaymentEventType, ProviderType As String, PayeeAccountId As String, ObjectId As String, CustomerId As String, PaymentMethodId As String, FailureReason As String, PayloadJson As String, SubscriptionId As String = Nothing, CheckoutType As PaymentCheckoutType? = Nothing, InvoiceId As String = Nothing)
   overload: NuvTools.Payment.DTOs.PaymentEventDTO.#ctor*
-  nameWithType.vb: PaymentEventDTO.New(String, PaymentEventType, String, String, String, String, String, String, String)
-  fullName.vb: NuvTools.Payment.DTOs.PaymentEventDTO.New(String, NuvTools.Payment.Enumerations.PaymentEventType, String, String, String, String, String, String, String)
-  name.vb: New(String, PaymentEventType, String, String, String, String, String, String, String)
+  nameWithType.vb: PaymentEventDTO.New(String, PaymentEventType, String, String, String, String, String, String, String, String, PaymentCheckoutType?, String)
+  fullName.vb: NuvTools.Payment.DTOs.PaymentEventDTO.New(String, NuvTools.Payment.Enumerations.PaymentEventType, String, String, String, String, String, String, String, String, NuvTools.Payment.Enumerations.PaymentCheckoutType?, String)
+  name.vb: New(String, PaymentEventType, String, String, String, String, String, String, String, String, PaymentCheckoutType?, String)
 - uid: NuvTools.Payment.DTOs.PaymentEventDTO.EventId
   commentId: P:NuvTools.Payment.DTOs.PaymentEventDTO.EventId
   id: EventId
@@ -348,6 +366,81 @@ items:
       type: System.String
     content.vb: Public Property PayloadJson As String
   overload: NuvTools.Payment.DTOs.PaymentEventDTO.PayloadJson*
+- uid: NuvTools.Payment.DTOs.PaymentEventDTO.SubscriptionId
+  commentId: P:NuvTools.Payment.DTOs.PaymentEventDTO.SubscriptionId
+  id: SubscriptionId
+  parent: NuvTools.Payment.DTOs.PaymentEventDTO
+  langs:
+  - csharp
+  - vb
+  name: SubscriptionId
+  nameWithType: PaymentEventDTO.SubscriptionId
+  fullName: NuvTools.Payment.DTOs.PaymentEventDTO.SubscriptionId
+  type: Property
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs
+  summary: >-
+    The subscription the event is about — the subscription itself, the one a completed checkout
+
+    started, or the one an invoice bills — when it is about one.
+  example: []
+  syntax:
+    content: public string? SubscriptionId { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property SubscriptionId As String
+  overload: NuvTools.Payment.DTOs.PaymentEventDTO.SubscriptionId*
+- uid: NuvTools.Payment.DTOs.PaymentEventDTO.CheckoutType
+  commentId: P:NuvTools.Payment.DTOs.PaymentEventDTO.CheckoutType
+  id: CheckoutType
+  parent: NuvTools.Payment.DTOs.PaymentEventDTO
+  langs:
+  - csharp
+  - vb
+  name: CheckoutType
+  nameWithType: PaymentEventDTO.CheckoutType
+  fullName: NuvTools.Payment.DTOs.PaymentEventDTO.CheckoutType
+  type: Property
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs
+  summary: What a completed checkout was opened for, on <xref href="NuvTools.Payment.Enumerations.PaymentEventType.CheckoutCompleted" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: public PaymentCheckoutType? CheckoutType { get; init; }
+    parameters: []
+    return:
+      type: System.Nullable{NuvTools.Payment.Enumerations.PaymentCheckoutType}
+    content.vb: Public Property CheckoutType As PaymentCheckoutType?
+  overload: NuvTools.Payment.DTOs.PaymentEventDTO.CheckoutType*
+- uid: NuvTools.Payment.DTOs.PaymentEventDTO.InvoiceId
+  commentId: P:NuvTools.Payment.DTOs.PaymentEventDTO.InvoiceId
+  id: InvoiceId
+  parent: NuvTools.Payment.DTOs.PaymentEventDTO
+  langs:
+  - csharp
+  - vb
+  name: InvoiceId
+  nameWithType: PaymentEventDTO.InvoiceId
+  fullName: NuvTools.Payment.DTOs.PaymentEventDTO.InvoiceId
+  type: Property
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs
+  summary: >-
+    The invoice the event is about — the invoice itself, or the one a credit note credits — when it is
+
+    about one.
+  example: []
+  syntax:
+    content: public string? InvoiceId { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property InvoiceId As String
+  overload: NuvTools.Payment.DTOs.PaymentEventDTO.InvoiceId*
 references:
 - uid: NuvTools.Payment.Enumerations.PaymentEventType.Unknown
   commentId: F:NuvTools.Payment.Enumerations.PaymentEventType.Unknown
@@ -355,6 +448,12 @@ references:
   name: Unknown
   nameWithType: PaymentEventType.Unknown
   fullName: NuvTools.Payment.Enumerations.PaymentEventType.Unknown
+- uid: NuvTools.Payment.Enumerations.PaymentEventType.CheckoutCompleted
+  commentId: F:NuvTools.Payment.Enumerations.PaymentEventType.CheckoutCompleted
+  href: NuvTools.Payment.Enumerations.PaymentEventType.html#NuvTools_Payment_Enumerations_PaymentEventType_CheckoutCompleted
+  name: CheckoutCompleted
+  nameWithType: PaymentEventType.CheckoutCompleted
+  fullName: NuvTools.Payment.Enumerations.PaymentEventType.CheckoutCompleted
 - uid: NuvTools.Payment.DTOs
   commentId: N:NuvTools.Payment.DTOs
   name: NuvTools.Payment.DTOs
@@ -678,7 +777,7 @@ references:
   - name: )
 - uid: NuvTools.Payment.DTOs.PaymentEventDTO.#ctor*
   commentId: Overload:NuvTools.Payment.DTOs.PaymentEventDTO.#ctor
-  href: NuvTools.Payment.DTOs.PaymentEventDTO.html#NuvTools_Payment_DTOs_PaymentEventDTO__ctor_System_String_NuvTools_Payment_Enumerations_PaymentEventType_System_String_System_String_System_String_System_String_System_String_System_String_System_String_
+  href: NuvTools.Payment.DTOs.PaymentEventDTO.html#NuvTools_Payment_DTOs_PaymentEventDTO__ctor_System_String_NuvTools_Payment_Enumerations_PaymentEventType_System_String_System_String_System_String_System_String_System_String_System_String_System_String_System_String_System_Nullable_NuvTools_Payment_Enumerations_PaymentCheckoutType__System_String_
   name: PaymentEventDTO
   nameWithType: PaymentEventDTO.PaymentEventDTO
   fullName: NuvTools.Payment.DTOs.PaymentEventDTO.PaymentEventDTO
@@ -703,6 +802,24 @@ references:
   name: PaymentEventType
   nameWithType: PaymentEventType
   fullName: NuvTools.Payment.Enumerations.PaymentEventType
+- uid: System.Nullable{NuvTools.Payment.Enumerations.PaymentCheckoutType}
+  commentId: T:System.Nullable{NuvTools.Payment.Enumerations.PaymentCheckoutType}
+  parent: System
+  definition: System.Nullable`1
+  href: NuvTools.Payment.Enumerations.PaymentCheckoutType.html
+  name: PaymentCheckoutType?
+  nameWithType: PaymentCheckoutType?
+  fullName: NuvTools.Payment.Enumerations.PaymentCheckoutType?
+  spec.csharp:
+  - uid: NuvTools.Payment.Enumerations.PaymentCheckoutType
+    name: PaymentCheckoutType
+    href: NuvTools.Payment.Enumerations.PaymentCheckoutType.html
+  - name: '?'
+  spec.vb:
+  - uid: NuvTools.Payment.Enumerations.PaymentCheckoutType
+    name: PaymentCheckoutType
+    href: NuvTools.Payment.Enumerations.PaymentCheckoutType.html
+  - name: '?'
 - uid: NuvTools.Payment.Enumerations
   commentId: N:NuvTools.Payment.Enumerations
   name: NuvTools.Payment.Enumerations
@@ -726,6 +843,34 @@ references:
   - name: .
   - uid: NuvTools.Payment.Enumerations
     name: Enumerations
+- uid: System.Nullable`1
+  commentId: T:System.Nullable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  name: Nullable<T>
+  nameWithType: Nullable<T>
+  fullName: System.Nullable<T>
+  nameWithType.vb: Nullable(Of T)
+  fullName.vb: System.Nullable(Of T)
+  name.vb: Nullable(Of T)
+  spec.csharp:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
 - uid: NuvTools.Payment.DTOs.PaymentEventDTO.EventId*
   commentId: Overload:NuvTools.Payment.DTOs.PaymentEventDTO.EventId
   href: NuvTools.Payment.DTOs.PaymentEventDTO.html#NuvTools_Payment_DTOs_PaymentEventDTO_EventId
@@ -780,3 +925,21 @@ references:
   name: PayloadJson
   nameWithType: PaymentEventDTO.PayloadJson
   fullName: NuvTools.Payment.DTOs.PaymentEventDTO.PayloadJson
+- uid: NuvTools.Payment.DTOs.PaymentEventDTO.SubscriptionId*
+  commentId: Overload:NuvTools.Payment.DTOs.PaymentEventDTO.SubscriptionId
+  href: NuvTools.Payment.DTOs.PaymentEventDTO.html#NuvTools_Payment_DTOs_PaymentEventDTO_SubscriptionId
+  name: SubscriptionId
+  nameWithType: PaymentEventDTO.SubscriptionId
+  fullName: NuvTools.Payment.DTOs.PaymentEventDTO.SubscriptionId
+- uid: NuvTools.Payment.DTOs.PaymentEventDTO.CheckoutType*
+  commentId: Overload:NuvTools.Payment.DTOs.PaymentEventDTO.CheckoutType
+  href: NuvTools.Payment.DTOs.PaymentEventDTO.html#NuvTools_Payment_DTOs_PaymentEventDTO_CheckoutType
+  name: CheckoutType
+  nameWithType: PaymentEventDTO.CheckoutType
+  fullName: NuvTools.Payment.DTOs.PaymentEventDTO.CheckoutType
+- uid: NuvTools.Payment.DTOs.PaymentEventDTO.InvoiceId*
+  commentId: Overload:NuvTools.Payment.DTOs.PaymentEventDTO.InvoiceId
+  href: NuvTools.Payment.DTOs.PaymentEventDTO.html#NuvTools_Payment_DTOs_PaymentEventDTO_InvoiceId
+  name: InvoiceId
+  nameWithType: PaymentEventDTO.InvoiceId
+  fullName: NuvTools.Payment.DTOs.PaymentEventDTO.InvoiceId

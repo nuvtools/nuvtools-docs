@@ -5,12 +5,13 @@ items:
   id: PaymentTransferRequest
   parent: NuvTools.Payment.DTOs.Requests
   children:
-  - NuvTools.Payment.DTOs.Requests.PaymentTransferRequest.#ctor(System.String,System.Int64,System.String,System.String,System.String,System.Collections.Generic.IDictionary{System.String,System.String})
+  - NuvTools.Payment.DTOs.Requests.PaymentTransferRequest.#ctor(System.String,System.Int64,System.String,System.String,System.String,System.Collections.Generic.IDictionary{System.String,System.String},System.String)
   - NuvTools.Payment.DTOs.Requests.PaymentTransferRequest.AmountMinor
   - NuvTools.Payment.DTOs.Requests.PaymentTransferRequest.CurrencyCode
   - NuvTools.Payment.DTOs.Requests.PaymentTransferRequest.DestinationAccountId
   - NuvTools.Payment.DTOs.Requests.PaymentTransferRequest.IdempotencyKey
   - NuvTools.Payment.DTOs.Requests.PaymentTransferRequest.Metadata
+  - NuvTools.Payment.DTOs.Requests.PaymentTransferRequest.SourceChargeId
   - NuvTools.Payment.DTOs.Requests.PaymentTransferRequest.TransferGroup
   langs:
   - csharp
@@ -39,16 +40,16 @@ items:
   - System.Object.MemberwiseClone
   - System.Object.ReferenceEquals(System.Object,System.Object)
   - System.Object.ToString
-- uid: NuvTools.Payment.DTOs.Requests.PaymentTransferRequest.#ctor(System.String,System.Int64,System.String,System.String,System.String,System.Collections.Generic.IDictionary{System.String,System.String})
-  commentId: M:NuvTools.Payment.DTOs.Requests.PaymentTransferRequest.#ctor(System.String,System.Int64,System.String,System.String,System.String,System.Collections.Generic.IDictionary{System.String,System.String})
-  id: '#ctor(System.String,System.Int64,System.String,System.String,System.String,System.Collections.Generic.IDictionary{System.String,System.String})'
+- uid: NuvTools.Payment.DTOs.Requests.PaymentTransferRequest.#ctor(System.String,System.Int64,System.String,System.String,System.String,System.Collections.Generic.IDictionary{System.String,System.String},System.String)
+  commentId: M:NuvTools.Payment.DTOs.Requests.PaymentTransferRequest.#ctor(System.String,System.Int64,System.String,System.String,System.String,System.Collections.Generic.IDictionary{System.String,System.String},System.String)
+  id: '#ctor(System.String,System.Int64,System.String,System.String,System.String,System.Collections.Generic.IDictionary{System.String,System.String},System.String)'
   parent: NuvTools.Payment.DTOs.Requests.PaymentTransferRequest
   langs:
   - csharp
   - vb
-  name: PaymentTransferRequest(string, long, string, string, string?, IDictionary<string, string>?)
-  nameWithType: PaymentTransferRequest.PaymentTransferRequest(string, long, string, string, string?, IDictionary<string, string>?)
-  fullName: NuvTools.Payment.DTOs.Requests.PaymentTransferRequest.PaymentTransferRequest(string, long, string, string, string?, System.Collections.Generic.IDictionary<string, string>?)
+  name: PaymentTransferRequest(string, long, string, string, string?, IDictionary<string, string>?, string?)
+  nameWithType: PaymentTransferRequest.PaymentTransferRequest(string, long, string, string, string?, IDictionary<string, string>?, string?)
+  fullName: NuvTools.Payment.DTOs.Requests.PaymentTransferRequest.PaymentTransferRequest(string, long, string, string, string?, System.Collections.Generic.IDictionary<string, string>?, string?)
   type: Constructor
   assemblies:
   - NuvTools.Payment
@@ -56,7 +57,7 @@ items:
   summary: What one transfer to a payee needs.
   example: []
   syntax:
-    content: public PaymentTransferRequest(string DestinationAccountId, long AmountMinor, string CurrencyCode, string IdempotencyKey, string? TransferGroup = null, IDictionary<string, string>? Metadata = null)
+    content: public PaymentTransferRequest(string DestinationAccountId, long AmountMinor, string CurrencyCode, string IdempotencyKey, string? TransferGroup = null, IDictionary<string, string>? Metadata = null, string? SourceChargeId = null)
     parameters:
     - id: DestinationAccountId
       type: System.String
@@ -79,11 +80,17 @@ items:
     - id: Metadata
       type: System.Collections.Generic.IDictionary{System.String,System.String}
       description: Carried on the provider's object.
-    content.vb: Public Sub New(DestinationAccountId As String, AmountMinor As Long, CurrencyCode As String, IdempotencyKey As String, TransferGroup As String = Nothing, Metadata As IDictionary(Of String, String) = Nothing)
+    - id: SourceChargeId
+      type: System.String
+      description: >-
+        The charge the money comes from. The transfer is then paid out of that charge once it settles,
+
+        rather than out of the platform's available balance, which may not hold it yet.
+    content.vb: Public Sub New(DestinationAccountId As String, AmountMinor As Long, CurrencyCode As String, IdempotencyKey As String, TransferGroup As String = Nothing, Metadata As IDictionary(Of String, String) = Nothing, SourceChargeId As String = Nothing)
   overload: NuvTools.Payment.DTOs.Requests.PaymentTransferRequest.#ctor*
-  nameWithType.vb: PaymentTransferRequest.New(String, Long, String, String, String, IDictionary(Of String, String))
-  fullName.vb: NuvTools.Payment.DTOs.Requests.PaymentTransferRequest.New(String, Long, String, String, String, System.Collections.Generic.IDictionary(Of String, String))
-  name.vb: New(String, Long, String, String, String, IDictionary(Of String, String))
+  nameWithType.vb: PaymentTransferRequest.New(String, Long, String, String, String, IDictionary(Of String, String), String)
+  fullName.vb: NuvTools.Payment.DTOs.Requests.PaymentTransferRequest.New(String, Long, String, String, String, System.Collections.Generic.IDictionary(Of String, String), String)
+  name.vb: New(String, Long, String, String, String, IDictionary(Of String, String), String)
 - uid: NuvTools.Payment.DTOs.Requests.PaymentTransferRequest.DestinationAccountId
   commentId: P:NuvTools.Payment.DTOs.Requests.PaymentTransferRequest.DestinationAccountId
   id: DestinationAccountId
@@ -225,6 +232,32 @@ items:
       type: System.Collections.Generic.IDictionary{System.String,System.String}
     content.vb: Public Property Metadata As IDictionary(Of String, String)
   overload: NuvTools.Payment.DTOs.Requests.PaymentTransferRequest.Metadata*
+- uid: NuvTools.Payment.DTOs.Requests.PaymentTransferRequest.SourceChargeId
+  commentId: P:NuvTools.Payment.DTOs.Requests.PaymentTransferRequest.SourceChargeId
+  id: SourceChargeId
+  parent: NuvTools.Payment.DTOs.Requests.PaymentTransferRequest
+  langs:
+  - csharp
+  - vb
+  name: SourceChargeId
+  nameWithType: PaymentTransferRequest.SourceChargeId
+  fullName: NuvTools.Payment.DTOs.Requests.PaymentTransferRequest.SourceChargeId
+  type: Property
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs.Requests
+  summary: >-
+    The charge the money comes from. The transfer is then paid out of that charge once it settles,
+
+    rather than out of the platform's available balance, which may not hold it yet.
+  example: []
+  syntax:
+    content: public string? SourceChargeId { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property SourceChargeId As String
+  overload: NuvTools.Payment.DTOs.Requests.PaymentTransferRequest.SourceChargeId*
 references:
 - uid: NuvTools.Payment.DTOs.Requests
   commentId: N:NuvTools.Payment.DTOs.Requests
@@ -555,7 +588,7 @@ references:
   - name: )
 - uid: NuvTools.Payment.DTOs.Requests.PaymentTransferRequest.#ctor*
   commentId: Overload:NuvTools.Payment.DTOs.Requests.PaymentTransferRequest.#ctor
-  href: NuvTools.Payment.DTOs.Requests.PaymentTransferRequest.html#NuvTools_Payment_DTOs_Requests_PaymentTransferRequest__ctor_System_String_System_Int64_System_String_System_String_System_String_System_Collections_Generic_IDictionary_System_String_System_String__
+  href: NuvTools.Payment.DTOs.Requests.PaymentTransferRequest.html#NuvTools_Payment_DTOs_Requests_PaymentTransferRequest__ctor_System_String_System_Int64_System_String_System_String_System_String_System_Collections_Generic_IDictionary_System_String_System_String__System_String_
   name: PaymentTransferRequest
   nameWithType: PaymentTransferRequest.PaymentTransferRequest
   fullName: NuvTools.Payment.DTOs.Requests.PaymentTransferRequest.PaymentTransferRequest
@@ -738,3 +771,9 @@ references:
   name: Metadata
   nameWithType: PaymentTransferRequest.Metadata
   fullName: NuvTools.Payment.DTOs.Requests.PaymentTransferRequest.Metadata
+- uid: NuvTools.Payment.DTOs.Requests.PaymentTransferRequest.SourceChargeId*
+  commentId: Overload:NuvTools.Payment.DTOs.Requests.PaymentTransferRequest.SourceChargeId
+  href: NuvTools.Payment.DTOs.Requests.PaymentTransferRequest.html#NuvTools_Payment_DTOs_Requests_PaymentTransferRequest_SourceChargeId
+  name: SourceChargeId
+  nameWithType: PaymentTransferRequest.SourceChargeId
+  fullName: NuvTools.Payment.DTOs.Requests.PaymentTransferRequest.SourceChargeId

@@ -154,9 +154,10 @@ Class StripeConnectApiClient
 
 
   <h2 id="NuvTools_Payment_Stripe_ApiClient_Services_StripeConnectApiClient_remarks">Remarks</h2>
-  <div class="markdown level0 remarks"><p>A marketplace pays people it has not vetted itself. The provider collects the identity and bank
-details, decides whether the account may be paid out, and hosts the screens that ask — so none of
-that reaches the platform, which is the point of using one.</p>
+  <div class="markdown level0 remarks"><p>A marketplace pays people it has not vetted itself. The provider verifies the identity and bank
+details and decides whether the account may be paid out. The screens that ask are the provider's
+own — hosted, or embedded in the application — or the application's, which then sends the
+details as tokens the payee's browser obtained, so they never reach the platform either way.</p>
 </div>
 
 
@@ -197,9 +198,10 @@ that reaches the platform, which is the point of using one.</p>
 
 
   <h4 class="section" id="NuvTools_Payment_Stripe_ApiClient_Services_StripeConnectApiClient__ctor_Stripe_IStripeClient_Microsoft_Extensions_Options_IOptions_NuvTools_Payment_Stripe_ApiClient_Configuration_StripeApiClientConfig__Microsoft_Extensions_Logging_ILogger_NuvTools_Payment_Stripe_ApiClient_Services_StripeConnectApiClient___remarks">Remarks</h4>
-  <div class="markdown level1 remarks"><p>A marketplace pays people it has not vetted itself. The provider collects the identity and bank
-details, decides whether the account may be paid out, and hosts the screens that ask — so none of
-that reaches the platform, which is the point of using one.</p>
+  <div class="markdown level1 remarks"><p>A marketplace pays people it has not vetted itself. The provider verifies the identity and bank
+details and decides whether the account may be paid out. The screens that ask are the provider's
+own — hosted, or embedded in the application — or the application's, which then sends the
+details as tokens the payee's browser obtained, so they never reach the platform either way.</p>
 </div>
 
 
@@ -207,6 +209,48 @@ that reaches the platform, which is the point of using one.</p>
 
   <h2 class="section" id="methods">Methods
 </h2>
+
+
+  <a id="NuvTools_Payment_Stripe_ApiClient_Services_StripeConnectApiClient_CreateAccountAsync_" data-uid="NuvTools.Payment.Stripe.ApiClient.Services.StripeConnectApiClient.CreateAccountAsync*"></a>
+
+  <h3 id="NuvTools_Payment_Stripe_ApiClient_Services_StripeConnectApiClient_CreateAccountAsync_NuvTools_Payment_DTOs_Requests_PayeeAccountRequest_System_Threading_CancellationToken_" data-uid="NuvTools.Payment.Stripe.ApiClient.Services.StripeConnectApiClient.CreateAccountAsync(NuvTools.Payment.DTOs.Requests.PayeeAccountRequest,System.Threading.CancellationToken)">
+  CreateAccountAsync(PayeeAccountRequest, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates an account able to receive transfers, prefilled with what the application knows about
+its owner, and returns the provider's identifier for it.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;IResult&lt;string&gt;&gt; CreateAccountAsync(PayeeAccountRequest request, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>request</code> <a class="xref" href="NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.html">PayeeAccountRequest</a></dt>
+    <dd><p>The country, the address, and the optional prefill.</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancels the call.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="../foundation/NuvTools.Common.ResultWrapper.IResult-1.html">IResult</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
 
 
   <a id="NuvTools_Payment_Stripe_ApiClient_Services_StripeConnectApiClient_CreateAccountAsync_" data-uid="NuvTools.Payment.Stripe.ApiClient.Services.StripeConnectApiClient.CreateAccountAsync*"></a>
@@ -304,6 +348,94 @@ created when the payee asks rather than stored.</p>
 
 
 
+  <a id="NuvTools_Payment_Stripe_ApiClient_Services_StripeConnectApiClient_CreateOnboardingSessionAsync_" data-uid="NuvTools.Payment.Stripe.ApiClient.Services.StripeConnectApiClient.CreateOnboardingSessionAsync*"></a>
+
+  <h3 id="NuvTools_Payment_Stripe_ApiClient_Services_StripeConnectApiClient_CreateOnboardingSessionAsync_System_String_System_Threading_CancellationToken_" data-uid="NuvTools.Payment.Stripe.ApiClient.Services.StripeConnectApiClient.CreateOnboardingSessionAsync(System.String,System.Threading.CancellationToken)">
+  CreateOnboardingSessionAsync(string, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>A short-lived secret that lets the provider's embeddable onboarding run inside the
+application's own page, for this account only.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;IResult&lt;string&gt;&gt; CreateOnboardingSessionAsync(string accountId, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>accountId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The account being onboarded.</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancels the call.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="../foundation/NuvTools.Common.ResultWrapper.IResult-1.html">IResult</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="NuvTools_Payment_Stripe_ApiClient_Services_StripeConnectApiClient_CreateOnboardingSessionAsync_System_String_System_Threading_CancellationToken__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>The alternative to <a class="xref" href="NuvTools.Payment.Contracts.IPayeeAccountClient.html#NuvTools_Payment_Contracts_IPayeeAccountClient_CreateOnboardingLinkAsync_System_String_System_String_System_String_System_Threading_CancellationToken_">CreateOnboardingLinkAsync(string, string, string, CancellationToken)</a>: the payee never leaves the
+application. The secret is handed to the browser and used at once, never stored.</p>
+</div>
+
+
+
+
+  <a id="NuvTools_Payment_Stripe_ApiClient_Services_StripeConnectApiClient_DeleteAccountAsync_" data-uid="NuvTools.Payment.Stripe.ApiClient.Services.StripeConnectApiClient.DeleteAccountAsync*"></a>
+
+  <h3 id="NuvTools_Payment_Stripe_ApiClient_Services_StripeConnectApiClient_DeleteAccountAsync_System_String_System_Threading_CancellationToken_" data-uid="NuvTools.Payment.Stripe.ApiClient.Services.StripeConnectApiClient.DeleteAccountAsync(System.String,System.Threading.CancellationToken)">
+  DeleteAccountAsync(string, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Closes the account at the provider, for a payee who no longer wants to be paid there. The
+provider refuses while the account still holds a balance, and keeps what the law requires it to.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;IResult&gt; DeleteAccountAsync(string accountId, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>accountId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The account to close.</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancels the call.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="../foundation/NuvTools.Common.ResultWrapper.IResult.html">IResult</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
   <a id="NuvTools_Payment_Stripe_ApiClient_Services_StripeConnectApiClient_GetAccountAsync_" data-uid="NuvTools.Payment.Stripe.ApiClient.Services.StripeConnectApiClient.GetAccountAsync*"></a>
 
   <h3 id="NuvTools_Payment_Stripe_ApiClient_Services_StripeConnectApiClient_GetAccountAsync_System_String_System_Threading_CancellationToken_" data-uid="NuvTools.Payment.Stripe.ApiClient.Services.StripeConnectApiClient.GetAccountAsync(System.String,System.Threading.CancellationToken)">
@@ -323,6 +455,189 @@ created when the payee asks rather than stored.</p>
   <dl class="parameters">
     <dt><code>accountId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
     <dd><p>The account to read.</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancels the call.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="../foundation/NuvTools.Common.ResultWrapper.IResult-1.html">IResult</a>&lt;<a class="xref" href="NuvTools.Payment.DTOs.PayeeAccountDTO.html">PayeeAccountDTO</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NuvTools_Payment_Stripe_ApiClient_Services_StripeConnectApiClient_GetPersonsAsync_" data-uid="NuvTools.Payment.Stripe.ApiClient.Services.StripeConnectApiClient.GetPersonsAsync*"></a>
+
+  <h3 id="NuvTools_Payment_Stripe_ApiClient_Services_StripeConnectApiClient_GetPersonsAsync_System_String_System_Threading_CancellationToken_" data-uid="NuvTools.Payment.Stripe.ApiClient.Services.StripeConnectApiClient.GetPersonsAsync(System.String,System.Threading.CancellationToken)">
+  GetPersonsAsync(string, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The people registered on a company account.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;IResult&lt;IReadOnlyList&lt;PayeePersonDTO&gt;&gt;&gt; GetPersonsAsync(string accountId, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>accountId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The company's account.</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancels the call.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="../foundation/NuvTools.Common.ResultWrapper.IResult-1.html">IResult</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1">IReadOnlyList</a>&lt;<a class="xref" href="NuvTools.Payment.DTOs.PayeePersonDTO.html">PayeePersonDTO</a>&gt;&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NuvTools_Payment_Stripe_ApiClient_Services_StripeConnectApiClient_RemovePersonAsync_" data-uid="NuvTools.Payment.Stripe.ApiClient.Services.StripeConnectApiClient.RemovePersonAsync*"></a>
+
+  <h3 id="NuvTools_Payment_Stripe_ApiClient_Services_StripeConnectApiClient_RemovePersonAsync_System_String_System_String_System_Threading_CancellationToken_" data-uid="NuvTools.Payment.Stripe.ApiClient.Services.StripeConnectApiClient.RemovePersonAsync(System.String,System.String,System.Threading.CancellationToken)">
+  RemovePersonAsync(string, string, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Removes a person registered on a company account by mistake.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;IResult&gt; RemovePersonAsync(string accountId, string personId, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>accountId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The company's account.</p>
+</dd>
+    <dt><code>personId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The person to remove.</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancels the call.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="../foundation/NuvTools.Common.ResultWrapper.IResult.html">IResult</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NuvTools_Payment_Stripe_ApiClient_Services_StripeConnectApiClient_SavePersonAsync_" data-uid="NuvTools.Payment.Stripe.ApiClient.Services.StripeConnectApiClient.SavePersonAsync*"></a>
+
+  <h3 id="NuvTools_Payment_Stripe_ApiClient_Services_StripeConnectApiClient_SavePersonAsync_System_String_System_String_System_String_System_Nullable_System_Boolean__System_Threading_CancellationToken_" data-uid="NuvTools.Payment.Stripe.ApiClient.Services.StripeConnectApiClient.SavePersonAsync(System.String,System.String,System.String,System.Nullable{System.Boolean},System.Threading.CancellationToken)">
+  SavePersonAsync(string, string, string?, bool?, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Registers a person on a company account, or changes one already there, from a provider person
+token the payee's browser obtained. Answers the person's identifier.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;IResult&lt;string&gt;&gt; SavePersonAsync(string accountId, string personToken, string? personId = null, bool? politicallyExposed = null, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>accountId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The company's account.</p>
+</dd>
+    <dt><code>personToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The person's details, as a provider person token.</p>
+</dd>
+    <dt><code>personId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The person to change; <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> registers a new one.</p>
+</dd>
+    <dt><code>politicallyExposed</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</dt>
+    <dd><p>Whether the person holds, or held, a senior public office, or is close to someone who does;
+<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> leaves it as it is. A provider whose browser library drops this answer
+from the token receives it here and records it right after the token.</p>
+</dd>
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>Cancels the call.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="../foundation/NuvTools.Common.ResultWrapper.IResult-1.html">IResult</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NuvTools_Payment_Stripe_ApiClient_Services_StripeConnectApiClient_UpdateAccountAsync_" data-uid="NuvTools.Payment.Stripe.ApiClient.Services.StripeConnectApiClient.UpdateAccountAsync*"></a>
+
+  <h3 id="NuvTools_Payment_Stripe_ApiClient_Services_StripeConnectApiClient_UpdateAccountAsync_System_String_NuvTools_Payment_DTOs_Requests_PayeeAccountUpdateRequest_System_Threading_CancellationToken_" data-uid="NuvTools.Payment.Stripe.ApiClient.Services.StripeConnectApiClient.UpdateAccountAsync(System.String,NuvTools.Payment.DTOs.Requests.PayeeAccountUpdateRequest,System.Threading.CancellationToken)">
+  UpdateAccountAsync(string, PayeeAccountUpdateRequest, CancellationToken)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Changes the account: its legal entity, terms acceptance and bank account as tokens the payee's
+browser obtained from the provider, and what it does. Answers the account as it then stands.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;IResult&lt;PayeeAccountDTO&gt;&gt; UpdateAccountAsync(string accountId, PayeeAccountUpdateRequest request, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>accountId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The account to change.</p>
+</dd>
+    <dt><code>request</code> <a class="xref" href="NuvTools.Payment.DTOs.Requests.PayeeAccountUpdateRequest.html">PayeeAccountUpdateRequest</a></dt>
+    <dd><p>The tokens and the business profile; anything left out stays as it was.</p>
 </dd>
     <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
     <dd><p>Cancels the call.</p>

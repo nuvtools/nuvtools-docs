@@ -5,7 +5,7 @@ uid: api-reference
 
 # API reference
 
-Every public type of the published packages, generated from their source for .NET 10. Pick a namespace below, or search from the top bar.
+Every public type of the published packages, generated from their source (identical on .NET 8, 9, 10 and 11). Pick a namespace below, or search from the top bar.
 
 <a id="area-foundation"></a>
 
@@ -87,6 +87,7 @@ Tokens, cryptography, SSRF protection and CAPTCHA, permission-based authorizatio
 - <xref:NuvTools.Security.AspNetCore.Blazor.Extensions>
 - <xref:NuvTools.Security.AspNetCore.Captcha>
 - <xref:NuvTools.Security.AspNetCore.Configurations>
+- <xref:NuvTools.Security.AspNetCore.Entra>
 - <xref:NuvTools.Security.AspNetCore.Extensions>
 - <xref:NuvTools.Security.AspNetCore.RateLimiting>
 - <xref:NuvTools.Security.AspNetCore.Services>
@@ -112,6 +113,9 @@ Tokens, cryptography, SSRF protection and CAPTCHA, permission-based authorizatio
 - <xref:NuvTools.Security.Signing>
 - <xref:NuvTools.Security.Signing.Azure>
 - <xref:NuvTools.Security.Signing.Azure.Extensions>
+- <xref:NuvTools.Security.Verification>
+- <xref:NuvTools.Security.Verification.Twilio>
+- <xref:NuvTools.Security.Verification.Twilio.Extensions>
 
 <a id="area-notification"></a>
 
@@ -139,12 +143,14 @@ Three transport-neutral contracts, e-mail, messaging and real time, each with it
 
 One report model, bound from your own classes, exported to PDF, Excel and CSV, plus readers for CSV and fixed-length files. See the [overview and guides](../guides/report/index.md).
 
+- <xref:NuvTools.Report.Documents>
 - <xref:NuvTools.Report.FixedLength>
 - <xref:NuvTools.Report.FixedLength.Attributes>
 - <xref:NuvTools.Report.FixedLength.Extensions>
 - <xref:NuvTools.Report.Parsing>
 - <xref:NuvTools.Report.Parsing.Converters>
 - <xref:NuvTools.Report.Pdf>
+- <xref:NuvTools.Report.Pdf.Documents>
 - <xref:NuvTools.Report.Pdf.Extensions>
 - <xref:NuvTools.Report.Pdf.Table>
 - <xref:NuvTools.Report.Pdf.Util>

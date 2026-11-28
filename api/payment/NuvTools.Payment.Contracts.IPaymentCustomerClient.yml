@@ -8,8 +8,12 @@ items:
   - NuvTools.Payment.Contracts.IPaymentCustomerClient.CreateCustomerAsync(System.String,System.String,System.Collections.Generic.IDictionary{System.String,System.String},System.Threading.CancellationToken)
   - NuvTools.Payment.Contracts.IPaymentCustomerClient.CreateHostedPaymentMethodPageAsync(NuvTools.Payment.DTOs.Requests.HostedPaymentMethodPageRequest,System.Threading.CancellationToken)
   - NuvTools.Payment.Contracts.IPaymentCustomerClient.CreatePaymentMethodIntentAsync(System.String,System.Threading.CancellationToken)
+  - NuvTools.Payment.Contracts.IPaymentCustomerClient.DeleteCustomerAsync(System.String,System.Threading.CancellationToken)
   - NuvTools.Payment.Contracts.IPaymentCustomerClient.GetDefaultPaymentMethodAsync(System.String,System.Threading.CancellationToken)
+  - NuvTools.Payment.Contracts.IPaymentCustomerClient.ListPaymentMethodsAsync(System.String,System.Threading.CancellationToken)
+  - NuvTools.Payment.Contracts.IPaymentCustomerClient.RemovePaymentMethodAsync(System.String,System.Threading.CancellationToken)
   - NuvTools.Payment.Contracts.IPaymentCustomerClient.SetDefaultPaymentMethodAsync(System.String,System.String,System.Threading.CancellationToken)
+  - NuvTools.Payment.Contracts.IPaymentCustomerClient.UpdateCustomerAsync(System.String,System.String,System.String,System.Threading.CancellationToken)
   langs:
   - csharp
   - vb
@@ -71,6 +75,84 @@ items:
   nameWithType.vb: IPaymentCustomerClient.CreateCustomerAsync(String, String, IDictionary(Of String, String), CancellationToken)
   fullName.vb: NuvTools.Payment.Contracts.IPaymentCustomerClient.CreateCustomerAsync(String, String, System.Collections.Generic.IDictionary(Of String, String), System.Threading.CancellationToken)
   name.vb: CreateCustomerAsync(String, String, IDictionary(Of String, String), CancellationToken)
+- uid: NuvTools.Payment.Contracts.IPaymentCustomerClient.UpdateCustomerAsync(System.String,System.String,System.String,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Contracts.IPaymentCustomerClient.UpdateCustomerAsync(System.String,System.String,System.String,System.Threading.CancellationToken)
+  id: UpdateCustomerAsync(System.String,System.String,System.String,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Contracts.IPaymentCustomerClient
+  langs:
+  - csharp
+  - vb
+  name: UpdateCustomerAsync(string, string, string?, CancellationToken)
+  nameWithType: IPaymentCustomerClient.UpdateCustomerAsync(string, string, string?, CancellationToken)
+  fullName: NuvTools.Payment.Contracts.IPaymentCustomerClient.UpdateCustomerAsync(string, string, string?, System.Threading.CancellationToken)
+  type: Method
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.Contracts
+  summary: >-
+    Changes the customer's e-mail and name, which is where the provider sends receipts and what it
+
+    prints on them from the next document on; documents already issued keep what they were issued with.
+  example: []
+  syntax:
+    content: Task<IResult> UpdateCustomerAsync(string customerId, string email, string? name, CancellationToken cancellationToken = default)
+    parameters:
+    - id: customerId
+      type: System.String
+      description: The customer to change.
+    - id: email
+      type: System.String
+      description: Where the provider sends receipts from now on.
+    - id: name
+      type: System.String
+      description: The customer's name as it should appear on them.
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+      description: Cancels the call.
+    return:
+      type: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult}
+    content.vb: Function UpdateCustomerAsync(customerId As String, email As String, name As String, cancellationToken As CancellationToken = Nothing) As Task(Of IResult)
+  overload: NuvTools.Payment.Contracts.IPaymentCustomerClient.UpdateCustomerAsync*
+  nameWithType.vb: IPaymentCustomerClient.UpdateCustomerAsync(String, String, String, CancellationToken)
+  fullName.vb: NuvTools.Payment.Contracts.IPaymentCustomerClient.UpdateCustomerAsync(String, String, String, System.Threading.CancellationToken)
+  name.vb: UpdateCustomerAsync(String, String, String, CancellationToken)
+- uid: NuvTools.Payment.Contracts.IPaymentCustomerClient.DeleteCustomerAsync(System.String,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Contracts.IPaymentCustomerClient.DeleteCustomerAsync(System.String,System.Threading.CancellationToken)
+  id: DeleteCustomerAsync(System.String,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Contracts.IPaymentCustomerClient
+  langs:
+  - csharp
+  - vb
+  name: DeleteCustomerAsync(string, CancellationToken)
+  nameWithType: IPaymentCustomerClient.DeleteCustomerAsync(string, CancellationToken)
+  fullName: NuvTools.Payment.Contracts.IPaymentCustomerClient.DeleteCustomerAsync(string, System.Threading.CancellationToken)
+  type: Method
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.Contracts
+  summary: >-
+    Deletes the customer at the provider, for a payer who no longer pays there: its saved payment
+
+    methods go with it, and the provider cancels any subscription it still had. The provider keeps
+
+    the charges and invoices the law requires it to.
+  example: []
+  syntax:
+    content: Task<IResult> DeleteCustomerAsync(string customerId, CancellationToken cancellationToken = default)
+    parameters:
+    - id: customerId
+      type: System.String
+      description: The customer to delete.
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+      description: Cancels the call.
+    return:
+      type: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult}
+    content.vb: Function DeleteCustomerAsync(customerId As String, cancellationToken As CancellationToken = Nothing) As Task(Of IResult)
+  overload: NuvTools.Payment.Contracts.IPaymentCustomerClient.DeleteCustomerAsync*
+  nameWithType.vb: IPaymentCustomerClient.DeleteCustomerAsync(String, CancellationToken)
+  fullName.vb: NuvTools.Payment.Contracts.IPaymentCustomerClient.DeleteCustomerAsync(String, System.Threading.CancellationToken)
+  name.vb: DeleteCustomerAsync(String, CancellationToken)
 - uid: NuvTools.Payment.Contracts.IPaymentCustomerClient.CreatePaymentMethodIntentAsync(System.String,System.Threading.CancellationToken)
   commentId: M:NuvTools.Payment.Contracts.IPaymentCustomerClient.CreatePaymentMethodIntentAsync(System.String,System.Threading.CancellationToken)
   id: CreatePaymentMethodIntentAsync(System.String,System.Threading.CancellationToken)
@@ -177,6 +259,70 @@ items:
   nameWithType.vb: IPaymentCustomerClient.GetDefaultPaymentMethodAsync(String, CancellationToken)
   fullName.vb: NuvTools.Payment.Contracts.IPaymentCustomerClient.GetDefaultPaymentMethodAsync(String, System.Threading.CancellationToken)
   name.vb: GetDefaultPaymentMethodAsync(String, CancellationToken)
+- uid: NuvTools.Payment.Contracts.IPaymentCustomerClient.ListPaymentMethodsAsync(System.String,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Contracts.IPaymentCustomerClient.ListPaymentMethodsAsync(System.String,System.Threading.CancellationToken)
+  id: ListPaymentMethodsAsync(System.String,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Contracts.IPaymentCustomerClient
+  langs:
+  - csharp
+  - vb
+  name: ListPaymentMethodsAsync(string, CancellationToken)
+  nameWithType: IPaymentCustomerClient.ListPaymentMethodsAsync(string, CancellationToken)
+  fullName: NuvTools.Payment.Contracts.IPaymentCustomerClient.ListPaymentMethodsAsync(string, System.Threading.CancellationToken)
+  type: Method
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.Contracts
+  summary: Every card the customer saved, the default one marked, newest first.
+  example: []
+  syntax:
+    content: Task<IResult<IReadOnlyList<PaymentMethodDTO>>> ListPaymentMethodsAsync(string customerId, CancellationToken cancellationToken = default)
+    parameters:
+    - id: customerId
+      type: System.String
+      description: Whose payment methods to list.
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+      description: Cancels the call.
+    return:
+      type: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{System.Collections.Generic.IReadOnlyList{NuvTools.Payment.DTOs.PaymentMethodDTO}}}
+    content.vb: Function ListPaymentMethodsAsync(customerId As String, cancellationToken As CancellationToken = Nothing) As Task(Of IResult(Of IReadOnlyList(Of PaymentMethodDTO)))
+  overload: NuvTools.Payment.Contracts.IPaymentCustomerClient.ListPaymentMethodsAsync*
+  nameWithType.vb: IPaymentCustomerClient.ListPaymentMethodsAsync(String, CancellationToken)
+  fullName.vb: NuvTools.Payment.Contracts.IPaymentCustomerClient.ListPaymentMethodsAsync(String, System.Threading.CancellationToken)
+  name.vb: ListPaymentMethodsAsync(String, CancellationToken)
+- uid: NuvTools.Payment.Contracts.IPaymentCustomerClient.RemovePaymentMethodAsync(System.String,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Contracts.IPaymentCustomerClient.RemovePaymentMethodAsync(System.String,System.Threading.CancellationToken)
+  id: RemovePaymentMethodAsync(System.String,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Contracts.IPaymentCustomerClient
+  langs:
+  - csharp
+  - vb
+  name: RemovePaymentMethodAsync(string, CancellationToken)
+  nameWithType: IPaymentCustomerClient.RemovePaymentMethodAsync(string, CancellationToken)
+  fullName: NuvTools.Payment.Contracts.IPaymentCustomerClient.RemovePaymentMethodAsync(string, System.Threading.CancellationToken)
+  type: Method
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.Contracts
+  summary: Removes a saved payment method from its customer; it can no longer be charged.
+  example: []
+  syntax:
+    content: Task<IResult> RemovePaymentMethodAsync(string paymentMethodId, CancellationToken cancellationToken = default)
+    parameters:
+    - id: paymentMethodId
+      type: System.String
+      description: The method to remove.
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+      description: Cancels the call.
+    return:
+      type: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult}
+    content.vb: Function RemovePaymentMethodAsync(paymentMethodId As String, cancellationToken As CancellationToken = Nothing) As Task(Of IResult)
+  overload: NuvTools.Payment.Contracts.IPaymentCustomerClient.RemovePaymentMethodAsync*
+  nameWithType.vb: IPaymentCustomerClient.RemovePaymentMethodAsync(String, CancellationToken)
+  fullName.vb: NuvTools.Payment.Contracts.IPaymentCustomerClient.RemovePaymentMethodAsync(String, System.Threading.CancellationToken)
+  name.vb: RemovePaymentMethodAsync(String, CancellationToken)
 - uid: NuvTools.Payment.Contracts.IPaymentCustomerClient.SetDefaultPaymentMethodAsync(System.String,System.String,System.Threading.CancellationToken)
   commentId: M:NuvTools.Payment.Contracts.IPaymentCustomerClient.SetDefaultPaymentMethodAsync(System.String,System.String,System.Threading.CancellationToken)
   id: SetDefaultPaymentMethodAsync(System.String,System.String,System.Threading.CancellationToken)
@@ -525,6 +671,51 @@ references:
     name: Tasks
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+- uid: NuvTools.Payment.Contracts.IPaymentCustomerClient.UpdateCustomerAsync*
+  commentId: Overload:NuvTools.Payment.Contracts.IPaymentCustomerClient.UpdateCustomerAsync
+  href: NuvTools.Payment.Contracts.IPaymentCustomerClient.html#NuvTools_Payment_Contracts_IPaymentCustomerClient_UpdateCustomerAsync_System_String_System_String_System_String_System_Threading_CancellationToken_
+  name: UpdateCustomerAsync
+  nameWithType: IPaymentCustomerClient.UpdateCustomerAsync
+  fullName: NuvTools.Payment.Contracts.IPaymentCustomerClient.UpdateCustomerAsync
+- uid: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult}
+  commentId: T:System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult}
+  parent: System.Threading.Tasks
+  definition: System.Threading.Tasks.Task`1
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<IResult>
+  nameWithType: Task<IResult>
+  fullName: System.Threading.Tasks.Task<NuvTools.Common.ResultWrapper.IResult>
+  nameWithType.vb: Task(Of IResult)
+  fullName.vb: System.Threading.Tasks.Task(Of NuvTools.Common.ResultWrapper.IResult)
+  name.vb: Task(Of IResult)
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - uid: NuvTools.Common.ResultWrapper.IResult
+    name: IResult
+    isExternal: true
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: NuvTools.Common.ResultWrapper.IResult
+    name: IResult
+    isExternal: true
+  - name: )
+- uid: NuvTools.Payment.Contracts.IPaymentCustomerClient.DeleteCustomerAsync*
+  commentId: Overload:NuvTools.Payment.Contracts.IPaymentCustomerClient.DeleteCustomerAsync
+  href: NuvTools.Payment.Contracts.IPaymentCustomerClient.html#NuvTools_Payment_Contracts_IPaymentCustomerClient_DeleteCustomerAsync_System_String_System_Threading_CancellationToken_
+  name: DeleteCustomerAsync
+  nameWithType: IPaymentCustomerClient.DeleteCustomerAsync
+  fullName: NuvTools.Payment.Contracts.IPaymentCustomerClient.DeleteCustomerAsync
 - uid: NuvTools.Payment.Contracts.IPaymentCustomerClient.CreateHostedPaymentMethodPageAsync(NuvTools.Payment.DTOs.Requests.HostedPaymentMethodPageRequest,System.Threading.CancellationToken)
   commentId: M:NuvTools.Payment.Contracts.IPaymentCustomerClient.CreateHostedPaymentMethodPageAsync(NuvTools.Payment.DTOs.Requests.HostedPaymentMethodPageRequest,System.Threading.CancellationToken)
   parent: NuvTools.Payment.Contracts.IPaymentCustomerClient
@@ -714,6 +905,77 @@ references:
     href: NuvTools.Payment.DTOs.PaymentMethodDTO.html
   - name: )
   - name: )
+- uid: NuvTools.Payment.Contracts.IPaymentCustomerClient.ListPaymentMethodsAsync*
+  commentId: Overload:NuvTools.Payment.Contracts.IPaymentCustomerClient.ListPaymentMethodsAsync
+  href: NuvTools.Payment.Contracts.IPaymentCustomerClient.html#NuvTools_Payment_Contracts_IPaymentCustomerClient_ListPaymentMethodsAsync_System_String_System_Threading_CancellationToken_
+  name: ListPaymentMethodsAsync
+  nameWithType: IPaymentCustomerClient.ListPaymentMethodsAsync
+  fullName: NuvTools.Payment.Contracts.IPaymentCustomerClient.ListPaymentMethodsAsync
+- uid: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{System.Collections.Generic.IReadOnlyList{NuvTools.Payment.DTOs.PaymentMethodDTO}}}
+  commentId: T:System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{System.Collections.Generic.IReadOnlyList{NuvTools.Payment.DTOs.PaymentMethodDTO}}}
+  parent: System.Threading.Tasks
+  definition: System.Threading.Tasks.Task`1
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<IResult<IReadOnlyList<PaymentMethodDTO>>>
+  nameWithType: Task<IResult<IReadOnlyList<PaymentMethodDTO>>>
+  fullName: System.Threading.Tasks.Task<NuvTools.Common.ResultWrapper.IResult<System.Collections.Generic.IReadOnlyList<NuvTools.Payment.DTOs.PaymentMethodDTO>>>
+  nameWithType.vb: Task(Of IResult(Of IReadOnlyList(Of PaymentMethodDTO)))
+  fullName.vb: System.Threading.Tasks.Task(Of NuvTools.Common.ResultWrapper.IResult(Of System.Collections.Generic.IReadOnlyList(Of NuvTools.Payment.DTOs.PaymentMethodDTO)))
+  name.vb: Task(Of IResult(Of IReadOnlyList(Of PaymentMethodDTO)))
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - uid: NuvTools.Common.ResultWrapper.IResult`1
+    name: IResult
+    isExternal: true
+  - name: <
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: NuvTools.Payment.DTOs.PaymentMethodDTO
+    name: PaymentMethodDTO
+    href: NuvTools.Payment.DTOs.PaymentMethodDTO.html
+  - name: '>'
+  - name: '>'
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: NuvTools.Common.ResultWrapper.IResult`1
+    name: IResult
+    isExternal: true
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: NuvTools.Payment.DTOs.PaymentMethodDTO
+    name: PaymentMethodDTO
+    href: NuvTools.Payment.DTOs.PaymentMethodDTO.html
+  - name: )
+  - name: )
+  - name: )
+- uid: NuvTools.Payment.Contracts.IPaymentCustomerClient.RemovePaymentMethodAsync*
+  commentId: Overload:NuvTools.Payment.Contracts.IPaymentCustomerClient.RemovePaymentMethodAsync
+  href: NuvTools.Payment.Contracts.IPaymentCustomerClient.html#NuvTools_Payment_Contracts_IPaymentCustomerClient_RemovePaymentMethodAsync_System_String_System_Threading_CancellationToken_
+  name: RemovePaymentMethodAsync
+  nameWithType: IPaymentCustomerClient.RemovePaymentMethodAsync
+  fullName: NuvTools.Payment.Contracts.IPaymentCustomerClient.RemovePaymentMethodAsync
 - uid: NuvTools.Payment.Contracts.IPaymentCustomerClient.SetDefaultPaymentMethodAsync*
   commentId: Overload:NuvTools.Payment.Contracts.IPaymentCustomerClient.SetDefaultPaymentMethodAsync
   href: NuvTools.Payment.Contracts.IPaymentCustomerClient.html#NuvTools_Payment_Contracts_IPaymentCustomerClient_SetDefaultPaymentMethodAsync_System_String_System_String_System_Threading_CancellationToken_

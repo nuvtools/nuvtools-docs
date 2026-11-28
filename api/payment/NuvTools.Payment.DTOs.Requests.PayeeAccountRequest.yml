@@ -1,0 +1,834 @@
+### YamlMime:ManagedReference
+items:
+- uid: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest
+  commentId: T:NuvTools.Payment.DTOs.Requests.PayeeAccountRequest
+  id: PayeeAccountRequest
+  parent: NuvTools.Payment.DTOs.Requests
+  children:
+  - NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.#ctor(System.String,System.String)
+  - NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.BusinessProfile
+  - NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.BusinessType
+  - NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.Company
+  - NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.CountryCode
+  - NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.Email
+  - NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.Individual
+  - NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.Metadata
+  langs:
+  - csharp
+  - vb
+  name: PayeeAccountRequest
+  nameWithType: PayeeAccountRequest
+  fullName: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest
+  type: Class
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs.Requests
+  summary: A payee account to create, with what the application already knows about its owner.
+  remarks: >-
+    The details are a prefill, not a verification: the provider's onboarding shows them for the owner
+
+    to confirm or correct before they accept the provider's terms. Leaving them out is always valid.
+  example: []
+  syntax:
+    content: 'public record PayeeAccountRequest : IEquatable<PayeeAccountRequest>'
+    content.vb: Public Class PayeeAccountRequest Implements IEquatable(Of PayeeAccountRequest)
+  inheritance:
+  - System.Object
+  implements:
+  - System.IEquatable{NuvTools.Payment.DTOs.Requests.PayeeAccountRequest}
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.#ctor(System.String,System.String)
+  commentId: M:NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.#ctor(System.String,System.String)
+  id: '#ctor(System.String,System.String)'
+  parent: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest
+  langs:
+  - csharp
+  - vb
+  name: PayeeAccountRequest(string, string)
+  nameWithType: PayeeAccountRequest.PayeeAccountRequest(string, string)
+  fullName: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.PayeeAccountRequest(string, string)
+  type: Constructor
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs.Requests
+  summary: A payee account to create, with what the application already knows about its owner.
+  remarks: >-
+    The details are a prefill, not a verification: the provider's onboarding shows them for the owner
+
+    to confirm or correct before they accept the provider's terms. Leaving them out is always valid.
+  example: []
+  syntax:
+    content: public PayeeAccountRequest(string CountryCode, string Email)
+    parameters:
+    - id: CountryCode
+      type: System.String
+      description: ISO 3166-1 alpha-2, the country the payee is paid in.
+    - id: Email
+      type: System.String
+      description: Where the provider writes to the payee.
+    content.vb: Public Sub New(CountryCode As String, Email As String)
+  overload: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.#ctor*
+  nameWithType.vb: PayeeAccountRequest.New(String, String)
+  fullName.vb: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.New(String, String)
+  name.vb: New(String, String)
+- uid: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.CountryCode
+  commentId: P:NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.CountryCode
+  id: CountryCode
+  parent: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest
+  langs:
+  - csharp
+  - vb
+  name: CountryCode
+  nameWithType: PayeeAccountRequest.CountryCode
+  fullName: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.CountryCode
+  type: Property
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs.Requests
+  summary: ISO 3166-1 alpha-2, the country the payee is paid in.
+  example: []
+  syntax:
+    content: public string CountryCode { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property CountryCode As String
+  overload: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.CountryCode*
+- uid: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.Email
+  commentId: P:NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.Email
+  id: Email
+  parent: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest
+  langs:
+  - csharp
+  - vb
+  name: Email
+  nameWithType: PayeeAccountRequest.Email
+  fullName: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.Email
+  type: Property
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs.Requests
+  summary: Where the provider writes to the payee.
+  example: []
+  syntax:
+    content: public string Email { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property Email As String
+  overload: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.Email*
+- uid: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.BusinessType
+  commentId: P:NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.BusinessType
+  id: BusinessType
+  parent: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest
+  langs:
+  - csharp
+  - vb
+  name: BusinessType
+  nameWithType: PayeeAccountRequest.BusinessType
+  fullName: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.BusinessType
+  type: Property
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs.Requests
+  summary: A person or a company; <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> lets the onboarding ask.
+  example: []
+  syntax:
+    content: public PayeeBusinessType? BusinessType { get; init; }
+    parameters: []
+    return:
+      type: System.Nullable{NuvTools.Payment.Enumerations.PayeeBusinessType}
+    content.vb: Public Property BusinessType As PayeeBusinessType?
+  overload: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.BusinessType*
+- uid: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.Individual
+  commentId: P:NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.Individual
+  id: Individual
+  parent: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest
+  langs:
+  - csharp
+  - vb
+  name: Individual
+  nameWithType: PayeeAccountRequest.Individual
+  fullName: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.Individual
+  type: Property
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs.Requests
+  summary: The person's details, when <xref href="NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.BusinessType" data-throw-if-not-resolved="false"></xref> is <xref href="NuvTools.Payment.Enumerations.PayeeBusinessType.Individual" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: public PayeeIndividual? Individual { get; init; }
+    parameters: []
+    return:
+      type: NuvTools.Payment.DTOs.Requests.PayeeIndividual
+    content.vb: Public Property Individual As PayeeIndividual
+  overload: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.Individual*
+- uid: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.Company
+  commentId: P:NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.Company
+  id: Company
+  parent: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest
+  langs:
+  - csharp
+  - vb
+  name: Company
+  nameWithType: PayeeAccountRequest.Company
+  fullName: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.Company
+  type: Property
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs.Requests
+  summary: The company's details, when <xref href="NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.BusinessType" data-throw-if-not-resolved="false"></xref> is <xref href="NuvTools.Payment.Enumerations.PayeeBusinessType.Company" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: public PayeeCompany? Company { get; init; }
+    parameters: []
+    return:
+      type: NuvTools.Payment.DTOs.Requests.PayeeCompany
+    content.vb: Public Property Company As PayeeCompany
+  overload: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.Company*
+- uid: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.BusinessProfile
+  commentId: P:NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.BusinessProfile
+  id: BusinessProfile
+  parent: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest
+  langs:
+  - csharp
+  - vb
+  name: BusinessProfile
+  nameWithType: PayeeAccountRequest.BusinessProfile
+  fullName: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.BusinessProfile
+  type: Property
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs.Requests
+  summary: What the payee does, when the application knows it up front.
+  example: []
+  syntax:
+    content: public PayeeBusinessProfile? BusinessProfile { get; init; }
+    parameters: []
+    return:
+      type: NuvTools.Payment.DTOs.Requests.PayeeBusinessProfile
+    content.vb: Public Property BusinessProfile As PayeeBusinessProfile
+  overload: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.BusinessProfile*
+- uid: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.Metadata
+  commentId: P:NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.Metadata
+  id: Metadata
+  parent: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest
+  langs:
+  - csharp
+  - vb
+  name: Metadata
+  nameWithType: PayeeAccountRequest.Metadata
+  fullName: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.Metadata
+  type: Property
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs.Requests
+  summary: Carried on the provider's object; the caller's own identifiers belong here.
+  example: []
+  syntax:
+    content: public IDictionary<string, string>? Metadata { get; init; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IDictionary{System.String,System.String}
+    content.vb: Public Property Metadata As IDictionary(Of String, String)
+  overload: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.Metadata*
+references:
+- uid: NuvTools.Payment.DTOs.Requests
+  commentId: N:NuvTools.Payment.DTOs.Requests
+  name: NuvTools.Payment.DTOs.Requests
+  nameWithType: NuvTools.Payment.DTOs.Requests
+  fullName: NuvTools.Payment.DTOs.Requests
+  spec.csharp:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Payment
+    name: Payment
+  - name: .
+  - uid: NuvTools.Payment.DTOs
+    name: DTOs
+  - name: .
+  - uid: NuvTools.Payment.DTOs.Requests
+    name: Requests
+  spec.vb:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Payment
+    name: Payment
+  - name: .
+  - uid: NuvTools.Payment.DTOs
+    name: DTOs
+  - name: .
+  - uid: NuvTools.Payment.DTOs.Requests
+    name: Requests
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.IEquatable{NuvTools.Payment.DTOs.Requests.PayeeAccountRequest}
+  commentId: T:System.IEquatable{NuvTools.Payment.DTOs.Requests.PayeeAccountRequest}
+  parent: System
+  definition: System.IEquatable`1
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<PayeeAccountRequest>
+  nameWithType: IEquatable<PayeeAccountRequest>
+  fullName: System.IEquatable<NuvTools.Payment.DTOs.Requests.PayeeAccountRequest>
+  nameWithType.vb: IEquatable(Of PayeeAccountRequest)
+  fullName.vb: System.IEquatable(Of NuvTools.Payment.DTOs.Requests.PayeeAccountRequest)
+  name.vb: IEquatable(Of PayeeAccountRequest)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - uid: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest
+    name: PayeeAccountRequest
+    href: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.html
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest
+    name: PayeeAccountRequest
+    href: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.html
+  - name: )
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.IEquatable`1
+  commentId: T:System.IEquatable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<T>
+  nameWithType: IEquatable<T>
+  fullName: System.IEquatable<T>
+  nameWithType.vb: IEquatable(Of T)
+  fullName.vb: System.IEquatable(Of T)
+  name.vb: IEquatable(Of T)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.#ctor*
+  commentId: Overload:NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.#ctor
+  href: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.html#NuvTools_Payment_DTOs_Requests_PayeeAccountRequest__ctor_System_String_System_String_
+  name: PayeeAccountRequest
+  nameWithType: PayeeAccountRequest.PayeeAccountRequest
+  fullName: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.PayeeAccountRequest
+  nameWithType.vb: PayeeAccountRequest.New
+  fullName.vb: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.New
+  name.vb: New
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.CountryCode*
+  commentId: Overload:NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.CountryCode
+  href: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.html#NuvTools_Payment_DTOs_Requests_PayeeAccountRequest_CountryCode
+  name: CountryCode
+  nameWithType: PayeeAccountRequest.CountryCode
+  fullName: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.CountryCode
+- uid: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.Email*
+  commentId: Overload:NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.Email
+  href: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.html#NuvTools_Payment_DTOs_Requests_PayeeAccountRequest_Email
+  name: Email
+  nameWithType: PayeeAccountRequest.Email
+  fullName: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.Email
+- uid: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.BusinessType*
+  commentId: Overload:NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.BusinessType
+  href: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.html#NuvTools_Payment_DTOs_Requests_PayeeAccountRequest_BusinessType
+  name: BusinessType
+  nameWithType: PayeeAccountRequest.BusinessType
+  fullName: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.BusinessType
+- uid: System.Nullable{NuvTools.Payment.Enumerations.PayeeBusinessType}
+  commentId: T:System.Nullable{NuvTools.Payment.Enumerations.PayeeBusinessType}
+  parent: System
+  definition: System.Nullable`1
+  href: NuvTools.Payment.Enumerations.PayeeBusinessType.html
+  name: PayeeBusinessType?
+  nameWithType: PayeeBusinessType?
+  fullName: NuvTools.Payment.Enumerations.PayeeBusinessType?
+  spec.csharp:
+  - uid: NuvTools.Payment.Enumerations.PayeeBusinessType
+    name: PayeeBusinessType
+    href: NuvTools.Payment.Enumerations.PayeeBusinessType.html
+  - name: '?'
+  spec.vb:
+  - uid: NuvTools.Payment.Enumerations.PayeeBusinessType
+    name: PayeeBusinessType
+    href: NuvTools.Payment.Enumerations.PayeeBusinessType.html
+  - name: '?'
+- uid: System.Nullable`1
+  commentId: T:System.Nullable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  name: Nullable<T>
+  nameWithType: Nullable<T>
+  fullName: System.Nullable<T>
+  nameWithType.vb: Nullable(Of T)
+  fullName.vb: System.Nullable(Of T)
+  name.vb: Nullable(Of T)
+  spec.csharp:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.BusinessType
+  commentId: P:NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.BusinessType
+  href: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.html#NuvTools_Payment_DTOs_Requests_PayeeAccountRequest_BusinessType
+  name: BusinessType
+  nameWithType: PayeeAccountRequest.BusinessType
+  fullName: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.BusinessType
+- uid: NuvTools.Payment.Enumerations.PayeeBusinessType.Individual
+  commentId: F:NuvTools.Payment.Enumerations.PayeeBusinessType.Individual
+  href: NuvTools.Payment.Enumerations.PayeeBusinessType.html#NuvTools_Payment_Enumerations_PayeeBusinessType_Individual
+  name: Individual
+  nameWithType: PayeeBusinessType.Individual
+  fullName: NuvTools.Payment.Enumerations.PayeeBusinessType.Individual
+- uid: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.Individual*
+  commentId: Overload:NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.Individual
+  href: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.html#NuvTools_Payment_DTOs_Requests_PayeeAccountRequest_Individual
+  name: Individual
+  nameWithType: PayeeAccountRequest.Individual
+  fullName: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.Individual
+- uid: NuvTools.Payment.DTOs.Requests.PayeeIndividual
+  commentId: T:NuvTools.Payment.DTOs.Requests.PayeeIndividual
+  parent: NuvTools.Payment.DTOs.Requests
+  href: NuvTools.Payment.DTOs.Requests.PayeeIndividual.html
+  name: PayeeIndividual
+  nameWithType: PayeeIndividual
+  fullName: NuvTools.Payment.DTOs.Requests.PayeeIndividual
+- uid: NuvTools.Payment.Enumerations.PayeeBusinessType.Company
+  commentId: F:NuvTools.Payment.Enumerations.PayeeBusinessType.Company
+  href: NuvTools.Payment.Enumerations.PayeeBusinessType.html#NuvTools_Payment_Enumerations_PayeeBusinessType_Company
+  name: Company
+  nameWithType: PayeeBusinessType.Company
+  fullName: NuvTools.Payment.Enumerations.PayeeBusinessType.Company
+- uid: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.Company*
+  commentId: Overload:NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.Company
+  href: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.html#NuvTools_Payment_DTOs_Requests_PayeeAccountRequest_Company
+  name: Company
+  nameWithType: PayeeAccountRequest.Company
+  fullName: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.Company
+- uid: NuvTools.Payment.DTOs.Requests.PayeeCompany
+  commentId: T:NuvTools.Payment.DTOs.Requests.PayeeCompany
+  parent: NuvTools.Payment.DTOs.Requests
+  href: NuvTools.Payment.DTOs.Requests.PayeeCompany.html
+  name: PayeeCompany
+  nameWithType: PayeeCompany
+  fullName: NuvTools.Payment.DTOs.Requests.PayeeCompany
+- uid: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.BusinessProfile*
+  commentId: Overload:NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.BusinessProfile
+  href: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.html#NuvTools_Payment_DTOs_Requests_PayeeAccountRequest_BusinessProfile
+  name: BusinessProfile
+  nameWithType: PayeeAccountRequest.BusinessProfile
+  fullName: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.BusinessProfile
+- uid: NuvTools.Payment.DTOs.Requests.PayeeBusinessProfile
+  commentId: T:NuvTools.Payment.DTOs.Requests.PayeeBusinessProfile
+  parent: NuvTools.Payment.DTOs.Requests
+  href: NuvTools.Payment.DTOs.Requests.PayeeBusinessProfile.html
+  name: PayeeBusinessProfile
+  nameWithType: PayeeBusinessProfile
+  fullName: NuvTools.Payment.DTOs.Requests.PayeeBusinessProfile
+- uid: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.Metadata*
+  commentId: Overload:NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.Metadata
+  href: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.html#NuvTools_Payment_DTOs_Requests_PayeeAccountRequest_Metadata
+  name: Metadata
+  nameWithType: PayeeAccountRequest.Metadata
+  fullName: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.Metadata
+- uid: System.Collections.Generic.IDictionary{System.String,System.String}
+  commentId: T:System.Collections.Generic.IDictionary{System.String,System.String}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IDictionary`2
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2
+  name: IDictionary<string, string>
+  nameWithType: IDictionary<string, string>
+  fullName: System.Collections.Generic.IDictionary<string, string>
+  nameWithType.vb: IDictionary(Of String, String)
+  fullName.vb: System.Collections.Generic.IDictionary(Of String, String)
+  name.vb: IDictionary(Of String, String)
+  spec.csharp:
+  - uid: System.Collections.Generic.IDictionary`2
+    name: IDictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IDictionary`2
+    name: IDictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: System.Collections.Generic.IDictionary`2
+  commentId: T:System.Collections.Generic.IDictionary`2
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2
+  name: IDictionary<TKey, TValue>
+  nameWithType: IDictionary<TKey, TValue>
+  fullName: System.Collections.Generic.IDictionary<TKey, TValue>
+  nameWithType.vb: IDictionary(Of TKey, TValue)
+  fullName.vb: System.Collections.Generic.IDictionary(Of TKey, TValue)
+  name.vb: IDictionary(Of TKey, TValue)
+  spec.csharp:
+  - uid: System.Collections.Generic.IDictionary`2
+    name: IDictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2
+  - name: <
+  - name: TKey
+  - name: ','
+  - name: " "
+  - name: TValue
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IDictionary`2
+    name: IDictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TKey
+  - name: ','
+  - name: " "
+  - name: TValue
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic

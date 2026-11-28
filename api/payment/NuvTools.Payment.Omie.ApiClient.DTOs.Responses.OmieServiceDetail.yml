@@ -8,10 +8,14 @@ items:
   - NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.#ctor(System.Int64,System.String,System.String,System.Decimal,System.String,System.String,System.String)
   - NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.Code
   - NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.Description
+  - NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.FullDescription
   - NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.Lc116Code
   - NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.MunicipalServiceCode
+  - NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.NbsCode
   - NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.ServiceCode
   - NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.TaxClassification
+  - NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.TaxationType
+  - NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.Taxes
   - NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.UnitPrice
   langs:
   - csharp
@@ -31,6 +35,17 @@ items:
     classification. None of them can be invented — when they are missing from the Omie registration, the caller
 
     should stop and say which service to fix.
+
+
+    <p>
+
+    Besides the positional fields, the record carries the rest of what the registration screen holds (tipo de
+
+    tributação, NBS, detailed description, ISS retention and the whole <code>impostos</code> block) so a service
+
+    order item can be built as the registration defines it — see <code>IncludeOSTaxes.FromServiceRegistration</code>.
+
+    </p>
   example: []
   syntax:
     content: 'public record OmieServiceDetail : IEquatable<OmieServiceDetail>'
@@ -69,6 +84,17 @@ items:
     classification. None of them can be invented — when they are missing from the Omie registration, the caller
 
     should stop and say which service to fix.
+
+
+    <p>
+
+    Besides the positional fields, the record carries the rest of what the registration screen holds (tipo de
+
+    tributação, NBS, detailed description, ISS retention and the whole <code>impostos</code> block) so a service
+
+    order item can be built as the registration defines it — see <code>IncludeOSTaxes.FromServiceRegistration</code>.
+
+    </p>
   example: []
   syntax:
     content: public OmieServiceDetail(long ServiceCode, string? Code, string? Description, decimal UnitPrice, string? Lc116Code, string? MunicipalServiceCode, string? TaxClassification)
@@ -260,6 +286,101 @@ items:
       type: System.String
     content.vb: Public Property TaxClassification As String
   overload: NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.TaxClassification*
+- uid: NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.TaxationType
+  commentId: P:NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.TaxationType
+  id: TaxationType
+  parent: NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail
+  langs:
+  - csharp
+  - vb
+  name: TaxationType
+  nameWithType: OmieServiceDetail.TaxationType
+  fullName: NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.TaxationType
+  type: Property
+  assemblies:
+  - NuvTools.Payment.Omie.ApiClient
+  namespace: NuvTools.Payment.Omie.ApiClient.DTOs.Responses
+  summary: Tipo de Tributação dos Serviços (<code>cIdTrib</code>) — on the OS item it is <code>cTribServ</code>.
+  example: []
+  syntax:
+    content: public string? TaxationType { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property TaxationType As String
+  overload: NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.TaxationType*
+- uid: NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.NbsCode
+  commentId: P:NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.NbsCode
+  id: NbsCode
+  parent: NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail
+  langs:
+  - csharp
+  - vb
+  name: NbsCode
+  nameWithType: OmieServiceDetail.NbsCode
+  fullName: NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.NbsCode
+  type: Property
+  assemblies:
+  - NuvTools.Payment.Omie.ApiClient
+  namespace: NuvTools.Payment.Omie.ApiClient.DTOs.Responses
+  summary: NBS code (<code>nIdNBS</code>) — on the OS item it is <code>cNbs</code>.
+  example: []
+  syntax:
+    content: public string? NbsCode { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property NbsCode As String
+  overload: NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.NbsCode*
+- uid: NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.FullDescription
+  commentId: P:NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.FullDescription
+  id: FullDescription
+  parent: NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail
+  langs:
+  - csharp
+  - vb
+  name: FullDescription
+  nameWithType: OmieServiceDetail.FullDescription
+  fullName: NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.FullDescription
+  type: Property
+  assemblies:
+  - NuvTools.Payment.Omie.ApiClient
+  namespace: NuvTools.Payment.Omie.ApiClient.DTOs.Responses
+  summary: Descrição Detalhada do Serviço (<code>descricao.cDescrCompleta</code>).
+  example: []
+  syntax:
+    content: public string? FullDescription { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property FullDescription As String
+  overload: NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.FullDescription*
+- uid: NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.Taxes
+  commentId: P:NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.Taxes
+  id: Taxes
+  parent: NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail
+  langs:
+  - csharp
+  - vb
+  name: Taxes
+  nameWithType: OmieServiceDetail.Taxes
+  fullName: NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.Taxes
+  type: Property
+  assemblies:
+  - NuvTools.Payment.Omie.ApiClient
+  namespace: NuvTools.Payment.Omie.ApiClient.DTOs.Responses
+  summary: >-
+    The registration's tax block (<code>impostos</code>): ISS, retentions and rates of PIS/COFINS/CSLL/IR/INSS and the
+
+    Reforma Tributária fields. Null only when Omie returned no tax block at all.
+  example: []
+  syntax:
+    content: public ConsultServiceTaxes? Taxes { get; init; }
+    parameters: []
+    return:
+      type: NuvTools.Payment.Omie.ApiClient.DTOs.Responses.ConsultServiceTaxes
+    content.vb: Public Property Taxes As ConsultServiceTaxes
+  overload: NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.Taxes*
 references:
 - uid: NuvTools.Payment.Omie.ApiClient.DTOs.Responses
   commentId: N:NuvTools.Payment.Omie.ApiClient.DTOs.Responses
@@ -684,3 +805,34 @@ references:
   name: TaxClassification
   nameWithType: OmieServiceDetail.TaxClassification
   fullName: NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.TaxClassification
+- uid: NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.TaxationType*
+  commentId: Overload:NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.TaxationType
+  href: NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.html#NuvTools_Payment_Omie_ApiClient_DTOs_Responses_OmieServiceDetail_TaxationType
+  name: TaxationType
+  nameWithType: OmieServiceDetail.TaxationType
+  fullName: NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.TaxationType
+- uid: NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.NbsCode*
+  commentId: Overload:NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.NbsCode
+  href: NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.html#NuvTools_Payment_Omie_ApiClient_DTOs_Responses_OmieServiceDetail_NbsCode
+  name: NbsCode
+  nameWithType: OmieServiceDetail.NbsCode
+  fullName: NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.NbsCode
+- uid: NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.FullDescription*
+  commentId: Overload:NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.FullDescription
+  href: NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.html#NuvTools_Payment_Omie_ApiClient_DTOs_Responses_OmieServiceDetail_FullDescription
+  name: FullDescription
+  nameWithType: OmieServiceDetail.FullDescription
+  fullName: NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.FullDescription
+- uid: NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.Taxes*
+  commentId: Overload:NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.Taxes
+  href: NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.html#NuvTools_Payment_Omie_ApiClient_DTOs_Responses_OmieServiceDetail_Taxes
+  name: Taxes
+  nameWithType: OmieServiceDetail.Taxes
+  fullName: NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.Taxes
+- uid: NuvTools.Payment.Omie.ApiClient.DTOs.Responses.ConsultServiceTaxes
+  commentId: T:NuvTools.Payment.Omie.ApiClient.DTOs.Responses.ConsultServiceTaxes
+  parent: NuvTools.Payment.Omie.ApiClient.DTOs.Responses
+  href: NuvTools.Payment.Omie.ApiClient.DTOs.Responses.ConsultServiceTaxes.html
+  name: ConsultServiceTaxes
+  nameWithType: ConsultServiceTaxes
+  fullName: NuvTools.Payment.Omie.ApiClient.DTOs.Responses.ConsultServiceTaxes

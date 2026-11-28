@@ -10,7 +10,9 @@ items:
   - NuvTools.Payment.DTOs.PayeeAccountDTO.ChargesEnabled
   - NuvTools.Payment.DTOs.PayeeAccountDTO.DetailsSubmitted
   - NuvTools.Payment.DTOs.PayeeAccountDTO.DisabledReason
+  - NuvTools.Payment.DTOs.PayeeAccountDTO.PayoutDestination
   - NuvTools.Payment.DTOs.PayeeAccountDTO.PayoutsEnabled
+  - NuvTools.Payment.DTOs.PayeeAccountDTO.Requirements
   langs:
   - csharp
   - vb
@@ -210,6 +212,55 @@ items:
       type: System.String
     content.vb: Public Property DisabledReason As String
   overload: NuvTools.Payment.DTOs.PayeeAccountDTO.DisabledReason*
+- uid: NuvTools.Payment.DTOs.PayeeAccountDTO.Requirements
+  commentId: P:NuvTools.Payment.DTOs.PayeeAccountDTO.Requirements
+  id: Requirements
+  parent: NuvTools.Payment.DTOs.PayeeAccountDTO
+  langs:
+  - csharp
+  - vb
+  name: Requirements
+  nameWithType: PayeeAccountDTO.Requirements
+  fullName: NuvTools.Payment.DTOs.PayeeAccountDTO.Requirements
+  type: Property
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs
+  summary: >-
+    What the provider still needs, field by field, for an application that collects the details
+
+    in a form of its own. <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> when the provider did not say.
+  example: []
+  syntax:
+    content: public PayeeRequirementsDTO? Requirements { get; init; }
+    parameters: []
+    return:
+      type: NuvTools.Payment.DTOs.PayeeRequirementsDTO
+    content.vb: Public Property Requirements As PayeeRequirementsDTO
+  overload: NuvTools.Payment.DTOs.PayeeAccountDTO.Requirements*
+- uid: NuvTools.Payment.DTOs.PayeeAccountDTO.PayoutDestination
+  commentId: P:NuvTools.Payment.DTOs.PayeeAccountDTO.PayoutDestination
+  id: PayoutDestination
+  parent: NuvTools.Payment.DTOs.PayeeAccountDTO
+  langs:
+  - csharp
+  - vb
+  name: PayoutDestination
+  nameWithType: PayeeAccountDTO.PayoutDestination
+  fullName: NuvTools.Payment.DTOs.PayeeAccountDTO.PayoutDestination
+  type: Property
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs
+  summary: Where the account is paid out, when a bank account was given.
+  example: []
+  syntax:
+    content: public PayeePayoutDestinationDTO? PayoutDestination { get; init; }
+    parameters: []
+    return:
+      type: NuvTools.Payment.DTOs.PayeePayoutDestinationDTO
+    content.vb: Public Property PayoutDestination As PayeePayoutDestinationDTO
+  overload: NuvTools.Payment.DTOs.PayeeAccountDTO.PayoutDestination*
 references:
 - uid: NuvTools.Payment.DTOs.PayeeAccountDTO.PayoutsEnabled
   commentId: P:NuvTools.Payment.DTOs.PayeeAccountDTO.PayoutsEnabled
@@ -599,3 +650,29 @@ references:
   name: DisabledReason
   nameWithType: PayeeAccountDTO.DisabledReason
   fullName: NuvTools.Payment.DTOs.PayeeAccountDTO.DisabledReason
+- uid: NuvTools.Payment.DTOs.PayeeAccountDTO.Requirements*
+  commentId: Overload:NuvTools.Payment.DTOs.PayeeAccountDTO.Requirements
+  href: NuvTools.Payment.DTOs.PayeeAccountDTO.html#NuvTools_Payment_DTOs_PayeeAccountDTO_Requirements
+  name: Requirements
+  nameWithType: PayeeAccountDTO.Requirements
+  fullName: NuvTools.Payment.DTOs.PayeeAccountDTO.Requirements
+- uid: NuvTools.Payment.DTOs.PayeeRequirementsDTO
+  commentId: T:NuvTools.Payment.DTOs.PayeeRequirementsDTO
+  parent: NuvTools.Payment.DTOs
+  href: NuvTools.Payment.DTOs.PayeeRequirementsDTO.html
+  name: PayeeRequirementsDTO
+  nameWithType: PayeeRequirementsDTO
+  fullName: NuvTools.Payment.DTOs.PayeeRequirementsDTO
+- uid: NuvTools.Payment.DTOs.PayeeAccountDTO.PayoutDestination*
+  commentId: Overload:NuvTools.Payment.DTOs.PayeeAccountDTO.PayoutDestination
+  href: NuvTools.Payment.DTOs.PayeeAccountDTO.html#NuvTools_Payment_DTOs_PayeeAccountDTO_PayoutDestination
+  name: PayoutDestination
+  nameWithType: PayeeAccountDTO.PayoutDestination
+  fullName: NuvTools.Payment.DTOs.PayeeAccountDTO.PayoutDestination
+- uid: NuvTools.Payment.DTOs.PayeePayoutDestinationDTO
+  commentId: T:NuvTools.Payment.DTOs.PayeePayoutDestinationDTO
+  parent: NuvTools.Payment.DTOs
+  href: NuvTools.Payment.DTOs.PayeePayoutDestinationDTO.html
+  name: PayeePayoutDestinationDTO
+  nameWithType: PayeePayoutDestinationDTO
+  fullName: NuvTools.Payment.DTOs.PayeePayoutDestinationDTO

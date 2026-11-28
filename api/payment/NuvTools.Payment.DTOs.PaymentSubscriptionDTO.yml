@@ -1,0 +1,990 @@
+### YamlMime:ManagedReference
+items:
+- uid: NuvTools.Payment.DTOs.PaymentSubscriptionDTO
+  commentId: T:NuvTools.Payment.DTOs.PaymentSubscriptionDTO
+  id: PaymentSubscriptionDTO
+  parent: NuvTools.Payment.DTOs
+  children:
+  - NuvTools.Payment.DTOs.PaymentSubscriptionDTO.#ctor(System.String,System.String,NuvTools.Payment.Enumerations.PaymentSubscriptionStatusType,System.String,System.String,System.Nullable{System.DateTimeOffset},System.Boolean,System.Collections.Generic.IReadOnlyDictionary{System.String,System.String},System.Collections.Generic.IReadOnlyList{NuvTools.Payment.DTOs.PaymentSubscriptionItemDTO})
+  - NuvTools.Payment.DTOs.PaymentSubscriptionDTO.CancelAtPeriodEnd
+  - NuvTools.Payment.DTOs.PaymentSubscriptionDTO.CurrentPeriodEndUtc
+  - NuvTools.Payment.DTOs.PaymentSubscriptionDTO.CustomerId
+  - NuvTools.Payment.DTOs.PaymentSubscriptionDTO.Items
+  - NuvTools.Payment.DTOs.PaymentSubscriptionDTO.Metadata
+  - NuvTools.Payment.DTOs.PaymentSubscriptionDTO.PriceLookupKey
+  - NuvTools.Payment.DTOs.PaymentSubscriptionDTO.ProviderStatus
+  - NuvTools.Payment.DTOs.PaymentSubscriptionDTO.Status
+  - NuvTools.Payment.DTOs.PaymentSubscriptionDTO.SubscriptionId
+  langs:
+  - csharp
+  - vb
+  name: PaymentSubscriptionDTO
+  nameWithType: PaymentSubscriptionDTO
+  fullName: NuvTools.Payment.DTOs.PaymentSubscriptionDTO
+  type: Class
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs
+  summary: A subscription as the provider holds it now.
+  example: []
+  syntax:
+    content: 'public record PaymentSubscriptionDTO : IEquatable<PaymentSubscriptionDTO>'
+    content.vb: Public Class PaymentSubscriptionDTO Implements IEquatable(Of PaymentSubscriptionDTO)
+  inheritance:
+  - System.Object
+  implements:
+  - System.IEquatable{NuvTools.Payment.DTOs.PaymentSubscriptionDTO}
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.#ctor(System.String,System.String,NuvTools.Payment.Enumerations.PaymentSubscriptionStatusType,System.String,System.String,System.Nullable{System.DateTimeOffset},System.Boolean,System.Collections.Generic.IReadOnlyDictionary{System.String,System.String},System.Collections.Generic.IReadOnlyList{NuvTools.Payment.DTOs.PaymentSubscriptionItemDTO})
+  commentId: M:NuvTools.Payment.DTOs.PaymentSubscriptionDTO.#ctor(System.String,System.String,NuvTools.Payment.Enumerations.PaymentSubscriptionStatusType,System.String,System.String,System.Nullable{System.DateTimeOffset},System.Boolean,System.Collections.Generic.IReadOnlyDictionary{System.String,System.String},System.Collections.Generic.IReadOnlyList{NuvTools.Payment.DTOs.PaymentSubscriptionItemDTO})
+  id: '#ctor(System.String,System.String,NuvTools.Payment.Enumerations.PaymentSubscriptionStatusType,System.String,System.String,System.Nullable{System.DateTimeOffset},System.Boolean,System.Collections.Generic.IReadOnlyDictionary{System.String,System.String},System.Collections.Generic.IReadOnlyList{NuvTools.Payment.DTOs.PaymentSubscriptionItemDTO})'
+  parent: NuvTools.Payment.DTOs.PaymentSubscriptionDTO
+  langs:
+  - csharp
+  - vb
+  name: PaymentSubscriptionDTO(string, string, PaymentSubscriptionStatusType, string, string?, DateTimeOffset?, bool, IReadOnlyDictionary<string, string>, IReadOnlyList<PaymentSubscriptionItemDTO>?)
+  nameWithType: PaymentSubscriptionDTO.PaymentSubscriptionDTO(string, string, PaymentSubscriptionStatusType, string, string?, DateTimeOffset?, bool, IReadOnlyDictionary<string, string>, IReadOnlyList<PaymentSubscriptionItemDTO>?)
+  fullName: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.PaymentSubscriptionDTO(string, string, NuvTools.Payment.Enumerations.PaymentSubscriptionStatusType, string, string?, System.DateTimeOffset?, bool, System.Collections.Generic.IReadOnlyDictionary<string, string>, System.Collections.Generic.IReadOnlyList<NuvTools.Payment.DTOs.PaymentSubscriptionItemDTO>?)
+  type: Constructor
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs
+  summary: A subscription as the provider holds it now.
+  example: []
+  syntax:
+    content: public PaymentSubscriptionDTO(string SubscriptionId, string CustomerId, PaymentSubscriptionStatusType Status, string ProviderStatus, string? PriceLookupKey, DateTimeOffset? CurrentPeriodEndUtc, bool CancelAtPeriodEnd, IReadOnlyDictionary<string, string> Metadata, IReadOnlyList<PaymentSubscriptionItemDTO>? Items = null)
+    parameters:
+    - id: SubscriptionId
+      type: System.String
+      description: The provider's identifier for it.
+    - id: CustomerId
+      type: System.String
+      description: Who pays for it.
+    - id: Status
+      type: NuvTools.Payment.Enumerations.PaymentSubscriptionStatusType
+      description: Where it stands.
+    - id: ProviderStatus
+      type: System.String
+      description: The provider's own name for the status, kept for <xref href="NuvTools.Payment.Enumerations.PaymentSubscriptionStatusType.Unknown" data-throw-if-not-resolved="false"></xref>.
+    - id: PriceLookupKey
+      type: System.String
+      description: >-
+        The lookup key of the price it is charged at — the stable name a caller's catalogue refers to —
+
+        or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> when the price has none.
+    - id: CurrentPeriodEndUtc
+      type: System.Nullable{System.DateTimeOffset}
+      description: When the period already paid for ends.
+    - id: CancelAtPeriodEnd
+      type: System.Boolean
+      description: Whether it ends at <code class="paramref">CurrentPeriodEndUtc</code> rather than renewing.
+    - id: Metadata
+      type: System.Collections.Generic.IReadOnlyDictionary{System.String,System.String}
+      description: What the caller stored on it when it was started.
+    - id: Items
+      type: System.Collections.Generic.IReadOnlyList{NuvTools.Payment.DTOs.PaymentSubscriptionItemDTO}
+      description: >-
+        Every price it is charged at, with its quantity: the plan's own price and, on a subscription that also
+
+        sells seats, one item per seat price. <xref href="NuvTools.Payment.DTOs.PaymentSubscriptionDTO.PriceLookupKey" data-throw-if-not-resolved="false"></xref> is the first of them.
+    content.vb: Public Sub New(SubscriptionId As String, CustomerId As String, Status As PaymentSubscriptionStatusType, ProviderStatus As String, PriceLookupKey As String, CurrentPeriodEndUtc As DateTimeOffset?, CancelAtPeriodEnd As Boolean, Metadata As IReadOnlyDictionary(Of String, String), Items As IReadOnlyList(Of PaymentSubscriptionItemDTO) = Nothing)
+  overload: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.#ctor*
+  nameWithType.vb: PaymentSubscriptionDTO.New(String, String, PaymentSubscriptionStatusType, String, String, DateTimeOffset?, Boolean, IReadOnlyDictionary(Of String, String), IReadOnlyList(Of PaymentSubscriptionItemDTO))
+  fullName.vb: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.New(String, String, NuvTools.Payment.Enumerations.PaymentSubscriptionStatusType, String, String, System.DateTimeOffset?, Boolean, System.Collections.Generic.IReadOnlyDictionary(Of String, String), System.Collections.Generic.IReadOnlyList(Of NuvTools.Payment.DTOs.PaymentSubscriptionItemDTO))
+  name.vb: New(String, String, PaymentSubscriptionStatusType, String, String, DateTimeOffset?, Boolean, IReadOnlyDictionary(Of String, String), IReadOnlyList(Of PaymentSubscriptionItemDTO))
+- uid: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.SubscriptionId
+  commentId: P:NuvTools.Payment.DTOs.PaymentSubscriptionDTO.SubscriptionId
+  id: SubscriptionId
+  parent: NuvTools.Payment.DTOs.PaymentSubscriptionDTO
+  langs:
+  - csharp
+  - vb
+  name: SubscriptionId
+  nameWithType: PaymentSubscriptionDTO.SubscriptionId
+  fullName: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.SubscriptionId
+  type: Property
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs
+  summary: The provider's identifier for it.
+  example: []
+  syntax:
+    content: public string SubscriptionId { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property SubscriptionId As String
+  overload: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.SubscriptionId*
+- uid: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.CustomerId
+  commentId: P:NuvTools.Payment.DTOs.PaymentSubscriptionDTO.CustomerId
+  id: CustomerId
+  parent: NuvTools.Payment.DTOs.PaymentSubscriptionDTO
+  langs:
+  - csharp
+  - vb
+  name: CustomerId
+  nameWithType: PaymentSubscriptionDTO.CustomerId
+  fullName: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.CustomerId
+  type: Property
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs
+  summary: Who pays for it.
+  example: []
+  syntax:
+    content: public string CustomerId { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property CustomerId As String
+  overload: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.CustomerId*
+- uid: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.Status
+  commentId: P:NuvTools.Payment.DTOs.PaymentSubscriptionDTO.Status
+  id: Status
+  parent: NuvTools.Payment.DTOs.PaymentSubscriptionDTO
+  langs:
+  - csharp
+  - vb
+  name: Status
+  nameWithType: PaymentSubscriptionDTO.Status
+  fullName: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.Status
+  type: Property
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs
+  summary: Where it stands.
+  example: []
+  syntax:
+    content: public PaymentSubscriptionStatusType Status { get; init; }
+    parameters: []
+    return:
+      type: NuvTools.Payment.Enumerations.PaymentSubscriptionStatusType
+    content.vb: Public Property Status As PaymentSubscriptionStatusType
+  overload: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.Status*
+- uid: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.ProviderStatus
+  commentId: P:NuvTools.Payment.DTOs.PaymentSubscriptionDTO.ProviderStatus
+  id: ProviderStatus
+  parent: NuvTools.Payment.DTOs.PaymentSubscriptionDTO
+  langs:
+  - csharp
+  - vb
+  name: ProviderStatus
+  nameWithType: PaymentSubscriptionDTO.ProviderStatus
+  fullName: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.ProviderStatus
+  type: Property
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs
+  summary: The provider's own name for the status, kept for <xref href="NuvTools.Payment.Enumerations.PaymentSubscriptionStatusType.Unknown" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: public string ProviderStatus { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property ProviderStatus As String
+  overload: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.ProviderStatus*
+- uid: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.PriceLookupKey
+  commentId: P:NuvTools.Payment.DTOs.PaymentSubscriptionDTO.PriceLookupKey
+  id: PriceLookupKey
+  parent: NuvTools.Payment.DTOs.PaymentSubscriptionDTO
+  langs:
+  - csharp
+  - vb
+  name: PriceLookupKey
+  nameWithType: PaymentSubscriptionDTO.PriceLookupKey
+  fullName: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.PriceLookupKey
+  type: Property
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs
+  summary: >-
+    The lookup key of the price it is charged at — the stable name a caller's catalogue refers to —
+
+    or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> when the price has none.
+  example: []
+  syntax:
+    content: public string? PriceLookupKey { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property PriceLookupKey As String
+  overload: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.PriceLookupKey*
+- uid: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.CurrentPeriodEndUtc
+  commentId: P:NuvTools.Payment.DTOs.PaymentSubscriptionDTO.CurrentPeriodEndUtc
+  id: CurrentPeriodEndUtc
+  parent: NuvTools.Payment.DTOs.PaymentSubscriptionDTO
+  langs:
+  - csharp
+  - vb
+  name: CurrentPeriodEndUtc
+  nameWithType: PaymentSubscriptionDTO.CurrentPeriodEndUtc
+  fullName: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.CurrentPeriodEndUtc
+  type: Property
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs
+  summary: When the period already paid for ends.
+  example: []
+  syntax:
+    content: public DateTimeOffset? CurrentPeriodEndUtc { get; init; }
+    parameters: []
+    return:
+      type: System.Nullable{System.DateTimeOffset}
+    content.vb: Public Property CurrentPeriodEndUtc As DateTimeOffset?
+  overload: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.CurrentPeriodEndUtc*
+- uid: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.CancelAtPeriodEnd
+  commentId: P:NuvTools.Payment.DTOs.PaymentSubscriptionDTO.CancelAtPeriodEnd
+  id: CancelAtPeriodEnd
+  parent: NuvTools.Payment.DTOs.PaymentSubscriptionDTO
+  langs:
+  - csharp
+  - vb
+  name: CancelAtPeriodEnd
+  nameWithType: PaymentSubscriptionDTO.CancelAtPeriodEnd
+  fullName: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.CancelAtPeriodEnd
+  type: Property
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs
+  summary: Whether it ends at <code class="paramref">CurrentPeriodEndUtc</code> rather than renewing.
+  example: []
+  syntax:
+    content: public bool CancelAtPeriodEnd { get; init; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public Property CancelAtPeriodEnd As Boolean
+  overload: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.CancelAtPeriodEnd*
+- uid: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.Metadata
+  commentId: P:NuvTools.Payment.DTOs.PaymentSubscriptionDTO.Metadata
+  id: Metadata
+  parent: NuvTools.Payment.DTOs.PaymentSubscriptionDTO
+  langs:
+  - csharp
+  - vb
+  name: Metadata
+  nameWithType: PaymentSubscriptionDTO.Metadata
+  fullName: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.Metadata
+  type: Property
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs
+  summary: What the caller stored on it when it was started.
+  example: []
+  syntax:
+    content: public IReadOnlyDictionary<string, string> Metadata { get; init; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IReadOnlyDictionary{System.String,System.String}
+    content.vb: Public Property Metadata As IReadOnlyDictionary(Of String, String)
+  overload: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.Metadata*
+- uid: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.Items
+  commentId: P:NuvTools.Payment.DTOs.PaymentSubscriptionDTO.Items
+  id: Items
+  parent: NuvTools.Payment.DTOs.PaymentSubscriptionDTO
+  langs:
+  - csharp
+  - vb
+  name: Items
+  nameWithType: PaymentSubscriptionDTO.Items
+  fullName: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.Items
+  type: Property
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs
+  summary: >-
+    Every price it is charged at, with its quantity: the plan's own price and, on a subscription that also
+
+    sells seats, one item per seat price. <xref href="NuvTools.Payment.DTOs.PaymentSubscriptionDTO.PriceLookupKey" data-throw-if-not-resolved="false"></xref> is the first of them.
+  example: []
+  syntax:
+    content: public IReadOnlyList<PaymentSubscriptionItemDTO>? Items { get; init; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IReadOnlyList{NuvTools.Payment.DTOs.PaymentSubscriptionItemDTO}
+    content.vb: Public Property Items As IReadOnlyList(Of PaymentSubscriptionItemDTO)
+  overload: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.Items*
+references:
+- uid: NuvTools.Payment.Enumerations.PaymentSubscriptionStatusType.Unknown
+  commentId: F:NuvTools.Payment.Enumerations.PaymentSubscriptionStatusType.Unknown
+  href: NuvTools.Payment.Enumerations.PaymentSubscriptionStatusType.html#NuvTools_Payment_Enumerations_PaymentSubscriptionStatusType_Unknown
+  name: Unknown
+  nameWithType: PaymentSubscriptionStatusType.Unknown
+  fullName: NuvTools.Payment.Enumerations.PaymentSubscriptionStatusType.Unknown
+- uid: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.PriceLookupKey
+  commentId: P:NuvTools.Payment.DTOs.PaymentSubscriptionDTO.PriceLookupKey
+  href: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.html#NuvTools_Payment_DTOs_PaymentSubscriptionDTO_PriceLookupKey
+  name: PriceLookupKey
+  nameWithType: PaymentSubscriptionDTO.PriceLookupKey
+  fullName: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.PriceLookupKey
+- uid: NuvTools.Payment.DTOs
+  commentId: N:NuvTools.Payment.DTOs
+  name: NuvTools.Payment.DTOs
+  nameWithType: NuvTools.Payment.DTOs
+  fullName: NuvTools.Payment.DTOs
+  spec.csharp:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Payment
+    name: Payment
+  - name: .
+  - uid: NuvTools.Payment.DTOs
+    name: DTOs
+  spec.vb:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Payment
+    name: Payment
+  - name: .
+  - uid: NuvTools.Payment.DTOs
+    name: DTOs
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.IEquatable{NuvTools.Payment.DTOs.PaymentSubscriptionDTO}
+  commentId: T:System.IEquatable{NuvTools.Payment.DTOs.PaymentSubscriptionDTO}
+  parent: System
+  definition: System.IEquatable`1
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<PaymentSubscriptionDTO>
+  nameWithType: IEquatable<PaymentSubscriptionDTO>
+  fullName: System.IEquatable<NuvTools.Payment.DTOs.PaymentSubscriptionDTO>
+  nameWithType.vb: IEquatable(Of PaymentSubscriptionDTO)
+  fullName.vb: System.IEquatable(Of NuvTools.Payment.DTOs.PaymentSubscriptionDTO)
+  name.vb: IEquatable(Of PaymentSubscriptionDTO)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - uid: NuvTools.Payment.DTOs.PaymentSubscriptionDTO
+    name: PaymentSubscriptionDTO
+    href: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.html
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: NuvTools.Payment.DTOs.PaymentSubscriptionDTO
+    name: PaymentSubscriptionDTO
+    href: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.html
+  - name: )
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.IEquatable`1
+  commentId: T:System.IEquatable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<T>
+  nameWithType: IEquatable<T>
+  fullName: System.IEquatable<T>
+  nameWithType.vb: IEquatable(Of T)
+  fullName.vb: System.IEquatable(Of T)
+  name.vb: IEquatable(Of T)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.#ctor*
+  commentId: Overload:NuvTools.Payment.DTOs.PaymentSubscriptionDTO.#ctor
+  href: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.html#NuvTools_Payment_DTOs_PaymentSubscriptionDTO__ctor_System_String_System_String_NuvTools_Payment_Enumerations_PaymentSubscriptionStatusType_System_String_System_String_System_Nullable_System_DateTimeOffset__System_Boolean_System_Collections_Generic_IReadOnlyDictionary_System_String_System_String__System_Collections_Generic_IReadOnlyList_NuvTools_Payment_DTOs_PaymentSubscriptionItemDTO__
+  name: PaymentSubscriptionDTO
+  nameWithType: PaymentSubscriptionDTO.PaymentSubscriptionDTO
+  fullName: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.PaymentSubscriptionDTO
+  nameWithType.vb: PaymentSubscriptionDTO.New
+  fullName.vb: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.New
+  name.vb: New
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: NuvTools.Payment.Enumerations.PaymentSubscriptionStatusType
+  commentId: T:NuvTools.Payment.Enumerations.PaymentSubscriptionStatusType
+  parent: NuvTools.Payment.Enumerations
+  href: NuvTools.Payment.Enumerations.PaymentSubscriptionStatusType.html
+  name: PaymentSubscriptionStatusType
+  nameWithType: PaymentSubscriptionStatusType
+  fullName: NuvTools.Payment.Enumerations.PaymentSubscriptionStatusType
+- uid: System.Nullable{System.DateTimeOffset}
+  commentId: T:System.Nullable{System.DateTimeOffset}
+  parent: System
+  definition: System.Nullable`1
+  href: https://learn.microsoft.com/dotnet/api/system.datetimeoffset
+  name: DateTimeOffset?
+  nameWithType: DateTimeOffset?
+  fullName: System.DateTimeOffset?
+  spec.csharp:
+  - uid: System.DateTimeOffset
+    name: DateTimeOffset
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.datetimeoffset
+  - name: '?'
+  spec.vb:
+  - uid: System.DateTimeOffset
+    name: DateTimeOffset
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.datetimeoffset
+  - name: '?'
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: System.Collections.Generic.IReadOnlyDictionary{System.String,System.String}
+  commentId: T:System.Collections.Generic.IReadOnlyDictionary{System.String,System.String}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyDictionary`2
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2
+  name: IReadOnlyDictionary<string, string>
+  nameWithType: IReadOnlyDictionary<string, string>
+  fullName: System.Collections.Generic.IReadOnlyDictionary<string, string>
+  nameWithType.vb: IReadOnlyDictionary(Of String, String)
+  fullName.vb: System.Collections.Generic.IReadOnlyDictionary(Of String, String)
+  name.vb: IReadOnlyDictionary(Of String, String)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyDictionary`2
+    name: IReadOnlyDictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyDictionary`2
+    name: IReadOnlyDictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: System.Collections.Generic.IReadOnlyList{NuvTools.Payment.DTOs.PaymentSubscriptionItemDTO}
+  commentId: T:System.Collections.Generic.IReadOnlyList{NuvTools.Payment.DTOs.PaymentSubscriptionItemDTO}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<PaymentSubscriptionItemDTO>
+  nameWithType: IReadOnlyList<PaymentSubscriptionItemDTO>
+  fullName: System.Collections.Generic.IReadOnlyList<NuvTools.Payment.DTOs.PaymentSubscriptionItemDTO>
+  nameWithType.vb: IReadOnlyList(Of PaymentSubscriptionItemDTO)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of NuvTools.Payment.DTOs.PaymentSubscriptionItemDTO)
+  name.vb: IReadOnlyList(Of PaymentSubscriptionItemDTO)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: NuvTools.Payment.DTOs.PaymentSubscriptionItemDTO
+    name: PaymentSubscriptionItemDTO
+    href: NuvTools.Payment.DTOs.PaymentSubscriptionItemDTO.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: NuvTools.Payment.DTOs.PaymentSubscriptionItemDTO
+    name: PaymentSubscriptionItemDTO
+    href: NuvTools.Payment.DTOs.PaymentSubscriptionItemDTO.html
+  - name: )
+- uid: NuvTools.Payment.Enumerations
+  commentId: N:NuvTools.Payment.Enumerations
+  name: NuvTools.Payment.Enumerations
+  nameWithType: NuvTools.Payment.Enumerations
+  fullName: NuvTools.Payment.Enumerations
+  spec.csharp:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Payment
+    name: Payment
+  - name: .
+  - uid: NuvTools.Payment.Enumerations
+    name: Enumerations
+  spec.vb:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Payment
+    name: Payment
+  - name: .
+  - uid: NuvTools.Payment.Enumerations
+    name: Enumerations
+- uid: System.Nullable`1
+  commentId: T:System.Nullable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  name: Nullable<T>
+  nameWithType: Nullable<T>
+  fullName: System.Nullable<T>
+  nameWithType.vb: Nullable(Of T)
+  fullName.vb: System.Nullable(Of T)
+  name.vb: Nullable(Of T)
+  spec.csharp:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic.IReadOnlyDictionary`2
+  commentId: T:System.Collections.Generic.IReadOnlyDictionary`2
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2
+  name: IReadOnlyDictionary<TKey, TValue>
+  nameWithType: IReadOnlyDictionary<TKey, TValue>
+  fullName: System.Collections.Generic.IReadOnlyDictionary<TKey, TValue>
+  nameWithType.vb: IReadOnlyDictionary(Of TKey, TValue)
+  fullName.vb: System.Collections.Generic.IReadOnlyDictionary(Of TKey, TValue)
+  name.vb: IReadOnlyDictionary(Of TKey, TValue)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyDictionary`2
+    name: IReadOnlyDictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2
+  - name: <
+  - name: TKey
+  - name: ','
+  - name: " "
+  - name: TValue
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyDictionary`2
+    name: IReadOnlyDictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TKey
+  - name: ','
+  - name: " "
+  - name: TValue
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: System.Collections.Generic.IReadOnlyList`1
+  commentId: T:System.Collections.Generic.IReadOnlyList`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<T>
+  nameWithType: IReadOnlyList<T>
+  fullName: System.Collections.Generic.IReadOnlyList<T>
+  nameWithType.vb: IReadOnlyList(Of T)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of T)
+  name.vb: IReadOnlyList(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.SubscriptionId*
+  commentId: Overload:NuvTools.Payment.DTOs.PaymentSubscriptionDTO.SubscriptionId
+  href: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.html#NuvTools_Payment_DTOs_PaymentSubscriptionDTO_SubscriptionId
+  name: SubscriptionId
+  nameWithType: PaymentSubscriptionDTO.SubscriptionId
+  fullName: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.SubscriptionId
+- uid: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.CustomerId*
+  commentId: Overload:NuvTools.Payment.DTOs.PaymentSubscriptionDTO.CustomerId
+  href: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.html#NuvTools_Payment_DTOs_PaymentSubscriptionDTO_CustomerId
+  name: CustomerId
+  nameWithType: PaymentSubscriptionDTO.CustomerId
+  fullName: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.CustomerId
+- uid: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.Status*
+  commentId: Overload:NuvTools.Payment.DTOs.PaymentSubscriptionDTO.Status
+  href: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.html#NuvTools_Payment_DTOs_PaymentSubscriptionDTO_Status
+  name: Status
+  nameWithType: PaymentSubscriptionDTO.Status
+  fullName: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.Status
+- uid: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.ProviderStatus*
+  commentId: Overload:NuvTools.Payment.DTOs.PaymentSubscriptionDTO.ProviderStatus
+  href: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.html#NuvTools_Payment_DTOs_PaymentSubscriptionDTO_ProviderStatus
+  name: ProviderStatus
+  nameWithType: PaymentSubscriptionDTO.ProviderStatus
+  fullName: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.ProviderStatus
+- uid: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.PriceLookupKey*
+  commentId: Overload:NuvTools.Payment.DTOs.PaymentSubscriptionDTO.PriceLookupKey
+  href: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.html#NuvTools_Payment_DTOs_PaymentSubscriptionDTO_PriceLookupKey
+  name: PriceLookupKey
+  nameWithType: PaymentSubscriptionDTO.PriceLookupKey
+  fullName: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.PriceLookupKey
+- uid: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.CurrentPeriodEndUtc*
+  commentId: Overload:NuvTools.Payment.DTOs.PaymentSubscriptionDTO.CurrentPeriodEndUtc
+  href: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.html#NuvTools_Payment_DTOs_PaymentSubscriptionDTO_CurrentPeriodEndUtc
+  name: CurrentPeriodEndUtc
+  nameWithType: PaymentSubscriptionDTO.CurrentPeriodEndUtc
+  fullName: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.CurrentPeriodEndUtc
+- uid: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.CancelAtPeriodEnd*
+  commentId: Overload:NuvTools.Payment.DTOs.PaymentSubscriptionDTO.CancelAtPeriodEnd
+  href: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.html#NuvTools_Payment_DTOs_PaymentSubscriptionDTO_CancelAtPeriodEnd
+  name: CancelAtPeriodEnd
+  nameWithType: PaymentSubscriptionDTO.CancelAtPeriodEnd
+  fullName: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.CancelAtPeriodEnd
+- uid: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.Metadata*
+  commentId: Overload:NuvTools.Payment.DTOs.PaymentSubscriptionDTO.Metadata
+  href: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.html#NuvTools_Payment_DTOs_PaymentSubscriptionDTO_Metadata
+  name: Metadata
+  nameWithType: PaymentSubscriptionDTO.Metadata
+  fullName: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.Metadata
+- uid: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.Items*
+  commentId: Overload:NuvTools.Payment.DTOs.PaymentSubscriptionDTO.Items
+  href: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.html#NuvTools_Payment_DTOs_PaymentSubscriptionDTO_Items
+  name: Items
+  nameWithType: PaymentSubscriptionDTO.Items
+  fullName: NuvTools.Payment.DTOs.PaymentSubscriptionDTO.Items

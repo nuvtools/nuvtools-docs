@@ -161,8 +161,8 @@ Class PaymentMethodDTO
 
   <a id="NuvTools_Payment_DTOs_PaymentMethodDTO__ctor_" data-uid="NuvTools.Payment.DTOs.PaymentMethodDTO.#ctor*"></a>
 
-  <h3 id="NuvTools_Payment_DTOs_PaymentMethodDTO__ctor_System_String_System_String_System_String_" data-uid="NuvTools.Payment.DTOs.PaymentMethodDTO.#ctor(System.String,System.String,System.String)">
-  PaymentMethodDTO(string, string?, string?)
+  <h3 id="NuvTools_Payment_DTOs_PaymentMethodDTO__ctor_System_String_System_String_System_String_System_Nullable_System_Int32__System_Nullable_System_Int32__System_Boolean_" data-uid="NuvTools.Payment.DTOs.PaymentMethodDTO.#ctor(System.String,System.String,System.String,System.Nullable{System.Int32},System.Nullable{System.Int32},System.Boolean)">
+  PaymentMethodDTO(string, string?, string?, int?, int?, bool)
   
   </h3>
 
@@ -171,7 +171,7 @@ Class PaymentMethodDTO
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public PaymentMethodDTO(string PaymentMethodId, string? Brand, string? Last4)</code></pre>
+    <pre><code class="lang-csharp hljs">public PaymentMethodDTO(string PaymentMethodId, string? Brand, string? Last4, int? ExpiryMonth = null, int? ExpiryYear = null, bool IsDefault = false)</code></pre>
   </div>
 
   <h4 class="section">Parameters</h4>
@@ -184,6 +184,16 @@ Class PaymentMethodDTO
 </dd>
     <dt><code>Last4</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
     <dd><p>The last four digits, which is as much as anyone needs to recognise it.</p>
+</dd>
+    <dt><code>ExpiryMonth</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</dt>
+    <dd><p>The month the card expires, 1 to 12, when the method is a card.</p>
+</dd>
+    <dt><code>ExpiryYear</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</dt>
+    <dd><p>The four-digit year the card expires, when the method is a card.</p>
+</dd>
+    <dt><code>IsDefault</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>Whether later charges are taken from it. Set when methods are listed; a call that reads only the
+default leaves it <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>, because there it says nothing.</p>
 </dd>
   </dl>
 
@@ -224,6 +234,103 @@ Class PaymentMethodDTO
   <h4 class="section">Property Value</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NuvTools_Payment_DTOs_PaymentMethodDTO_ExpiryMonth_" data-uid="NuvTools.Payment.DTOs.PaymentMethodDTO.ExpiryMonth*"></a>
+
+  <h3 id="NuvTools_Payment_DTOs_PaymentMethodDTO_ExpiryMonth" data-uid="NuvTools.Payment.DTOs.PaymentMethodDTO.ExpiryMonth">
+  ExpiryMonth
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The month the card expires, 1 to 12, when the method is a card.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int? ExpiryMonth { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NuvTools_Payment_DTOs_PaymentMethodDTO_ExpiryYear_" data-uid="NuvTools.Payment.DTOs.PaymentMethodDTO.ExpiryYear*"></a>
+
+  <h3 id="NuvTools_Payment_DTOs_PaymentMethodDTO_ExpiryYear" data-uid="NuvTools.Payment.DTOs.PaymentMethodDTO.ExpiryYear">
+  ExpiryYear
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The four-digit year the card expires, when the method is a card.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int? ExpiryYear { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NuvTools_Payment_DTOs_PaymentMethodDTO_IsDefault_" data-uid="NuvTools.Payment.DTOs.PaymentMethodDTO.IsDefault*"></a>
+
+  <h3 id="NuvTools_Payment_DTOs_PaymentMethodDTO_IsDefault" data-uid="NuvTools.Payment.DTOs.PaymentMethodDTO.IsDefault">
+  IsDefault
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Whether later charges are taken from it. Set when methods are listed; a call that reads only the
+default leaves it <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>, because there it says nothing.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsDefault { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
     <dd></dd>
   </dl>
 

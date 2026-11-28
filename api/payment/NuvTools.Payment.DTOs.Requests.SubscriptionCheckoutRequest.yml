@@ -1,0 +1,762 @@
+### YamlMime:ManagedReference
+items:
+- uid: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest
+  commentId: T:NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest
+  id: SubscriptionCheckoutRequest
+  parent: NuvTools.Payment.DTOs.Requests
+  children:
+  - NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.#ctor(System.String,System.String,System.String,System.String,System.String,System.Collections.Generic.IDictionary{System.String,System.String},System.String)
+  - NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.CancelUrl
+  - NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.ClientReferenceId
+  - NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.CustomerId
+  - NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.IdempotencyKey
+  - NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.Metadata
+  - NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.PriceLookupKey
+  - NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.SuccessUrl
+  langs:
+  - csharp
+  - vb
+  name: SubscriptionCheckoutRequest
+  nameWithType: SubscriptionCheckoutRequest
+  fullName: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest
+  type: Class
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs.Requests
+  summary: A provider-hosted page that starts a subscription.
+  example: []
+  syntax:
+    content: 'public record SubscriptionCheckoutRequest : IEquatable<SubscriptionCheckoutRequest>'
+    content.vb: Public Class SubscriptionCheckoutRequest Implements IEquatable(Of SubscriptionCheckoutRequest)
+  inheritance:
+  - System.Object
+  implements:
+  - System.IEquatable{NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest}
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.#ctor(System.String,System.String,System.String,System.String,System.String,System.Collections.Generic.IDictionary{System.String,System.String},System.String)
+  commentId: M:NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.#ctor(System.String,System.String,System.String,System.String,System.String,System.Collections.Generic.IDictionary{System.String,System.String},System.String)
+  id: '#ctor(System.String,System.String,System.String,System.String,System.String,System.Collections.Generic.IDictionary{System.String,System.String},System.String)'
+  parent: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest
+  langs:
+  - csharp
+  - vb
+  name: SubscriptionCheckoutRequest(string, string, string, string, string?, IDictionary<string, string>?, string?)
+  nameWithType: SubscriptionCheckoutRequest.SubscriptionCheckoutRequest(string, string, string, string, string?, IDictionary<string, string>?, string?)
+  fullName: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.SubscriptionCheckoutRequest(string, string, string, string, string?, System.Collections.Generic.IDictionary<string, string>?, string?)
+  type: Constructor
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs.Requests
+  summary: A provider-hosted page that starts a subscription.
+  example: []
+  syntax:
+    content: public SubscriptionCheckoutRequest(string CustomerId, string PriceLookupKey, string SuccessUrl, string CancelUrl, string? ClientReferenceId = null, IDictionary<string, string>? Metadata = null, string? IdempotencyKey = null)
+    parameters:
+    - id: CustomerId
+      type: System.String
+      description: Who pays. The customer must already exist at the provider.
+    - id: PriceLookupKey
+      type: System.String
+      description: >-
+        The lookup key of the price to subscribe to. A key rather than a price identifier, so a price can be
+
+        replaced at the provider by moving the key without the caller changing anything.
+    - id: SuccessUrl
+      type: System.String
+      description: Where the customer returns after paying.
+    - id: CancelUrl
+      type: System.String
+      description: Where the customer returns if they give up.
+    - id: ClientReferenceId
+      type: System.String
+      description: The caller's own identifier for what is being bought, echoed on the completed checkout.
+    - id: Metadata
+      type: System.Collections.Generic.IDictionary{System.String,System.String}
+      description: Stored on the subscription the checkout creates; the caller's own identifiers belong here.
+    - id: IdempotencyKey
+      type: System.String
+      description: Makes a retried request return the same page rather than open a second one.
+    content.vb: Public Sub New(CustomerId As String, PriceLookupKey As String, SuccessUrl As String, CancelUrl As String, ClientReferenceId As String = Nothing, Metadata As IDictionary(Of String, String) = Nothing, IdempotencyKey As String = Nothing)
+  overload: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.#ctor*
+  nameWithType.vb: SubscriptionCheckoutRequest.New(String, String, String, String, String, IDictionary(Of String, String), String)
+  fullName.vb: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.New(String, String, String, String, String, System.Collections.Generic.IDictionary(Of String, String), String)
+  name.vb: New(String, String, String, String, String, IDictionary(Of String, String), String)
+- uid: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.CustomerId
+  commentId: P:NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.CustomerId
+  id: CustomerId
+  parent: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest
+  langs:
+  - csharp
+  - vb
+  name: CustomerId
+  nameWithType: SubscriptionCheckoutRequest.CustomerId
+  fullName: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.CustomerId
+  type: Property
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs.Requests
+  summary: Who pays. The customer must already exist at the provider.
+  example: []
+  syntax:
+    content: public string CustomerId { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property CustomerId As String
+  overload: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.CustomerId*
+- uid: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.PriceLookupKey
+  commentId: P:NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.PriceLookupKey
+  id: PriceLookupKey
+  parent: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest
+  langs:
+  - csharp
+  - vb
+  name: PriceLookupKey
+  nameWithType: SubscriptionCheckoutRequest.PriceLookupKey
+  fullName: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.PriceLookupKey
+  type: Property
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs.Requests
+  summary: >-
+    The lookup key of the price to subscribe to. A key rather than a price identifier, so a price can be
+
+    replaced at the provider by moving the key without the caller changing anything.
+  example: []
+  syntax:
+    content: public string PriceLookupKey { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property PriceLookupKey As String
+  overload: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.PriceLookupKey*
+- uid: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.SuccessUrl
+  commentId: P:NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.SuccessUrl
+  id: SuccessUrl
+  parent: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest
+  langs:
+  - csharp
+  - vb
+  name: SuccessUrl
+  nameWithType: SubscriptionCheckoutRequest.SuccessUrl
+  fullName: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.SuccessUrl
+  type: Property
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs.Requests
+  summary: Where the customer returns after paying.
+  example: []
+  syntax:
+    content: public string SuccessUrl { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property SuccessUrl As String
+  overload: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.SuccessUrl*
+- uid: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.CancelUrl
+  commentId: P:NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.CancelUrl
+  id: CancelUrl
+  parent: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest
+  langs:
+  - csharp
+  - vb
+  name: CancelUrl
+  nameWithType: SubscriptionCheckoutRequest.CancelUrl
+  fullName: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.CancelUrl
+  type: Property
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs.Requests
+  summary: Where the customer returns if they give up.
+  example: []
+  syntax:
+    content: public string CancelUrl { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property CancelUrl As String
+  overload: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.CancelUrl*
+- uid: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.ClientReferenceId
+  commentId: P:NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.ClientReferenceId
+  id: ClientReferenceId
+  parent: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest
+  langs:
+  - csharp
+  - vb
+  name: ClientReferenceId
+  nameWithType: SubscriptionCheckoutRequest.ClientReferenceId
+  fullName: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.ClientReferenceId
+  type: Property
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs.Requests
+  summary: The caller's own identifier for what is being bought, echoed on the completed checkout.
+  example: []
+  syntax:
+    content: public string? ClientReferenceId { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property ClientReferenceId As String
+  overload: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.ClientReferenceId*
+- uid: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.Metadata
+  commentId: P:NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.Metadata
+  id: Metadata
+  parent: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest
+  langs:
+  - csharp
+  - vb
+  name: Metadata
+  nameWithType: SubscriptionCheckoutRequest.Metadata
+  fullName: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.Metadata
+  type: Property
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs.Requests
+  summary: Stored on the subscription the checkout creates; the caller's own identifiers belong here.
+  example: []
+  syntax:
+    content: public IDictionary<string, string>? Metadata { get; init; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IDictionary{System.String,System.String}
+    content.vb: Public Property Metadata As IDictionary(Of String, String)
+  overload: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.Metadata*
+- uid: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.IdempotencyKey
+  commentId: P:NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.IdempotencyKey
+  id: IdempotencyKey
+  parent: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest
+  langs:
+  - csharp
+  - vb
+  name: IdempotencyKey
+  nameWithType: SubscriptionCheckoutRequest.IdempotencyKey
+  fullName: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.IdempotencyKey
+  type: Property
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs.Requests
+  summary: Makes a retried request return the same page rather than open a second one.
+  example: []
+  syntax:
+    content: public string? IdempotencyKey { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property IdempotencyKey As String
+  overload: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.IdempotencyKey*
+references:
+- uid: NuvTools.Payment.DTOs.Requests
+  commentId: N:NuvTools.Payment.DTOs.Requests
+  name: NuvTools.Payment.DTOs.Requests
+  nameWithType: NuvTools.Payment.DTOs.Requests
+  fullName: NuvTools.Payment.DTOs.Requests
+  spec.csharp:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Payment
+    name: Payment
+  - name: .
+  - uid: NuvTools.Payment.DTOs
+    name: DTOs
+  - name: .
+  - uid: NuvTools.Payment.DTOs.Requests
+    name: Requests
+  spec.vb:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Payment
+    name: Payment
+  - name: .
+  - uid: NuvTools.Payment.DTOs
+    name: DTOs
+  - name: .
+  - uid: NuvTools.Payment.DTOs.Requests
+    name: Requests
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.IEquatable{NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest}
+  commentId: T:System.IEquatable{NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest}
+  parent: System
+  definition: System.IEquatable`1
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<SubscriptionCheckoutRequest>
+  nameWithType: IEquatable<SubscriptionCheckoutRequest>
+  fullName: System.IEquatable<NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest>
+  nameWithType.vb: IEquatable(Of SubscriptionCheckoutRequest)
+  fullName.vb: System.IEquatable(Of NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest)
+  name.vb: IEquatable(Of SubscriptionCheckoutRequest)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - uid: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest
+    name: SubscriptionCheckoutRequest
+    href: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.html
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest
+    name: SubscriptionCheckoutRequest
+    href: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.html
+  - name: )
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.IEquatable`1
+  commentId: T:System.IEquatable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<T>
+  nameWithType: IEquatable<T>
+  fullName: System.IEquatable<T>
+  nameWithType.vb: IEquatable(Of T)
+  fullName.vb: System.IEquatable(Of T)
+  name.vb: IEquatable(Of T)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.#ctor*
+  commentId: Overload:NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.#ctor
+  href: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.html#NuvTools_Payment_DTOs_Requests_SubscriptionCheckoutRequest__ctor_System_String_System_String_System_String_System_String_System_String_System_Collections_Generic_IDictionary_System_String_System_String__System_String_
+  name: SubscriptionCheckoutRequest
+  nameWithType: SubscriptionCheckoutRequest.SubscriptionCheckoutRequest
+  fullName: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.SubscriptionCheckoutRequest
+  nameWithType.vb: SubscriptionCheckoutRequest.New
+  fullName.vb: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.New
+  name.vb: New
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: System.Collections.Generic.IDictionary{System.String,System.String}
+  commentId: T:System.Collections.Generic.IDictionary{System.String,System.String}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IDictionary`2
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2
+  name: IDictionary<string, string>
+  nameWithType: IDictionary<string, string>
+  fullName: System.Collections.Generic.IDictionary<string, string>
+  nameWithType.vb: IDictionary(Of String, String)
+  fullName.vb: System.Collections.Generic.IDictionary(Of String, String)
+  name.vb: IDictionary(Of String, String)
+  spec.csharp:
+  - uid: System.Collections.Generic.IDictionary`2
+    name: IDictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IDictionary`2
+    name: IDictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: System.Collections.Generic.IDictionary`2
+  commentId: T:System.Collections.Generic.IDictionary`2
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2
+  name: IDictionary<TKey, TValue>
+  nameWithType: IDictionary<TKey, TValue>
+  fullName: System.Collections.Generic.IDictionary<TKey, TValue>
+  nameWithType.vb: IDictionary(Of TKey, TValue)
+  fullName.vb: System.Collections.Generic.IDictionary(Of TKey, TValue)
+  name.vb: IDictionary(Of TKey, TValue)
+  spec.csharp:
+  - uid: System.Collections.Generic.IDictionary`2
+    name: IDictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2
+  - name: <
+  - name: TKey
+  - name: ','
+  - name: " "
+  - name: TValue
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IDictionary`2
+    name: IDictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TKey
+  - name: ','
+  - name: " "
+  - name: TValue
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.CustomerId*
+  commentId: Overload:NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.CustomerId
+  href: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.html#NuvTools_Payment_DTOs_Requests_SubscriptionCheckoutRequest_CustomerId
+  name: CustomerId
+  nameWithType: SubscriptionCheckoutRequest.CustomerId
+  fullName: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.CustomerId
+- uid: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.PriceLookupKey*
+  commentId: Overload:NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.PriceLookupKey
+  href: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.html#NuvTools_Payment_DTOs_Requests_SubscriptionCheckoutRequest_PriceLookupKey
+  name: PriceLookupKey
+  nameWithType: SubscriptionCheckoutRequest.PriceLookupKey
+  fullName: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.PriceLookupKey
+- uid: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.SuccessUrl*
+  commentId: Overload:NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.SuccessUrl
+  href: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.html#NuvTools_Payment_DTOs_Requests_SubscriptionCheckoutRequest_SuccessUrl
+  name: SuccessUrl
+  nameWithType: SubscriptionCheckoutRequest.SuccessUrl
+  fullName: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.SuccessUrl
+- uid: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.CancelUrl*
+  commentId: Overload:NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.CancelUrl
+  href: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.html#NuvTools_Payment_DTOs_Requests_SubscriptionCheckoutRequest_CancelUrl
+  name: CancelUrl
+  nameWithType: SubscriptionCheckoutRequest.CancelUrl
+  fullName: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.CancelUrl
+- uid: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.ClientReferenceId*
+  commentId: Overload:NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.ClientReferenceId
+  href: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.html#NuvTools_Payment_DTOs_Requests_SubscriptionCheckoutRequest_ClientReferenceId
+  name: ClientReferenceId
+  nameWithType: SubscriptionCheckoutRequest.ClientReferenceId
+  fullName: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.ClientReferenceId
+- uid: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.Metadata*
+  commentId: Overload:NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.Metadata
+  href: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.html#NuvTools_Payment_DTOs_Requests_SubscriptionCheckoutRequest_Metadata
+  name: Metadata
+  nameWithType: SubscriptionCheckoutRequest.Metadata
+  fullName: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.Metadata
+- uid: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.IdempotencyKey*
+  commentId: Overload:NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.IdempotencyKey
+  href: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.html#NuvTools_Payment_DTOs_Requests_SubscriptionCheckoutRequest_IdempotencyKey
+  name: IdempotencyKey
+  nameWithType: SubscriptionCheckoutRequest.IdempotencyKey
+  fullName: NuvTools.Payment.DTOs.Requests.SubscriptionCheckoutRequest.IdempotencyKey

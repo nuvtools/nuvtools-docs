@@ -7,7 +7,7 @@ The framework is a set of independent NuGet packages. Reference only the ones yo
 
 ## Requirements
 
-- .NET 8, 9 or 10. Every package targets all three.
+- .NET 8, 9, 10 or 11. Every package targets all four, and each framework gets the Microsoft dependencies of its own .NET line (8.0.x on .NET 8, 11.0.x on .NET 11), so installing a package never pulls a newer runtime generation into your app. The payment API clients (Stripe, Omie) target .NET 10 and 11.
 - Packages that talk to a cloud service (Azure, Twilio, Stripe, Lacuna, SERPRO) need that service's account and credentials; the rest have no external requirement.
 
 ## Install
@@ -101,7 +101,7 @@ The [NuvTools.Common guide](../guides/foundation/common/README.md) covers the fu
 
 ## Versions
 
-The major version follows .NET: 10.x packages are built for the .NET 10 generation (and still target 8 and 9). A minor version marks a breaking change; everything else is a patch.
+The major version follows .NET: 11.x packages are built for the .NET 11 generation (and still target 8, 9 and 10). A minor version marks a breaking change; everything else is a patch.
 
 ## Next steps
 

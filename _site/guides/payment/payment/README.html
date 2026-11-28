@@ -100,28 +100,28 @@
 <tbody>
 <tr>
 <td><strong>NuvTools.Payment</strong></td>
-<td>net8.0, net9.0, net10.0</td>
+<td>net8.0, net9.0, net10.0, net11.0</td>
 <td>Core payment abstractions: the card, payee, charge, refund and webhook contracts a card provider implements, their DTOs, and the shared HttpClient infrastructure.</td>
 </tr>
 <tr>
 <td><strong>NuvTools.Payment.BancoDoBrasil.ApiClient</strong></td>
-<td>net10.0</td>
+<td>net10.0, net11.0</td>
 <td>API client for Banco do Brasil bank slip payment services.</td>
 </tr>
 <tr>
 <td><strong>NuvTools.Payment.Sicoob.ApiClient</strong></td>
-<td>net10.0</td>
+<td>net10.0, net11.0</td>
 <td>API client for Sicoob bank slip services.</td>
 </tr>
 <tr>
 <td><strong>NuvTools.Payment.Omie.ApiClient</strong></td>
-<td>net10.0</td>
+<td>net10.0, net11.0</td>
 <td>API client for Omie ERP: service orders, accounts receivable, and bank slip (boleto) generation.</td>
 </tr>
 <tr>
 <td><strong>NuvTools.Payment.Stripe.ApiClient</strong></td>
-<td>net10.0</td>
-<td>Stripe's implementation of the <code>NuvTools.Payment</code> contracts: customers and saved payment methods, Connect Express onboarding, separate charges and transfers, refunds, and webhook signature verification.</td>
+<td>net10.0, net11.0</td>
+<td>Stripe's implementation of the <code>NuvTools.Payment</code> contracts: customers and saved payment methods, Connect onboarding, separate charges and transfers, refunds, and webhook signature verification.</td>
 </tr>
 </tbody>
 </table>
@@ -138,11 +138,11 @@ capabilities, and they are declared here so that the application layer never ref
 <tbody>
 <tr>
 <td><code>IPaymentCustomerClient</code></td>
-<td>Who is charged, and the payment method they saved — including a provider-hosted page, so no card and no provider script reach the caller's own origin</td>
+<td>Who is charged (created, renamed, deleted), and the payment methods they saved: a setup intent for the caller's own form, or a provider-hosted page; listing, removing and choosing the default card</td>
 </tr>
 <tr>
 <td><code>IPayeeAccountClient</code></td>
-<td>An account the platform can pay, and the hosted onboarding that makes it payable</td>
+<td>An account the platform can pay, and the onboarding that makes it payable — the provider's screens, or the application's own form sending tokens</td>
 </tr>
 <tr>
 <td><code>IPaymentChargeClient</code></td>
@@ -153,6 +153,18 @@ capabilities, and they are declared here so that the application layer never ref
 <td>Giving money back, in whole or in part. Its own contract because refunding is not the inverse of charging: it names a payment rather than a customer, and a caller that may charge is not automatically one that may refund</td>
 </tr>
 <tr>
+<td><code>IPaymentSubscriptionClient</code></td>
+<td>Recurring billing run by the provider: a subscription to a price found by its lookup key, started from a saved card (or a hosted checkout), cancelled at the period end or resumed, and read as it stands now</td>
+</tr>
+<tr>
+<td><code>IPaymentInvoiceClient</code></td>
+<td>Invoices kept by the provider — its subscriptions' and the ones the caller issues for usage it measured — listed, paid again, credited back, and their PDFs fetched server side</td>
+</tr>
+<tr>
+<td><code>IPaymentPriceClient</code></td>
+<td>The provider's prices read by their lookup keys — amount, currency and interval — so a catalogue can show what a plan costs before it is bought</td>
+</tr>
+<tr>
 <td><code>IPaymentWebhookVerifier</code></td>
 <td>The signature check, and the payload read into the fields a caller acts on</td>
 </tr>
@@ -160,8 +172,12 @@ capabilities, and they are declared here so that the application layer never ref
 </table>
 <p>Amounts are always in the currency's <strong>minor units</strong>; <code>PaymentMoney</code> converts, rounding once.
 <code>PaymentStatusType</code> and <code>PaymentEventType</code> are the provider-neutral vocabularies a client maps its
-own onto — four payment outcomes and five kinds of event, because those are the ones that change what
-the caller does next.</p>
+own onto — four payment outcomes and the kinds of event that change what the caller does next.
+<code>PaymentSubscriptionStatusType</code> does the same for a subscription, and a completed checkout carries a
+<code>PaymentCheckoutType</code>, so two services sharing one provider account each act only on their own.</p>
+<p><strong>A subscription's state is read, not pieced together from events.</strong> Events arrive at least once and in
+no guaranteed order, so a caller that receives one about a subscription asks
+<code>IPaymentSubscriptionClient.GetSubscriptionAsync</code> for where it stands and stores that.</p>
 <p><strong>Refunding does not claw back a payee.</strong> The money already transferred is the caller's to reconcile,
 by netting it off what that payee is owed next. Providers do offer a transfer reversal, and using it
 would take money out of an account the payee may have already spent from — so who absorbs a refund
@@ -179,12 +195,33 @@ direct, for the reason given under <em>Common Patterns</em>.</p>
 <h3 id="features">Features</h3>
 <ul>
 <li>Customers and saved payment methods (<code>SetupIntent</code>, off-session, and a hosted Checkout page)</li>
-<li>Connect <strong>Express</strong> onboarding: account, hosted account link, and account status</li>
+<li>Connect onboarding: account (by type, or by controller properties with <code>ConnectDashboardType</code>), hosted
+account link, embedded account session, and account status with what is still due field by field</li>
+<li><strong>The application's own onboarding form</strong> without identity data on its servers: the browser turns the
+details into account, person and bank-account tokens with Stripe.js and the publishable key, and
+<code>UpdateAccountAsync</code> / <code>SavePersonAsync</code> pass the tokens on. The terms acceptance goes inside the
+account token (<code>tos_shown_and_accepted</code>): Stripe refuses <code>tos_acceptance</code> next to one. Stripe.js
+drops <code>political_exposure</code> from a person token, so <code>SavePersonAsync</code> takes it as <code>politicallyExposed</code>
+and records it in a call of its own right after the token</li>
 <li><strong>Separate charges and transfers</strong> - one charge can pay several connected accounts, which a
 destination charge cannot express</li>
 <li>Full and partial <strong>refunds</strong>, deliberately without <code>ReverseTransfer</code></li>
 <li>Caller-supplied idempotency keys on every money-moving call</li>
-<li>Webhook signature verification, with a separate secret for the Connect endpoint</li>
+<li><strong>Subscriptions</strong> on Stripe Billing, the price found by its lookup key: started from a saved card
+(<code>payment_behavior=allow_incomplete</code>; a card asking for 3-D Secure returns the client secret the
+caller's page confirms with), or through Checkout; cancelled at the period end and resumed; the
+customer portal; the subscription read with its status, price key and period</li>
+<li><strong>Invoices</strong> on Stripe Invoicing: one issued for the caller's own lines in keyed steps (draft, items,
+finalization, one charge), so a repeat after a failure part-way issues nothing twice; a refused first
+charge leaves it open rather than failing the call. Listed without drafts, paid again after a card
+change, credited back with a credit note refunded to the card, and the invoice and credit note PDFs
+downloaded by the server, since Stripe's link to them needs no credential</li>
+<li>Saved cards listed with their expiry and the default marked, and removed (detached)</li>
+<li>Transfers funded by a given charge (<code>SourceChargeId</code>, Stripe's <code>source_transaction</code>), so a payee is
+paid out of the invoice that collected the money</li>
+<li>Webhook signature verification, with a separate secret for the Connect endpoint, and the
+subscription, checkout, invoice and credit note events read into <code>PaymentEventDTO.SubscriptionId</code>,
+<code>CheckoutType</code> and <code>InvoiceId</code></li>
 </ul>
 <h3 id="configuration">Configuration</h3>
 <pre><code class="lang-json">{
@@ -215,7 +252,17 @@ webhook trustworthy.</p>
 <tr>
 <td><code>ConnectAccountType</code></td>
 <td><code>express</code></td>
-<td>The kind of connected account created for a payee: <code>express</code>, <code>standard</code> or <code>custom</code>.</td>
+<td>The kind of connected account created for a payee: <code>express</code>, <code>standard</code> or <code>custom</code>. Read only when <code>ConnectDashboardType</code> is blank.</td>
+</tr>
+<tr>
+<td><code>ConnectDashboardType</code></td>
+<td>blank</td>
+<td><code>express</code>, <code>full</code> or <code>none</code>: creates the account by controller properties instead of a type. <code>none</code> makes the platform pay Stripe's fees and answer for losses.</td>
+</tr>
+<tr>
+<td><code>ConnectRequirementCollection</code></td>
+<td><code>stripe</code></td>
+<td><code>application</code> makes the platform keep the account's information up to date, which is what lets it collect the details in a form of its own, and turns Stripe's sign-in off in the embedded onboarding.</td>
 </tr>
 <tr>
 <td><code>ConnectCapabilities</code></td>
@@ -235,7 +282,7 @@ webhook trustworthy.</p>
 <pre><code class="lang-csharp">services.AddStripeApiClient(configuration);
 </code></pre>
 <p>Injects Stripe behind <code>IPaymentCustomerClient</code>, <code>IPayeeAccountClient</code>, <code>IPaymentChargeClient</code>,
-<code>IPaymentRefundClient</code> and <code>IPaymentWebhookVerifier</code> — so this call, in the composition root, is the
+<code>IPaymentRefundClient</code>, <code>IPaymentSubscriptionClient</code>, <code>IPaymentInvoiceClient</code>, <code>IPaymentPriceClient</code> and <code>IPaymentWebhookVerifier</code> — so this call, in the composition root, is the
 only place the application names Stripe. Each method returns <code>IResult&lt;T&gt;</code>, so a declined card is a result to read rather than an
 exception to catch.</p>
 <h2 id="nuvtoolspaymentbancodobrasilapiclient">NuvTools.Payment.BancoDoBrasil.ApiClient</h2>
@@ -320,6 +367,7 @@ exception to catch.</p>
 <h2 id="build">Build</h2>
 <pre><code class="lang-bash">dotnet build NuvTools.Payment.slnx
 </code></pre>
+<p>Building requires the .NET 11 SDK. Each target framework references the .NET platform packages (<code>Microsoft.Extensions.*</code>) from its own .NET line (<code>net8.0</code> → 8.0.x, <code>net9.0</code> → 9.0.x, <code>net10.0</code> → 10.0.x, <code>net11.0</code> → 11.0.x). The test projects target <code>net10.0</code> and <code>net11.0</code>.</p>
 <h2 id="releasing">Releasing</h2>
 <p>Publishing to nuget.org is irreversible per version, so the workflow makes it the last and smallest
 step.</p>

@@ -94,9 +94,11 @@
   NuvTools_Security[&quot;Security&quot;]
   NuvTools_Security_AspNetCore[&quot;Security.AspNetCore&quot;]
   NuvTools_Security_AspNetCore_Blazor[&quot;Security.AspNetCore.Blazor&quot;]
+  NuvTools_Security_AspNetCore_Entra[&quot;Security.AspNetCore.Entra&quot;]
   NuvTools_Security_Biometrics_Serpro[&quot;Security.Biometrics.Serpro&quot;]
   NuvTools_Security_Certificate_Lacuna[&quot;Security.Certificate.Lacuna&quot;]
   NuvTools_Security_Signing_Azure[&quot;Security.Signing.Azure&quot;]
+  NuvTools_Security_Verification_Twilio[&quot;Security.Verification.Twilio&quot;]
   NuvTools_Security_Identity[&quot;Security.Identity&quot;]
   NuvTools_Security_Identity_AspNetCore[&quot;Security.Identity.AspNetCore&quot;]
   NuvTools_Security_Identity_EntityFrameworkCore[&quot;Security.Identity.EntityFrameworkCore&quot;]
@@ -117,6 +119,7 @@
   NuvTools_Security_Certificate_Lacuna --&gt; NuvTools_Common
   NuvTools_Security_Certificate_Lacuna --&gt; NuvTools_Security
   NuvTools_Security_Signing_Azure --&gt; NuvTools_Security
+  NuvTools_Security_Verification_Twilio --&gt; NuvTools_Security
   NuvTools_Security_Identity --&gt; NuvTools_Security
   NuvTools_Security_Identity_AspNetCore --&gt; NuvTools_Common
   NuvTools_Security_Identity_AspNetCore --&gt; NuvTools_Security
@@ -138,7 +141,7 @@
 <tbody>
 <tr>
 <td><a href="https://www.nuget.org/packages/NuvTools.Security">Security</a></td>
-<td>Core security library providing JWT token handling, cryptography utilities, ClaimsPrincipal extensions, the shared CAPTCHA contract, the certificate authentication and facial verification contracts, and SSRF protection for outbound HTTP.</td>
+<td>Core security library providing JWT token handling, cryptography utilities, ClaimsPrincipal extensions, the shared CAPTCHA contract, the certificate authentication, facial verification and phone verification contracts, and SSRF protection for outbound HTTP.</td>
 <td>—</td>
 </tr>
 <tr>
@@ -150,6 +153,11 @@
 <td><a href="https://www.nuget.org/packages/NuvTools.Security.AspNetCore.Blazor">Security.AspNetCore.Blazor</a></td>
 <td>Authentication state providers for Blazor applications with JWT and OIDC support, plus an adaptive CAPTCHA component.</td>
 <td><code>AspNetCore.Blazor</code>, <code>Common</code>, <code>Security</code></td>
+</tr>
+<tr>
+<td><a href="https://www.nuget.org/packages/NuvTools.Security.AspNetCore.Entra">Security.AspNetCore.Entra</a></td>
+<td>An ASP.NET Core authentication scheme for service-to-service calls authenticated with a Microsoft Entra workload token — a managed identity — from an allowlisted application, and the HttpClient handler that sends one.</td>
+<td>—</td>
 </tr>
 <tr>
 <td><a href="https://www.nuget.org/packages/NuvTools.Security.Biometrics.Serpro">Security.Biometrics.Serpro</a></td>
@@ -164,6 +172,11 @@
 <tr>
 <td><a href="https://www.nuget.org/packages/NuvTools.Security.Signing.Azure">Security.Signing.Azure</a></td>
 <td>Azure Key Vault implementation of the NuvTools.Security signing key contract: tokens are signed by a key that never leaves the vault, and a rotated key is picked up without a restart.</td>
+<td><code>Security</code></td>
+</tr>
+<tr>
+<td><a href="https://www.nuget.org/packages/NuvTools.Security.Verification.Twilio">Security.Verification.Twilio</a></td>
+<td>Twilio Verify implementation of the NuvTools.Security phone verification contract: a one-time code is sent by text message or call, and checked, without the application ever holding it.</td>
 <td><code>Security</code></td>
 </tr>
 <tr>

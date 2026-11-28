@@ -3,7 +3,7 @@
 [![NuGet](https://img.shields.io/nuget/v/NuvTools.Security.svg)](https://www.nuget.org/packages/NuvTools.Security/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/nuvtools/nuvtools-security/blob/main/LICENSE)
 
-A suite of .NET libraries for implementing security features in ASP.NET Core and Blazor applications, including JWT authentication, cryptography, claims-based authorization, and authentication state management. These libraries target modern .NET platforms, including .NET 8, .NET 9, and .NET 10.
+A suite of .NET libraries for implementing security features in ASP.NET Core and Blazor applications, including JWT authentication, cryptography, claims-based authorization, and authentication state management. These libraries target modern .NET platforms, including .NET 8, .NET 9, .NET 10, and .NET 11.
 
 ## Libraries
 
@@ -36,6 +36,10 @@ Security configuration, authenticated user services and adaptive CAPTCHA verific
 
 > Requires the ASP.NET Core shared framework. Do **not** reference it from a WebAssembly project — use `NuvTools.Security` for the shared contract instead.
 
+### NuvTools.Security.AspNetCore.Entra
+
+An authentication scheme for service-to-service calls with no shared secret: the caller is a Microsoft Entra managed identity, and the receiver admits a token issued for its own App ID URI to an allowlisted application. Both issuer forms (v1 and v2) are accepted, and an incomplete configuration refuses everybody rather than nobody.
+
 ### NuvTools.Security.AspNetCore.Blazor
 
 Authentication state providers for Blazor applications with JWT and OIDC support, plus the client half of the adaptive CAPTCHA.
@@ -61,6 +65,14 @@ SERPRO Datavalid behind the `IFaceVerifier` contract that `NuvTools.Security` de
 **Key Features:**
 - **Government record**: the capture is matched against the face on record for a CPF, with a cached gateway token
 - **The application decides**: minimum similarity and accepted liveness values are configuration, not code
+
+### NuvTools.Security.Verification.Twilio
+
+Twilio Verify behind the `IPhoneVerifier` contract that `NuvTools.Security` defines.
+
+**Key Features:**
+- **The code is never yours**: Twilio generates, sends, expires and checks it; the application only asks whether what the person typed was right
+- **Billed calls are guarded**: a number not in E.164 form and a code that cannot be right never reach Twilio
 
 > The contracts live in `NuvTools.Security`; each provider is a package of its own. An application depends on `ICertificateAuthenticator` and `IFaceVerifier`, names the provider once at registration, and changes provider by changing that one call.
 
@@ -107,6 +119,9 @@ dotnet add package NuvTools.Security.Certificate.Lacuna
 
 # For facial verification, through SERPRO Datavalid (includes NuvTools.Security)
 dotnet add package NuvTools.Security.Biometrics.Serpro
+
+# For one-time codes by text message or call, through Twilio Verify (includes NuvTools.Security)
+dotnet add package NuvTools.Security.Verification.Twilio
 dotnet add package NuvTools.Security.Signing.Azure
 ```
 
@@ -409,6 +424,31 @@ public IActionResult OnPost() { ... }
 
 An address is something a caller can vary. This bounds noise and simple scripts; account lockout and a single answer for every failure are still what stop guessing and enumeration.
 
+### Service-to-Service Calls with a Managed Identity
+
+```csharp
+builder.Services.AddAuthentication()
+    .AddEntraWorkload("Workload", options =>
+    {
+        options.TenantId = "<tenant id>";
+        options.Audience = "api://<tenant id>/my-api-uat";        // exactly the token's aud
+        options.AllowedApplicationIds = ["<caller's managed identity client id>"];
+    });
+
+[Authorize(AuthenticationSchemes = "Workload")]
+public IActionResult Get() => Ok(User.GetEntraWorkloadApplicationId());
+```
+
+The caller puts the token on its `HttpClient` with `AddEntraWorkloadToken`. It takes the `TokenCredential` registered in the container (usually `DefaultAzureCredential`, which picks the managed identity), or one passed in:
+
+```csharp
+builder.Services.AddSingleton<TokenCredential>(new DefaultAzureCredential());
+builder.Services.AddHttpClient<IMyApiClient, MyApiClient>(c => c.BaseAddress = new Uri("https://my-api/"))
+    .AddEntraWorkloadToken("api://<tenant id>/my-api-uat/.default");
+```
+
+The receiving API's App ID URI comes from an Entra app registration left on v1 tokens (the default), because a managed identity is issued a v1 token whose `aud` is the URI it asked for. Every app in the tenant can ask Entra for that token; the allowlist is what decides who may call.
+
 ### Adaptive CAPTCHA
 
 Protects public endpoints (login, password reset, public queries) from automated abuse. A **score** key runs invisibly on every submission; when the risk is high the client escalates to a **checkbox** challenge.
@@ -622,6 +662,49 @@ Verify and sign in within the same server operation. An endpoint that only verif
 
 Neither the image nor the CPF is stored or logged.
 
+### Phone Verification
+
+A one-time code goes to the number, and the code the person types back is checked. The provider
+holds the code; the application has nothing to store or compare.
+
+```json
+{
+  "TwilioVerify": {
+    "ApiKeySid": "SK…",
+    "ApiKeySecret": "<from the vault>",
+    "ServiceSid": "VA…"
+  }
+}
+```
+
+```csharp
+using NuvTools.Security.Verification;                    // the contract, from NuvTools.Security
+using NuvTools.Security.Verification.Twilio.Extensions;  // the provider — named here and nowhere else
+
+builder.Services.AddTwilioPhoneVerification(builder.Configuration);
+
+// What the person typed, in E.164 form; national numbers take the default country calling code
+if (!E164PhoneNumber.TryNormalize(input, "55", out var number))
+    return BadRequest();
+
+var sent = await verifier.StartAsync(number, locale: "pt-BR", cancellationToken: cancellationToken);
+
+// Later, with the code the person typed
+var checkedCode = await verifier.CheckAsync(number, code, cancellationToken);
+
+if (!checkedCode.Succeeded)
+    return Unauthorized(MessageFor(checkedCode.Failure));
+```
+
+`PhoneVerificationFailureType` tells which message helps: a new code fixes `Expired`, typing again
+fixes `CodeIncorrect`, waiting fixes `TooManyAttempts`, and only another number fixes
+`InvalidNumber`. A code is good once. Both calls fail closed: Twilio unreachable, or the credentials
+refused, answers `Unavailable` — never success. Without the three settings every call answers
+`Unavailable`, so an application can check `TwilioVerifyOptions.IsConfigured` to hide the option.
+
+Rate-limit `StartAsync` per person and per address: each text message is billed, and Twilio's own
+limits are per number.
+
 ### Changing Provider
 
 Everything above the registration depends on `ICertificateAuthenticator` or `IFaceVerifier` from `NuvTools.Security`. Another provider is a class implementing the contract — in a package of its own, so its dependencies reach only those who choose it — and one line changed at startup:
@@ -641,7 +724,7 @@ builder.Services.AddSerproFaceVerification(builder.Configuration, sectionName: "
 
 ## Features
 
-- **Multi-targeting**: Compatible with .NET 8, .NET 9, and .NET 10
+- **Multi-targeting**: Compatible with .NET 8, .NET 9, .NET 10, and .NET 11
 - **Comprehensive documentation**: Full XML documentation for IntelliSense
 - **Modular design**: Use only what you need
 - **Modern C# features**: Uses nullable reference types, implicit usings, and primary constructors
@@ -681,6 +764,7 @@ exactly one package. The steps themselves are shared, in the reusable `package-p
 | `NuvTools.Security.Certificate.Lacuna` | `certificate-lacuna-publish.yml` | `certificate-lacuna-vX.Y.Z` |
 | `NuvTools.Security.Biometrics.Serpro` | `biometrics-serpro-publish.yml` | `biometrics-serpro-vX.Y.Z` |
 | `NuvTools.Security.Signing.Azure` | `signing-azure-publish.yml` | `signing-azure-vX.Y.Z` |
+| `NuvTools.Security.Verification.Twilio` | `verification-twilio-publish.yml` | `verification-twilio-vX.Y.Z` |
 
 1. Set the package's `<Version>` in its `.csproj` and merge it. That is the version that gets
    published; the workflow reads it and never computes one.
@@ -720,7 +804,7 @@ verification.
 
 ## Requirements
 
-- .NET 8.0 SDK or higher
+- .NET 11 SDK to build the repository (the packages can be consumed from any of .NET 8, 9, 10 and 11)
 - Visual Studio 2022 (v17.11+) or Visual Studio Code with C# extension
 - NuvTools.AspNetCore.Blazor (for NuvTools.Security.AspNetCore.Blazor)
 

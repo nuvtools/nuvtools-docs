@@ -3,7 +3,7 @@
 [![NuGet](https://img.shields.io/nuget/v/NuvTools.Security.Identity.svg)](https://www.nuget.org/packages/NuvTools.Security.Identity)
 [![License](https://img.shields.io/github/license/nuvtools/nuvtools-security-identity.svg)](https://github.com/nuvtools/nuvtools-security-identity/blob/main/LICENSE)
 
-A modular library suite for ASP.NET Identity integration targeting .NET 8, .NET 9, and .NET 10. Provides identity models, permission-based authorization, user management services, and Entity Framework Core persistence.
+A modular library suite for ASP.NET Identity integration targeting .NET 8, .NET 9, .NET 10, and .NET 11. Provides identity models, permission-based authorization, user management services, and Entity Framework Core persistence.
 
 ## Libraries
 
@@ -32,6 +32,7 @@ Base models, form DTOs, and API response models for ASP.NET Identity.
 - `RoleBase<TKey>` -- Abstract role entity extending `IdentityRole<TKey>` with Name and Claims
 - Form models: `LoginForm`, `UserForm`, `UserWithPasswordForm`, `ChangePasswordForm`, `ForgotPasswordForm`, `ResetPasswordForm`, `SetPasswordForm`, `UpdateProfileForm`
 - Two-factor form models: `LoginWithTwoFactorForm`, `LoginWithRecoveryCodeForm`, `EnableAuthenticatorForm`
+- Phone number form models: `PhoneNumberForm` (the number as typed) and `VerifyPhoneNumberForm` (the code it received)
 - API models: `TokenResponse`, `RefreshTokenRequest`
 - `UserRoles` -- DTO for user-role associations
 
@@ -138,7 +139,7 @@ public class ApplicationDbContext : IdentityDbContextBase<ApplicationUser, Appli
 
 ## Building
 
-This solution uses the `.slnx` (XML-based solution) format.
+This solution uses the `.slnx` (XML-based solution) format. Building requires the .NET 11 SDK (the packages can be consumed from any of .NET 8–11).
 
 ```bash
 dotnet build NuvTools.Security.Identity.slnx

@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class OmieServiceDetail | Nuv Tools Framework ">
       
-      <meta name="description" content="The full registration of a service (ConsultarCadastroServico). The listing does not carry these fields and including a service order requires them on every item: LC 116 service code, municipal service code and tax classification. None of them can be invented — when they are missing from the Omie registration, the caller should stop and say which service to fix.">
+      <meta name="description" content="The full registration of a service (ConsultarCadastroServico). The listing does not carry these fields and including a service order requires them on every item: LC 116 service code, municipal service code and tax classification. None of them can be invented — when they are missing from the Omie registration, the caller should stop and say which service to fix.  Besides the positional fields, the record carries the rest of what the registration screen holds (tipo de tributa&#231;&#227;o, NBS, detailed description, ISS retention and the whole impostos block) so a service order item can be built as the registration defines it — see IncludeOSTaxes.FromServiceRegistration.">
       <link rel="icon" href="../../images/icon.png">
       <link rel="stylesheet" href="../../public/docfx.min.css">
       <link rel="stylesheet" href="../../public/main.css">
@@ -101,6 +101,11 @@ Class OmieServiceDetail
 including a service order requires them on every item: LC 116 service code, municipal service code and tax
 classification. None of them can be invented — when they are missing from the Omie registration, the caller
 should stop and say which service to fix.</p>
+<p>
+Besides the positional fields, the record carries the rest of what the registration screen holds (tipo de
+tributação, NBS, detailed description, ISS retention and the whole <code>impostos</code> block) so a service
+order item can be built as the registration defines it — see <code>IncludeOSTaxes.FromServiceRegistration</code>.
+</p>
 </div>
   <div class="markdown conceptual"></div>
 
@@ -173,6 +178,11 @@ should stop and say which service to fix.</p>
 including a service order requires them on every item: LC 116 service code, municipal service code and tax
 classification. None of them can be invented — when they are missing from the Omie registration, the caller
 should stop and say which service to fix.</p>
+<p>
+Besides the positional fields, the record carries the rest of what the registration screen holds (tipo de
+tributação, NBS, detailed description, ISS retention and the whole <code>impostos</code> block) so a service
+order item can be built as the registration defines it — see <code>IncludeOSTaxes.FromServiceRegistration</code>.
+</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -284,6 +294,38 @@ should stop and say which service to fix.</p>
 
 
 
+  <a id="NuvTools_Payment_Omie_ApiClient_DTOs_Responses_OmieServiceDetail_FullDescription_" data-uid="NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.FullDescription*"></a>
+
+  <h3 id="NuvTools_Payment_Omie_ApiClient_DTOs_Responses_OmieServiceDetail_FullDescription" data-uid="NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.FullDescription">
+  FullDescription
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Descrição Detalhada do Serviço (<code>descricao.cDescrCompleta</code>).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? FullDescription { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
   <a id="NuvTools_Payment_Omie_ApiClient_DTOs_Responses_OmieServiceDetail_Lc116Code_" data-uid="NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.Lc116Code*"></a>
 
   <h3 id="NuvTools_Payment_Omie_ApiClient_DTOs_Responses_OmieServiceDetail_Lc116Code" data-uid="NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.Lc116Code">
@@ -329,6 +371,38 @@ should stop and say which service to fix.</p>
 
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public string? MunicipalServiceCode { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NuvTools_Payment_Omie_ApiClient_DTOs_Responses_OmieServiceDetail_NbsCode_" data-uid="NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.NbsCode*"></a>
+
+  <h3 id="NuvTools_Payment_Omie_ApiClient_DTOs_Responses_OmieServiceDetail_NbsCode" data-uid="NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.NbsCode">
+  NbsCode
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>NBS code (<code>nIdNBS</code>) — on the OS item it is <code>cNbs</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? NbsCode { get; init; }</code></pre>
   </div>
 
 
@@ -402,6 +476,71 @@ should stop and say which service to fix.</p>
   <h4 class="section">Property Value</h4>
   <dl class="parameters">
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NuvTools_Payment_Omie_ApiClient_DTOs_Responses_OmieServiceDetail_TaxationType_" data-uid="NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.TaxationType*"></a>
+
+  <h3 id="NuvTools_Payment_Omie_ApiClient_DTOs_Responses_OmieServiceDetail_TaxationType" data-uid="NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.TaxationType">
+  TaxationType
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Tipo de Tributação dos Serviços (<code>cIdTrib</code>) — on the OS item it is <code>cTribServ</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string? TaxationType { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NuvTools_Payment_Omie_ApiClient_DTOs_Responses_OmieServiceDetail_Taxes_" data-uid="NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.Taxes*"></a>
+
+  <h3 id="NuvTools_Payment_Omie_ApiClient_DTOs_Responses_OmieServiceDetail_Taxes" data-uid="NuvTools.Payment.Omie.ApiClient.DTOs.Responses.OmieServiceDetail.Taxes">
+  Taxes
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The registration's tax block (<code>impostos</code>): ISS, retentions and rates of PIS/COFINS/CSLL/IR/INSS and the
+Reforma Tributária fields. Null only when Omie returned no tax block at all.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ConsultServiceTaxes? Taxes { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="NuvTools.Payment.Omie.ApiClient.DTOs.Responses.ConsultServiceTaxes.html">ConsultServiceTaxes</a></dt>
     <dd></dd>
   </dl>
 

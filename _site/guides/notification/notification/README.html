@@ -158,7 +158,7 @@
 <h2 id="building-and-development">Building and Development</h2>
 <h3 id="prerequisites">Prerequisites</h3>
 <ul>
-<li>.NET 8 SDK or later</li>
+<li>.NET 11 SDK (the packages can be consumed from .NET 8, 9, 10, or 11)</li>
 <li>Visual Studio 2022 17.4+ or JetBrains Rider 2023.1+ (for <code>.slnx</code> support)</li>
 </ul>
 <h3 id="build-commands">Build Commands</h3>
@@ -168,7 +168,8 @@ dotnet restore NuvTools.Notification.slnx               # Restore packages
 dotnet clean NuvTools.Notification.slnx                 # Clean build artifacts
 </code></pre>
 <h2 id="target-frameworks">Target Frameworks</h2>
-<p>All libraries target <code>.NET 8</code>, <code>.NET 9</code>, and <code>.NET 10</code>.</p>
+<p>All libraries target <code>.NET 8</code>, <code>.NET 9</code>, <code>.NET 10</code>, and <code>.NET 11</code> (<code>net8.0;net9.0;net10.0;net11.0</code>).</p>
+<p>Each target framework references the .NET platform packages (<code>Microsoft.Extensions.*</code>, <code>Microsoft.AspNetCore.*</code>) from its own .NET line. The Azure packages (<code>Messaging.Azure.ServiceBus</code>, <code>Realtime.Azure.SignalR</code>) are the exception: below <code>net11.0</code> they keep <code>Microsoft.Extensions.*</code> on the 10.0 line, which the Azure SDK requires on every framework.</p>
 <h2 id="contributing">Contributing</h2>
 <p>Contributions are welcome! Please ensure:</p>
 <ol>

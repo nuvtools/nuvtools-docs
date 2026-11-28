@@ -15,7 +15,7 @@ nuvtools.com, with diagrams written in [Mermaid](https://mermaid.js.org/).
 | Getting started | Installation, registering a provider, the result pattern, versions | `articles/getting-started.md` (by hand) |
 | Architecture | Areas, contracts and providers, a request through the stack | `articles/architecture.md` (by hand) |
 | Guides | One overview per area (package table and dependency diagram), then each repository's README and `docs/*.md` | `guides/` (generated) |
-| API reference | Every public type of the published packages, for .NET 10 | `api/` (generated) |
+| API reference | Every public type of the published packages (same on .NET 8 to 11) | `api/` (generated) |
 
 ## Repository layout
 
@@ -40,7 +40,7 @@ Files under `guides/`, `api/` and `docfx.json` are overwritten by `tools/generat
 
 ### Prerequisites
 
-- .NET SDK 10
+- .NET SDK 11
 - Python 3.10 or later
 - docfx: `dotnet tool install -g docfx`
 - The Framework repositories cloned next to this one, since the API reference and the guides are
@@ -71,7 +71,8 @@ From this folder:
 # 1. docfx.json, area pages, guides and tables of contents
 python tools/generate.py
 
-# 2. API metadata from the projects (net10.0) into api/<area>/
+# 2. API metadata from the projects (net10.0) into api/<area>/. docfx 2.81 cannot load the
+#    .NET 11 SDK's Razor generator: run it with DOTNET_ROOT (and PATH) pointing at a .NET 10 SDK
 docfx metadata docfx.json
 
 # 3. The site into _site/, served on http://localhost:8080

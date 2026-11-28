@@ -5,9 +5,16 @@ items:
   id: IPayeeAccountClient
   parent: NuvTools.Payment.Contracts
   children:
+  - NuvTools.Payment.Contracts.IPayeeAccountClient.CreateAccountAsync(NuvTools.Payment.DTOs.Requests.PayeeAccountRequest,System.Threading.CancellationToken)
   - NuvTools.Payment.Contracts.IPayeeAccountClient.CreateAccountAsync(System.String,System.String,System.Collections.Generic.IDictionary{System.String,System.String},System.Threading.CancellationToken)
   - NuvTools.Payment.Contracts.IPayeeAccountClient.CreateOnboardingLinkAsync(System.String,System.String,System.String,System.Threading.CancellationToken)
+  - NuvTools.Payment.Contracts.IPayeeAccountClient.CreateOnboardingSessionAsync(System.String,System.Threading.CancellationToken)
+  - NuvTools.Payment.Contracts.IPayeeAccountClient.DeleteAccountAsync(System.String,System.Threading.CancellationToken)
   - NuvTools.Payment.Contracts.IPayeeAccountClient.GetAccountAsync(System.String,System.Threading.CancellationToken)
+  - NuvTools.Payment.Contracts.IPayeeAccountClient.GetPersonsAsync(System.String,System.Threading.CancellationToken)
+  - NuvTools.Payment.Contracts.IPayeeAccountClient.RemovePersonAsync(System.String,System.String,System.Threading.CancellationToken)
+  - NuvTools.Payment.Contracts.IPayeeAccountClient.SavePersonAsync(System.String,System.String,System.String,System.Nullable{System.Boolean},System.Threading.CancellationToken)
+  - NuvTools.Payment.Contracts.IPayeeAccountClient.UpdateAccountAsync(System.String,NuvTools.Payment.DTOs.Requests.PayeeAccountUpdateRequest,System.Threading.CancellationToken)
   langs:
   - csharp
   - vb
@@ -20,11 +27,13 @@ items:
   namespace: NuvTools.Payment.Contracts
   summary: 'The receiving side: an account the platform can pay, and the onboarding that makes it payable.'
   remarks: >-
-    A marketplace pays people it has not vetted itself. The provider collects the identity and bank
+    A marketplace pays people it has not vetted itself. The provider verifies the identity and bank
 
-    details, decides whether the account may be paid out, and hosts the screens that ask — so none of
+    details and decides whether the account may be paid out. The screens that ask are the provider's
 
-    that reaches the platform, which is the point of using one.
+    own — hosted, or embedded in the application — or the application's, which then sends the
+
+    details as tokens the payee's browser obtained, so they never reach the platform either way.
   example: []
   syntax:
     content: public interface IPayeeAccountClient
@@ -69,6 +78,77 @@ items:
   nameWithType.vb: IPayeeAccountClient.CreateAccountAsync(String, String, IDictionary(Of String, String), CancellationToken)
   fullName.vb: NuvTools.Payment.Contracts.IPayeeAccountClient.CreateAccountAsync(String, String, System.Collections.Generic.IDictionary(Of String, String), System.Threading.CancellationToken)
   name.vb: CreateAccountAsync(String, String, IDictionary(Of String, String), CancellationToken)
+- uid: NuvTools.Payment.Contracts.IPayeeAccountClient.CreateAccountAsync(NuvTools.Payment.DTOs.Requests.PayeeAccountRequest,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Contracts.IPayeeAccountClient.CreateAccountAsync(NuvTools.Payment.DTOs.Requests.PayeeAccountRequest,System.Threading.CancellationToken)
+  id: CreateAccountAsync(NuvTools.Payment.DTOs.Requests.PayeeAccountRequest,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Contracts.IPayeeAccountClient
+  langs:
+  - csharp
+  - vb
+  name: CreateAccountAsync(PayeeAccountRequest, CancellationToken)
+  nameWithType: IPayeeAccountClient.CreateAccountAsync(PayeeAccountRequest, CancellationToken)
+  fullName: NuvTools.Payment.Contracts.IPayeeAccountClient.CreateAccountAsync(NuvTools.Payment.DTOs.Requests.PayeeAccountRequest, System.Threading.CancellationToken)
+  type: Method
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.Contracts
+  summary: >-
+    Creates an account able to receive transfers, prefilled with what the application knows about
+
+    its owner, and returns the provider's identifier for it.
+  example: []
+  syntax:
+    content: Task<IResult<string>> CreateAccountAsync(PayeeAccountRequest request, CancellationToken cancellationToken = default)
+    parameters:
+    - id: request
+      type: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest
+      description: The country, the address, and the optional prefill.
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+      description: Cancels the call.
+    return:
+      type: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{System.String}}
+    content.vb: Function CreateAccountAsync(request As PayeeAccountRequest, cancellationToken As CancellationToken = Nothing) As Task(Of IResult(Of String))
+  overload: NuvTools.Payment.Contracts.IPayeeAccountClient.CreateAccountAsync*
+- uid: NuvTools.Payment.Contracts.IPayeeAccountClient.CreateOnboardingSessionAsync(System.String,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Contracts.IPayeeAccountClient.CreateOnboardingSessionAsync(System.String,System.Threading.CancellationToken)
+  id: CreateOnboardingSessionAsync(System.String,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Contracts.IPayeeAccountClient
+  langs:
+  - csharp
+  - vb
+  name: CreateOnboardingSessionAsync(string, CancellationToken)
+  nameWithType: IPayeeAccountClient.CreateOnboardingSessionAsync(string, CancellationToken)
+  fullName: NuvTools.Payment.Contracts.IPayeeAccountClient.CreateOnboardingSessionAsync(string, System.Threading.CancellationToken)
+  type: Method
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.Contracts
+  summary: >-
+    A short-lived secret that lets the provider's embeddable onboarding run inside the
+
+    application's own page, for this account only.
+  remarks: >-
+    The alternative to <xref href="NuvTools.Payment.Contracts.IPayeeAccountClient.CreateOnboardingLinkAsync(System.String%2cSystem.String%2cSystem.String%2cSystem.Threading.CancellationToken)" data-throw-if-not-resolved="false"></xref>: the payee never leaves the
+
+    application. The secret is handed to the browser and used at once, never stored.
+  example: []
+  syntax:
+    content: Task<IResult<string>> CreateOnboardingSessionAsync(string accountId, CancellationToken cancellationToken = default)
+    parameters:
+    - id: accountId
+      type: System.String
+      description: The account being onboarded.
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+      description: Cancels the call.
+    return:
+      type: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{System.String}}
+    content.vb: Function CreateOnboardingSessionAsync(accountId As String, cancellationToken As CancellationToken = Nothing) As Task(Of IResult(Of String))
+  overload: NuvTools.Payment.Contracts.IPayeeAccountClient.CreateOnboardingSessionAsync*
+  nameWithType.vb: IPayeeAccountClient.CreateOnboardingSessionAsync(String, CancellationToken)
+  fullName.vb: NuvTools.Payment.Contracts.IPayeeAccountClient.CreateOnboardingSessionAsync(String, System.Threading.CancellationToken)
+  name.vb: CreateOnboardingSessionAsync(String, CancellationToken)
 - uid: NuvTools.Payment.Contracts.IPayeeAccountClient.CreateOnboardingLinkAsync(System.String,System.String,System.String,System.Threading.CancellationToken)
   commentId: M:NuvTools.Payment.Contracts.IPayeeAccountClient.CreateOnboardingLinkAsync(System.String,System.String,System.String,System.Threading.CancellationToken)
   id: CreateOnboardingLinkAsync(System.String,System.String,System.String,System.Threading.CancellationToken)
@@ -110,6 +190,195 @@ items:
   nameWithType.vb: IPayeeAccountClient.CreateOnboardingLinkAsync(String, String, String, CancellationToken)
   fullName.vb: NuvTools.Payment.Contracts.IPayeeAccountClient.CreateOnboardingLinkAsync(String, String, String, System.Threading.CancellationToken)
   name.vb: CreateOnboardingLinkAsync(String, String, String, CancellationToken)
+- uid: NuvTools.Payment.Contracts.IPayeeAccountClient.UpdateAccountAsync(System.String,NuvTools.Payment.DTOs.Requests.PayeeAccountUpdateRequest,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Contracts.IPayeeAccountClient.UpdateAccountAsync(System.String,NuvTools.Payment.DTOs.Requests.PayeeAccountUpdateRequest,System.Threading.CancellationToken)
+  id: UpdateAccountAsync(System.String,NuvTools.Payment.DTOs.Requests.PayeeAccountUpdateRequest,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Contracts.IPayeeAccountClient
+  langs:
+  - csharp
+  - vb
+  name: UpdateAccountAsync(string, PayeeAccountUpdateRequest, CancellationToken)
+  nameWithType: IPayeeAccountClient.UpdateAccountAsync(string, PayeeAccountUpdateRequest, CancellationToken)
+  fullName: NuvTools.Payment.Contracts.IPayeeAccountClient.UpdateAccountAsync(string, NuvTools.Payment.DTOs.Requests.PayeeAccountUpdateRequest, System.Threading.CancellationToken)
+  type: Method
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.Contracts
+  summary: >-
+    Changes the account: its legal entity, terms acceptance and bank account as tokens the payee's
+
+    browser obtained from the provider, and what it does. Answers the account as it then stands.
+  example: []
+  syntax:
+    content: Task<IResult<PayeeAccountDTO>> UpdateAccountAsync(string accountId, PayeeAccountUpdateRequest request, CancellationToken cancellationToken = default)
+    parameters:
+    - id: accountId
+      type: System.String
+      description: The account to change.
+    - id: request
+      type: NuvTools.Payment.DTOs.Requests.PayeeAccountUpdateRequest
+      description: The tokens and the business profile; anything left out stays as it was.
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+      description: Cancels the call.
+    return:
+      type: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{NuvTools.Payment.DTOs.PayeeAccountDTO}}
+    content.vb: Function UpdateAccountAsync(accountId As String, request As PayeeAccountUpdateRequest, cancellationToken As CancellationToken = Nothing) As Task(Of IResult(Of PayeeAccountDTO))
+  overload: NuvTools.Payment.Contracts.IPayeeAccountClient.UpdateAccountAsync*
+  nameWithType.vb: IPayeeAccountClient.UpdateAccountAsync(String, PayeeAccountUpdateRequest, CancellationToken)
+  fullName.vb: NuvTools.Payment.Contracts.IPayeeAccountClient.UpdateAccountAsync(String, NuvTools.Payment.DTOs.Requests.PayeeAccountUpdateRequest, System.Threading.CancellationToken)
+  name.vb: UpdateAccountAsync(String, PayeeAccountUpdateRequest, CancellationToken)
+- uid: NuvTools.Payment.Contracts.IPayeeAccountClient.GetPersonsAsync(System.String,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Contracts.IPayeeAccountClient.GetPersonsAsync(System.String,System.Threading.CancellationToken)
+  id: GetPersonsAsync(System.String,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Contracts.IPayeeAccountClient
+  langs:
+  - csharp
+  - vb
+  name: GetPersonsAsync(string, CancellationToken)
+  nameWithType: IPayeeAccountClient.GetPersonsAsync(string, CancellationToken)
+  fullName: NuvTools.Payment.Contracts.IPayeeAccountClient.GetPersonsAsync(string, System.Threading.CancellationToken)
+  type: Method
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.Contracts
+  summary: The people registered on a company account.
+  example: []
+  syntax:
+    content: Task<IResult<IReadOnlyList<PayeePersonDTO>>> GetPersonsAsync(string accountId, CancellationToken cancellationToken = default)
+    parameters:
+    - id: accountId
+      type: System.String
+      description: The company's account.
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+      description: Cancels the call.
+    return:
+      type: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{System.Collections.Generic.IReadOnlyList{NuvTools.Payment.DTOs.PayeePersonDTO}}}
+    content.vb: Function GetPersonsAsync(accountId As String, cancellationToken As CancellationToken = Nothing) As Task(Of IResult(Of IReadOnlyList(Of PayeePersonDTO)))
+  overload: NuvTools.Payment.Contracts.IPayeeAccountClient.GetPersonsAsync*
+  nameWithType.vb: IPayeeAccountClient.GetPersonsAsync(String, CancellationToken)
+  fullName.vb: NuvTools.Payment.Contracts.IPayeeAccountClient.GetPersonsAsync(String, System.Threading.CancellationToken)
+  name.vb: GetPersonsAsync(String, CancellationToken)
+- uid: NuvTools.Payment.Contracts.IPayeeAccountClient.SavePersonAsync(System.String,System.String,System.String,System.Nullable{System.Boolean},System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Contracts.IPayeeAccountClient.SavePersonAsync(System.String,System.String,System.String,System.Nullable{System.Boolean},System.Threading.CancellationToken)
+  id: SavePersonAsync(System.String,System.String,System.String,System.Nullable{System.Boolean},System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Contracts.IPayeeAccountClient
+  langs:
+  - csharp
+  - vb
+  name: SavePersonAsync(string, string, string?, bool?, CancellationToken)
+  nameWithType: IPayeeAccountClient.SavePersonAsync(string, string, string?, bool?, CancellationToken)
+  fullName: NuvTools.Payment.Contracts.IPayeeAccountClient.SavePersonAsync(string, string, string?, bool?, System.Threading.CancellationToken)
+  type: Method
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.Contracts
+  summary: >-
+    Registers a person on a company account, or changes one already there, from a provider person
+
+    token the payee's browser obtained. Answers the person's identifier.
+  example: []
+  syntax:
+    content: Task<IResult<string>> SavePersonAsync(string accountId, string personToken, string? personId = null, bool? politicallyExposed = null, CancellationToken cancellationToken = default)
+    parameters:
+    - id: accountId
+      type: System.String
+      description: The company's account.
+    - id: personToken
+      type: System.String
+      description: The person's details, as a provider person token.
+    - id: personId
+      type: System.String
+      description: The person to change; <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> registers a new one.
+    - id: politicallyExposed
+      type: System.Nullable{System.Boolean}
+      description: >-
+        Whether the person holds, or held, a senior public office, or is close to someone who does;
+
+        <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> leaves it as it is. A provider whose browser library drops this answer
+
+        from the token receives it here and records it right after the token.
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+      description: Cancels the call.
+    return:
+      type: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{System.String}}
+    content.vb: Function SavePersonAsync(accountId As String, personToken As String, personId As String = Nothing, politicallyExposed As Boolean? = Nothing, cancellationToken As CancellationToken = Nothing) As Task(Of IResult(Of String))
+  overload: NuvTools.Payment.Contracts.IPayeeAccountClient.SavePersonAsync*
+  nameWithType.vb: IPayeeAccountClient.SavePersonAsync(String, String, String, Boolean?, CancellationToken)
+  fullName.vb: NuvTools.Payment.Contracts.IPayeeAccountClient.SavePersonAsync(String, String, String, Boolean?, System.Threading.CancellationToken)
+  name.vb: SavePersonAsync(String, String, String, Boolean?, CancellationToken)
+- uid: NuvTools.Payment.Contracts.IPayeeAccountClient.RemovePersonAsync(System.String,System.String,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Contracts.IPayeeAccountClient.RemovePersonAsync(System.String,System.String,System.Threading.CancellationToken)
+  id: RemovePersonAsync(System.String,System.String,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Contracts.IPayeeAccountClient
+  langs:
+  - csharp
+  - vb
+  name: RemovePersonAsync(string, string, CancellationToken)
+  nameWithType: IPayeeAccountClient.RemovePersonAsync(string, string, CancellationToken)
+  fullName: NuvTools.Payment.Contracts.IPayeeAccountClient.RemovePersonAsync(string, string, System.Threading.CancellationToken)
+  type: Method
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.Contracts
+  summary: Removes a person registered on a company account by mistake.
+  example: []
+  syntax:
+    content: Task<IResult> RemovePersonAsync(string accountId, string personId, CancellationToken cancellationToken = default)
+    parameters:
+    - id: accountId
+      type: System.String
+      description: The company's account.
+    - id: personId
+      type: System.String
+      description: The person to remove.
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+      description: Cancels the call.
+    return:
+      type: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult}
+    content.vb: Function RemovePersonAsync(accountId As String, personId As String, cancellationToken As CancellationToken = Nothing) As Task(Of IResult)
+  overload: NuvTools.Payment.Contracts.IPayeeAccountClient.RemovePersonAsync*
+  nameWithType.vb: IPayeeAccountClient.RemovePersonAsync(String, String, CancellationToken)
+  fullName.vb: NuvTools.Payment.Contracts.IPayeeAccountClient.RemovePersonAsync(String, String, System.Threading.CancellationToken)
+  name.vb: RemovePersonAsync(String, String, CancellationToken)
+- uid: NuvTools.Payment.Contracts.IPayeeAccountClient.DeleteAccountAsync(System.String,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Contracts.IPayeeAccountClient.DeleteAccountAsync(System.String,System.Threading.CancellationToken)
+  id: DeleteAccountAsync(System.String,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Contracts.IPayeeAccountClient
+  langs:
+  - csharp
+  - vb
+  name: DeleteAccountAsync(string, CancellationToken)
+  nameWithType: IPayeeAccountClient.DeleteAccountAsync(string, CancellationToken)
+  fullName: NuvTools.Payment.Contracts.IPayeeAccountClient.DeleteAccountAsync(string, System.Threading.CancellationToken)
+  type: Method
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.Contracts
+  summary: >-
+    Closes the account at the provider, for a payee who no longer wants to be paid there. The
+
+    provider refuses while the account still holds a balance, and keeps what the law requires it to.
+  example: []
+  syntax:
+    content: Task<IResult> DeleteAccountAsync(string accountId, CancellationToken cancellationToken = default)
+    parameters:
+    - id: accountId
+      type: System.String
+      description: The account to close.
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+      description: Cancels the call.
+    return:
+      type: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult}
+    content.vb: Function DeleteAccountAsync(accountId As String, cancellationToken As CancellationToken = Nothing) As Task(Of IResult)
+  overload: NuvTools.Payment.Contracts.IPayeeAccountClient.DeleteAccountAsync*
+  nameWithType.vb: IPayeeAccountClient.DeleteAccountAsync(String, CancellationToken)
+  fullName.vb: NuvTools.Payment.Contracts.IPayeeAccountClient.DeleteAccountAsync(String, System.Threading.CancellationToken)
+  name.vb: DeleteAccountAsync(String, CancellationToken)
 - uid: NuvTools.Payment.Contracts.IPayeeAccountClient.GetAccountAsync(System.String,System.Threading.CancellationToken)
   commentId: M:NuvTools.Payment.Contracts.IPayeeAccountClient.GetAccountAsync(System.String,System.Threading.CancellationToken)
   id: GetAccountAsync(System.String,System.Threading.CancellationToken)
@@ -455,18 +724,141 @@ references:
     name: Tasks
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+- uid: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest
+  commentId: T:NuvTools.Payment.DTOs.Requests.PayeeAccountRequest
+  parent: NuvTools.Payment.DTOs.Requests
+  href: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest.html
+  name: PayeeAccountRequest
+  nameWithType: PayeeAccountRequest
+  fullName: NuvTools.Payment.DTOs.Requests.PayeeAccountRequest
+- uid: NuvTools.Payment.DTOs.Requests
+  commentId: N:NuvTools.Payment.DTOs.Requests
+  name: NuvTools.Payment.DTOs.Requests
+  nameWithType: NuvTools.Payment.DTOs.Requests
+  fullName: NuvTools.Payment.DTOs.Requests
+  spec.csharp:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Payment
+    name: Payment
+  - name: .
+  - uid: NuvTools.Payment.DTOs
+    name: DTOs
+  - name: .
+  - uid: NuvTools.Payment.DTOs.Requests
+    name: Requests
+  spec.vb:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Payment
+    name: Payment
+  - name: .
+  - uid: NuvTools.Payment.DTOs
+    name: DTOs
+  - name: .
+  - uid: NuvTools.Payment.DTOs.Requests
+    name: Requests
+- uid: NuvTools.Payment.Contracts.IPayeeAccountClient.CreateOnboardingLinkAsync(System.String,System.String,System.String,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Contracts.IPayeeAccountClient.CreateOnboardingLinkAsync(System.String,System.String,System.String,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Contracts.IPayeeAccountClient
+  isExternal: true
+  href: NuvTools.Payment.Contracts.IPayeeAccountClient.html#NuvTools_Payment_Contracts_IPayeeAccountClient_CreateOnboardingLinkAsync_System_String_System_String_System_String_System_Threading_CancellationToken_
+  name: CreateOnboardingLinkAsync(string, string, string, CancellationToken)
+  nameWithType: IPayeeAccountClient.CreateOnboardingLinkAsync(string, string, string, CancellationToken)
+  fullName: NuvTools.Payment.Contracts.IPayeeAccountClient.CreateOnboardingLinkAsync(string, string, string, System.Threading.CancellationToken)
+  nameWithType.vb: IPayeeAccountClient.CreateOnboardingLinkAsync(String, String, String, CancellationToken)
+  fullName.vb: NuvTools.Payment.Contracts.IPayeeAccountClient.CreateOnboardingLinkAsync(String, String, String, System.Threading.CancellationToken)
+  name.vb: CreateOnboardingLinkAsync(String, String, String, CancellationToken)
+  spec.csharp:
+  - uid: NuvTools.Payment.Contracts.IPayeeAccountClient.CreateOnboardingLinkAsync(System.String,System.String,System.String,System.Threading.CancellationToken)
+    name: CreateOnboardingLinkAsync
+    href: NuvTools.Payment.Contracts.IPayeeAccountClient.html#NuvTools_Payment_Contracts_IPayeeAccountClient_CreateOnboardingLinkAsync_System_String_System_String_System_String_System_Threading_CancellationToken_
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Threading.CancellationToken
+    name: CancellationToken
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  - name: )
+  spec.vb:
+  - uid: NuvTools.Payment.Contracts.IPayeeAccountClient.CreateOnboardingLinkAsync(System.String,System.String,System.String,System.Threading.CancellationToken)
+    name: CreateOnboardingLinkAsync
+    href: NuvTools.Payment.Contracts.IPayeeAccountClient.html#NuvTools_Payment_Contracts_IPayeeAccountClient_CreateOnboardingLinkAsync_System_String_System_String_System_String_System_Threading_CancellationToken_
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Threading.CancellationToken
+    name: CancellationToken
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  - name: )
+- uid: NuvTools.Payment.Contracts.IPayeeAccountClient.CreateOnboardingSessionAsync*
+  commentId: Overload:NuvTools.Payment.Contracts.IPayeeAccountClient.CreateOnboardingSessionAsync
+  href: NuvTools.Payment.Contracts.IPayeeAccountClient.html#NuvTools_Payment_Contracts_IPayeeAccountClient_CreateOnboardingSessionAsync_System_String_System_Threading_CancellationToken_
+  name: CreateOnboardingSessionAsync
+  nameWithType: IPayeeAccountClient.CreateOnboardingSessionAsync
+  fullName: NuvTools.Payment.Contracts.IPayeeAccountClient.CreateOnboardingSessionAsync
+- uid: NuvTools.Payment.Contracts.IPayeeAccountClient
+  commentId: T:NuvTools.Payment.Contracts.IPayeeAccountClient
+  parent: NuvTools.Payment.Contracts
+  href: NuvTools.Payment.Contracts.IPayeeAccountClient.html
+  name: IPayeeAccountClient
+  nameWithType: IPayeeAccountClient
+  fullName: NuvTools.Payment.Contracts.IPayeeAccountClient
 - uid: NuvTools.Payment.Contracts.IPayeeAccountClient.CreateOnboardingLinkAsync*
   commentId: Overload:NuvTools.Payment.Contracts.IPayeeAccountClient.CreateOnboardingLinkAsync
   href: NuvTools.Payment.Contracts.IPayeeAccountClient.html#NuvTools_Payment_Contracts_IPayeeAccountClient_CreateOnboardingLinkAsync_System_String_System_String_System_String_System_Threading_CancellationToken_
   name: CreateOnboardingLinkAsync
   nameWithType: IPayeeAccountClient.CreateOnboardingLinkAsync
   fullName: NuvTools.Payment.Contracts.IPayeeAccountClient.CreateOnboardingLinkAsync
-- uid: NuvTools.Payment.Contracts.IPayeeAccountClient.GetAccountAsync*
-  commentId: Overload:NuvTools.Payment.Contracts.IPayeeAccountClient.GetAccountAsync
-  href: NuvTools.Payment.Contracts.IPayeeAccountClient.html#NuvTools_Payment_Contracts_IPayeeAccountClient_GetAccountAsync_System_String_System_Threading_CancellationToken_
-  name: GetAccountAsync
-  nameWithType: IPayeeAccountClient.GetAccountAsync
-  fullName: NuvTools.Payment.Contracts.IPayeeAccountClient.GetAccountAsync
+- uid: NuvTools.Payment.Contracts.IPayeeAccountClient.UpdateAccountAsync*
+  commentId: Overload:NuvTools.Payment.Contracts.IPayeeAccountClient.UpdateAccountAsync
+  href: NuvTools.Payment.Contracts.IPayeeAccountClient.html#NuvTools_Payment_Contracts_IPayeeAccountClient_UpdateAccountAsync_System_String_NuvTools_Payment_DTOs_Requests_PayeeAccountUpdateRequest_System_Threading_CancellationToken_
+  name: UpdateAccountAsync
+  nameWithType: IPayeeAccountClient.UpdateAccountAsync
+  fullName: NuvTools.Payment.Contracts.IPayeeAccountClient.UpdateAccountAsync
+- uid: NuvTools.Payment.DTOs.Requests.PayeeAccountUpdateRequest
+  commentId: T:NuvTools.Payment.DTOs.Requests.PayeeAccountUpdateRequest
+  parent: NuvTools.Payment.DTOs.Requests
+  href: NuvTools.Payment.DTOs.Requests.PayeeAccountUpdateRequest.html
+  name: PayeeAccountUpdateRequest
+  nameWithType: PayeeAccountUpdateRequest
+  fullName: NuvTools.Payment.DTOs.Requests.PayeeAccountUpdateRequest
 - uid: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{NuvTools.Payment.DTOs.PayeeAccountDTO}}
   commentId: T:System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{NuvTools.Payment.DTOs.PayeeAccountDTO}}
   parent: System.Threading.Tasks
@@ -512,3 +904,176 @@ references:
     href: NuvTools.Payment.DTOs.PayeeAccountDTO.html
   - name: )
   - name: )
+- uid: NuvTools.Payment.Contracts.IPayeeAccountClient.GetPersonsAsync*
+  commentId: Overload:NuvTools.Payment.Contracts.IPayeeAccountClient.GetPersonsAsync
+  href: NuvTools.Payment.Contracts.IPayeeAccountClient.html#NuvTools_Payment_Contracts_IPayeeAccountClient_GetPersonsAsync_System_String_System_Threading_CancellationToken_
+  name: GetPersonsAsync
+  nameWithType: IPayeeAccountClient.GetPersonsAsync
+  fullName: NuvTools.Payment.Contracts.IPayeeAccountClient.GetPersonsAsync
+- uid: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{System.Collections.Generic.IReadOnlyList{NuvTools.Payment.DTOs.PayeePersonDTO}}}
+  commentId: T:System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{System.Collections.Generic.IReadOnlyList{NuvTools.Payment.DTOs.PayeePersonDTO}}}
+  parent: System.Threading.Tasks
+  definition: System.Threading.Tasks.Task`1
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<IResult<IReadOnlyList<PayeePersonDTO>>>
+  nameWithType: Task<IResult<IReadOnlyList<PayeePersonDTO>>>
+  fullName: System.Threading.Tasks.Task<NuvTools.Common.ResultWrapper.IResult<System.Collections.Generic.IReadOnlyList<NuvTools.Payment.DTOs.PayeePersonDTO>>>
+  nameWithType.vb: Task(Of IResult(Of IReadOnlyList(Of PayeePersonDTO)))
+  fullName.vb: System.Threading.Tasks.Task(Of NuvTools.Common.ResultWrapper.IResult(Of System.Collections.Generic.IReadOnlyList(Of NuvTools.Payment.DTOs.PayeePersonDTO)))
+  name.vb: Task(Of IResult(Of IReadOnlyList(Of PayeePersonDTO)))
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - uid: NuvTools.Common.ResultWrapper.IResult`1
+    name: IResult
+    isExternal: true
+  - name: <
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: NuvTools.Payment.DTOs.PayeePersonDTO
+    name: PayeePersonDTO
+    href: NuvTools.Payment.DTOs.PayeePersonDTO.html
+  - name: '>'
+  - name: '>'
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: NuvTools.Common.ResultWrapper.IResult`1
+    name: IResult
+    isExternal: true
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: NuvTools.Payment.DTOs.PayeePersonDTO
+    name: PayeePersonDTO
+    href: NuvTools.Payment.DTOs.PayeePersonDTO.html
+  - name: )
+  - name: )
+  - name: )
+- uid: NuvTools.Payment.Contracts.IPayeeAccountClient.SavePersonAsync*
+  commentId: Overload:NuvTools.Payment.Contracts.IPayeeAccountClient.SavePersonAsync
+  href: NuvTools.Payment.Contracts.IPayeeAccountClient.html#NuvTools_Payment_Contracts_IPayeeAccountClient_SavePersonAsync_System_String_System_String_System_String_System_Nullable_System_Boolean__System_Threading_CancellationToken_
+  name: SavePersonAsync
+  nameWithType: IPayeeAccountClient.SavePersonAsync
+  fullName: NuvTools.Payment.Contracts.IPayeeAccountClient.SavePersonAsync
+- uid: System.Nullable{System.Boolean}
+  commentId: T:System.Nullable{System.Boolean}
+  parent: System
+  definition: System.Nullable`1
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool?
+  nameWithType: bool?
+  fullName: bool?
+  nameWithType.vb: Boolean?
+  fullName.vb: Boolean?
+  name.vb: Boolean?
+  spec.csharp:
+  - uid: System.Boolean
+    name: bool
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: '?'
+  spec.vb:
+  - uid: System.Boolean
+    name: Boolean
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: '?'
+- uid: System.Nullable`1
+  commentId: T:System.Nullable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  name: Nullable<T>
+  nameWithType: Nullable<T>
+  fullName: System.Nullable<T>
+  nameWithType.vb: Nullable(Of T)
+  fullName.vb: System.Nullable(Of T)
+  name.vb: Nullable(Of T)
+  spec.csharp:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: NuvTools.Payment.Contracts.IPayeeAccountClient.RemovePersonAsync*
+  commentId: Overload:NuvTools.Payment.Contracts.IPayeeAccountClient.RemovePersonAsync
+  href: NuvTools.Payment.Contracts.IPayeeAccountClient.html#NuvTools_Payment_Contracts_IPayeeAccountClient_RemovePersonAsync_System_String_System_String_System_Threading_CancellationToken_
+  name: RemovePersonAsync
+  nameWithType: IPayeeAccountClient.RemovePersonAsync
+  fullName: NuvTools.Payment.Contracts.IPayeeAccountClient.RemovePersonAsync
+- uid: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult}
+  commentId: T:System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult}
+  parent: System.Threading.Tasks
+  definition: System.Threading.Tasks.Task`1
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<IResult>
+  nameWithType: Task<IResult>
+  fullName: System.Threading.Tasks.Task<NuvTools.Common.ResultWrapper.IResult>
+  nameWithType.vb: Task(Of IResult)
+  fullName.vb: System.Threading.Tasks.Task(Of NuvTools.Common.ResultWrapper.IResult)
+  name.vb: Task(Of IResult)
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - uid: NuvTools.Common.ResultWrapper.IResult
+    name: IResult
+    isExternal: true
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: NuvTools.Common.ResultWrapper.IResult
+    name: IResult
+    isExternal: true
+  - name: )
+- uid: NuvTools.Payment.Contracts.IPayeeAccountClient.DeleteAccountAsync*
+  commentId: Overload:NuvTools.Payment.Contracts.IPayeeAccountClient.DeleteAccountAsync
+  href: NuvTools.Payment.Contracts.IPayeeAccountClient.html#NuvTools_Payment_Contracts_IPayeeAccountClient_DeleteAccountAsync_System_String_System_Threading_CancellationToken_
+  name: DeleteAccountAsync
+  nameWithType: IPayeeAccountClient.DeleteAccountAsync
+  fullName: NuvTools.Payment.Contracts.IPayeeAccountClient.DeleteAccountAsync
+- uid: NuvTools.Payment.Contracts.IPayeeAccountClient.GetAccountAsync*
+  commentId: Overload:NuvTools.Payment.Contracts.IPayeeAccountClient.GetAccountAsync
+  href: NuvTools.Payment.Contracts.IPayeeAccountClient.html#NuvTools_Payment_Contracts_IPayeeAccountClient_GetAccountAsync_System_String_System_Threading_CancellationToken_
+  name: GetAccountAsync
+  nameWithType: IPayeeAccountClient.GetAccountAsync
+  fullName: NuvTools.Payment.Contracts.IPayeeAccountClient.GetAccountAsync

@@ -5,11 +5,22 @@ items:
   id: PaymentEventType
   parent: NuvTools.Payment.Enumerations
   children:
+  - NuvTools.Payment.Enumerations.PaymentEventType.CheckoutCompleted
+  - NuvTools.Payment.Enumerations.PaymentEventType.CreditNoteIssued
+  - NuvTools.Payment.Enumerations.PaymentEventType.InvoiceFinalized
+  - NuvTools.Payment.Enumerations.PaymentEventType.InvoicePaid
+  - NuvTools.Payment.Enumerations.PaymentEventType.InvoicePaymentActionRequired
+  - NuvTools.Payment.Enumerations.PaymentEventType.InvoicePaymentFailed
+  - NuvTools.Payment.Enumerations.PaymentEventType.InvoiceUncollectible
+  - NuvTools.Payment.Enumerations.PaymentEventType.InvoiceVoided
   - NuvTools.Payment.Enumerations.PaymentEventType.PayeeAccountUpdated
   - NuvTools.Payment.Enumerations.PaymentEventType.PaymentFailed
+  - NuvTools.Payment.Enumerations.PaymentEventType.PaymentMethodRemoved
   - NuvTools.Payment.Enumerations.PaymentEventType.PaymentMethodSaved
   - NuvTools.Payment.Enumerations.PaymentEventType.PaymentRefunded
   - NuvTools.Payment.Enumerations.PaymentEventType.PaymentSucceeded
+  - NuvTools.Payment.Enumerations.PaymentEventType.SubscriptionChanged
+  - NuvTools.Payment.Enumerations.PaymentEventType.SubscriptionEnded
   - NuvTools.Payment.Enumerations.PaymentEventType.Unknown
   langs:
   - csharp
@@ -162,6 +173,229 @@ items:
     content: PaymentRefunded = 5
     return:
       type: NuvTools.Payment.Enumerations.PaymentEventType
+- uid: NuvTools.Payment.Enumerations.PaymentEventType.CheckoutCompleted
+  commentId: F:NuvTools.Payment.Enumerations.PaymentEventType.CheckoutCompleted
+  id: CheckoutCompleted
+  parent: NuvTools.Payment.Enumerations.PaymentEventType
+  langs:
+  - csharp
+  - vb
+  name: CheckoutCompleted
+  nameWithType: PaymentEventType.CheckoutCompleted
+  fullName: NuvTools.Payment.Enumerations.PaymentEventType.CheckoutCompleted
+  type: Field
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.Enumerations
+  summary: >-
+    A provider-hosted checkout was completed. Its purpose is in
+
+    <xref href="NuvTools.Payment.DTOs.PaymentEventDTO.CheckoutType" data-throw-if-not-resolved="false"></xref>; a caller acts only on the ones it opened.
+  example: []
+  syntax:
+    content: CheckoutCompleted = 6
+    return:
+      type: NuvTools.Payment.Enumerations.PaymentEventType
+- uid: NuvTools.Payment.Enumerations.PaymentEventType.SubscriptionChanged
+  commentId: F:NuvTools.Payment.Enumerations.PaymentEventType.SubscriptionChanged
+  id: SubscriptionChanged
+  parent: NuvTools.Payment.Enumerations.PaymentEventType
+  langs:
+  - csharp
+  - vb
+  name: SubscriptionChanged
+  nameWithType: PaymentEventType.SubscriptionChanged
+  fullName: NuvTools.Payment.Enumerations.PaymentEventType.SubscriptionChanged
+  type: Field
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.Enumerations
+  summary: A subscription was started or changed — its plan, its status, its renewal.
+  example: []
+  syntax:
+    content: SubscriptionChanged = 7
+    return:
+      type: NuvTools.Payment.Enumerations.PaymentEventType
+- uid: NuvTools.Payment.Enumerations.PaymentEventType.SubscriptionEnded
+  commentId: F:NuvTools.Payment.Enumerations.PaymentEventType.SubscriptionEnded
+  id: SubscriptionEnded
+  parent: NuvTools.Payment.Enumerations.PaymentEventType
+  langs:
+  - csharp
+  - vb
+  name: SubscriptionEnded
+  nameWithType: PaymentEventType.SubscriptionEnded
+  fullName: NuvTools.Payment.Enumerations.PaymentEventType.SubscriptionEnded
+  type: Field
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.Enumerations
+  summary: A subscription ended.
+  example: []
+  syntax:
+    content: SubscriptionEnded = 8
+    return:
+      type: NuvTools.Payment.Enumerations.PaymentEventType
+- uid: NuvTools.Payment.Enumerations.PaymentEventType.InvoicePaid
+  commentId: F:NuvTools.Payment.Enumerations.PaymentEventType.InvoicePaid
+  id: InvoicePaid
+  parent: NuvTools.Payment.Enumerations.PaymentEventType
+  langs:
+  - csharp
+  - vb
+  name: InvoicePaid
+  nameWithType: PaymentEventType.InvoicePaid
+  fullName: NuvTools.Payment.Enumerations.PaymentEventType.InvoicePaid
+  type: Field
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.Enumerations
+  summary: A subscription's invoice was paid.
+  example: []
+  syntax:
+    content: InvoicePaid = 9
+    return:
+      type: NuvTools.Payment.Enumerations.PaymentEventType
+- uid: NuvTools.Payment.Enumerations.PaymentEventType.InvoicePaymentFailed
+  commentId: F:NuvTools.Payment.Enumerations.PaymentEventType.InvoicePaymentFailed
+  id: InvoicePaymentFailed
+  parent: NuvTools.Payment.Enumerations.PaymentEventType
+  langs:
+  - csharp
+  - vb
+  name: InvoicePaymentFailed
+  nameWithType: PaymentEventType.InvoicePaymentFailed
+  fullName: NuvTools.Payment.Enumerations.PaymentEventType.InvoicePaymentFailed
+  type: Field
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.Enumerations
+  summary: Paying a subscription's invoice failed; the provider may retry it.
+  example: []
+  syntax:
+    content: InvoicePaymentFailed = 10
+    return:
+      type: NuvTools.Payment.Enumerations.PaymentEventType
+- uid: NuvTools.Payment.Enumerations.PaymentEventType.InvoiceFinalized
+  commentId: F:NuvTools.Payment.Enumerations.PaymentEventType.InvoiceFinalized
+  id: InvoiceFinalized
+  parent: NuvTools.Payment.Enumerations.PaymentEventType
+  langs:
+  - csharp
+  - vb
+  name: InvoiceFinalized
+  nameWithType: PaymentEventType.InvoiceFinalized
+  fullName: NuvTools.Payment.Enumerations.PaymentEventType.InvoiceFinalized
+  type: Field
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.Enumerations
+  summary: 'An invoice was issued: it has its number now, and its charge follows.'
+  example: []
+  syntax:
+    content: InvoiceFinalized = 11
+    return:
+      type: NuvTools.Payment.Enumerations.PaymentEventType
+- uid: NuvTools.Payment.Enumerations.PaymentEventType.InvoicePaymentActionRequired
+  commentId: F:NuvTools.Payment.Enumerations.PaymentEventType.InvoicePaymentActionRequired
+  id: InvoicePaymentActionRequired
+  parent: NuvTools.Payment.Enumerations.PaymentEventType
+  langs:
+  - csharp
+  - vb
+  name: InvoicePaymentActionRequired
+  nameWithType: PaymentEventType.InvoicePaymentActionRequired
+  fullName: NuvTools.Payment.Enumerations.PaymentEventType.InvoicePaymentActionRequired
+  type: Field
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.Enumerations
+  summary: Paying an invoice needs the customer to confirm it — a card asking for its owner.
+  example: []
+  syntax:
+    content: InvoicePaymentActionRequired = 12
+    return:
+      type: NuvTools.Payment.Enumerations.PaymentEventType
+- uid: NuvTools.Payment.Enumerations.PaymentEventType.InvoiceVoided
+  commentId: F:NuvTools.Payment.Enumerations.PaymentEventType.InvoiceVoided
+  id: InvoiceVoided
+  parent: NuvTools.Payment.Enumerations.PaymentEventType
+  langs:
+  - csharp
+  - vb
+  name: InvoiceVoided
+  nameWithType: PaymentEventType.InvoiceVoided
+  fullName: NuvTools.Payment.Enumerations.PaymentEventType.InvoiceVoided
+  type: Field
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.Enumerations
+  summary: An invoice was voided; nobody owes it.
+  example: []
+  syntax:
+    content: InvoiceVoided = 13
+    return:
+      type: NuvTools.Payment.Enumerations.PaymentEventType
+- uid: NuvTools.Payment.Enumerations.PaymentEventType.InvoiceUncollectible
+  commentId: F:NuvTools.Payment.Enumerations.PaymentEventType.InvoiceUncollectible
+  id: InvoiceUncollectible
+  parent: NuvTools.Payment.Enumerations.PaymentEventType
+  langs:
+  - csharp
+  - vb
+  name: InvoiceUncollectible
+  nameWithType: PaymentEventType.InvoiceUncollectible
+  fullName: NuvTools.Payment.Enumerations.PaymentEventType.InvoiceUncollectible
+  type: Field
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.Enumerations
+  summary: The provider gave up collecting an invoice.
+  example: []
+  syntax:
+    content: InvoiceUncollectible = 14
+    return:
+      type: NuvTools.Payment.Enumerations.PaymentEventType
+- uid: NuvTools.Payment.Enumerations.PaymentEventType.CreditNoteIssued
+  commentId: F:NuvTools.Payment.Enumerations.PaymentEventType.CreditNoteIssued
+  id: CreditNoteIssued
+  parent: NuvTools.Payment.Enumerations.PaymentEventType
+  langs:
+  - csharp
+  - vb
+  name: CreditNoteIssued
+  nameWithType: PaymentEventType.CreditNoteIssued
+  fullName: NuvTools.Payment.Enumerations.PaymentEventType.CreditNoteIssued
+  type: Field
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.Enumerations
+  summary: A credit note was issued against an invoice, refunding part or all of it.
+  example: []
+  syntax:
+    content: CreditNoteIssued = 15
+    return:
+      type: NuvTools.Payment.Enumerations.PaymentEventType
+- uid: NuvTools.Payment.Enumerations.PaymentEventType.PaymentMethodRemoved
+  commentId: F:NuvTools.Payment.Enumerations.PaymentEventType.PaymentMethodRemoved
+  id: PaymentMethodRemoved
+  parent: NuvTools.Payment.Enumerations.PaymentEventType
+  langs:
+  - csharp
+  - vb
+  name: PaymentMethodRemoved
+  nameWithType: PaymentEventType.PaymentMethodRemoved
+  fullName: NuvTools.Payment.Enumerations.PaymentEventType.PaymentMethodRemoved
+  type: Field
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.Enumerations
+  summary: A saved payment method was removed from its customer.
+  example: []
+  syntax:
+    content: PaymentMethodRemoved = 16
+    return:
+      type: NuvTools.Payment.Enumerations.PaymentEventType
 references:
 - uid: NuvTools.Payment.Enumerations.PaymentEventType.Unknown
   commentId: F:NuvTools.Payment.Enumerations.PaymentEventType.Unknown
@@ -199,3 +433,9 @@ references:
   name: PaymentEventType
   nameWithType: PaymentEventType
   fullName: NuvTools.Payment.Enumerations.PaymentEventType
+- uid: NuvTools.Payment.DTOs.PaymentEventDTO.CheckoutType
+  commentId: P:NuvTools.Payment.DTOs.PaymentEventDTO.CheckoutType
+  href: NuvTools.Payment.DTOs.PaymentEventDTO.html#NuvTools_Payment_DTOs_PaymentEventDTO_CheckoutType
+  name: CheckoutType
+  nameWithType: PaymentEventDTO.CheckoutType
+  fullName: NuvTools.Payment.DTOs.PaymentEventDTO.CheckoutType

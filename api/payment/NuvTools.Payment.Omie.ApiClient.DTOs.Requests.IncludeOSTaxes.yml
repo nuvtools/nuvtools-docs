@@ -8,6 +8,7 @@ items:
   - NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.CbsRate
   - NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.CbsReductionPercentage
   - NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.CbsValue
+  - NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.CofinsBaseReductionRate
   - NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.CofinsRate
   - NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.CofinsValue
   - NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.CsllRate
@@ -20,15 +21,19 @@ items:
   - NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.FixIrrf
   - NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.FixIss
   - NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.FixPis
+  - NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.FromServiceRegistration(NuvTools.Payment.Omie.ApiClient.DTOs.Responses.ConsultServiceTaxes)
+  - NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.IbsCbsCst
   - NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.IbsMunRate
   - NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.IbsMunReductionPercentage
   - NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.IbsMunValue
   - NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.IbsUfRate
   - NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.IbsUfReductionPercentage
   - NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.IbsUfValue
+  - NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.InssBaseReductionRate
   - NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.InssRate
   - NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.InssValue
   - NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.IrrfDeductionValue
+  - NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.IrrfRate
   - NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.IrrfValue
   - NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.IssBase
   - NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.IssRate
@@ -37,6 +42,7 @@ items:
   - NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.ManualIbsMun
   - NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.ManualIbsUf
   - NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.OperationIndicator
+  - NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.PisBaseReductionRate
   - NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.PisRate
   - NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.PisValue
   - NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.TaxClassification
@@ -69,6 +75,92 @@ items:
   - System.Object.MemberwiseClone
   - System.Object.ReferenceEquals(System.Object,System.Object)
   - System.Object.ToString
+- uid: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.FromServiceRegistration(NuvTools.Payment.Omie.ApiClient.DTOs.Responses.ConsultServiceTaxes)
+  commentId: M:NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.FromServiceRegistration(NuvTools.Payment.Omie.ApiClient.DTOs.Responses.ConsultServiceTaxes)
+  id: FromServiceRegistration(NuvTools.Payment.Omie.ApiClient.DTOs.Responses.ConsultServiceTaxes)
+  parent: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes
+  langs:
+  - csharp
+  - vb
+  name: FromServiceRegistration(ConsultServiceTaxes)
+  nameWithType: IncludeOSTaxes.FromServiceRegistration(ConsultServiceTaxes)
+  fullName: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.FromServiceRegistration(NuvTools.Payment.Omie.ApiClient.DTOs.Responses.ConsultServiceTaxes)
+  type: Method
+  assemblies:
+  - NuvTools.Payment.Omie.ApiClient
+  namespace: NuvTools.Payment.Omie.ApiClient.DTOs.Requests
+  summary: >-
+    The tax block of a service order item exactly as the service registration (<code>ConsultarCadastroServico</code>)
+
+    defines it: ISS rate, PIS/COFINS/CSLL/IR/INSS retention and rates, base reductions, ISS deduction and the
+
+    Reforma Tributária fields (CST, classification, operation indicator, IBS/CBS rates and reductions).
+
+
+    <p>
+
+    The tag names differ between the two Omie types (<code>cRetPIS</code> → <code>cRetemPIS</code>, <code>nAliqIR</code> →
+
+    <code>nAliqIRRF</code>, <code>cCstIbsCbs</code> → <code>cCST</code>, <code>cIndOper</code> → <code>cIndOPer</code>, <code>nRedBasePIS</code> →
+
+    <code>nAliqRedBasePIS</code>) — that translation is why this lives in the client. Blank codes stay null, so Omie
+
+    keeps its own default instead of receiving an empty value.
+
+    </p>
+
+    <p>
+
+    The ISS retention is not here: on the OS it belongs to the item (<code>cRetemISS</code>), not to <code>impostos</code>.
+
+    The registration's PIS/COFINS apuração CST (<code>cCstPIS</code>/<code>cCstCOFINS</code>) has no counterpart on the
+
+    service order item, so it cannot be sent.
+
+    </p>
+  example: []
+  syntax:
+    content: public static IncludeOSTaxes FromServiceRegistration(ConsultServiceTaxes taxes)
+    parameters:
+    - id: taxes
+      type: NuvTools.Payment.Omie.ApiClient.DTOs.Responses.ConsultServiceTaxes
+    return:
+      type: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes
+    content.vb: Public Shared Function FromServiceRegistration(taxes As ConsultServiceTaxes) As IncludeOSTaxes
+  overload: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.FromServiceRegistration*
+- uid: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.IbsCbsCst
+  commentId: P:NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.IbsCbsCst
+  id: IbsCbsCst
+  parent: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes
+  langs:
+  - csharp
+  - vb
+  name: IbsCbsCst
+  nameWithType: IncludeOSTaxes.IbsCbsCst
+  fullName: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.IbsCbsCst
+  type: Property
+  assemblies:
+  - NuvTools.Payment.Omie.ApiClient
+  namespace: NuvTools.Payment.Omie.ApiClient.DTOs.Requests
+  syntax:
+    content: >-
+      [JsonPropertyName("cCST")]
+
+      public string? IbsCbsCst { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: >-
+      <JsonPropertyName("cCST")>
+
+      Public Property IbsCbsCst As String
+  overload: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.IbsCbsCst*
+  attributes:
+  - type: System.Text.Json.Serialization.JsonPropertyNameAttribute
+    ctor: System.Text.Json.Serialization.JsonPropertyNameAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: cCST
 - uid: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.TaxClassification
   commentId: P:NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.TaxClassification
   id: TaxClassification
@@ -762,6 +854,138 @@ items:
     arguments:
     - type: System.String
       value: nAliqINSS
+- uid: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.IrrfRate
+  commentId: P:NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.IrrfRate
+  id: IrrfRate
+  parent: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes
+  langs:
+  - csharp
+  - vb
+  name: IrrfRate
+  nameWithType: IncludeOSTaxes.IrrfRate
+  fullName: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.IrrfRate
+  type: Property
+  assemblies:
+  - NuvTools.Payment.Omie.ApiClient
+  namespace: NuvTools.Payment.Omie.ApiClient.DTOs.Requests
+  syntax:
+    content: >-
+      [JsonPropertyName("nAliqIRRF")]
+
+      public decimal? IrrfRate { get; set; }
+    parameters: []
+    return:
+      type: System.Nullable{System.Decimal}
+    content.vb: >-
+      <JsonPropertyName("nAliqIRRF")>
+
+      Public Property IrrfRate As Decimal?
+  overload: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.IrrfRate*
+  attributes:
+  - type: System.Text.Json.Serialization.JsonPropertyNameAttribute
+    ctor: System.Text.Json.Serialization.JsonPropertyNameAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: nAliqIRRF
+- uid: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.CofinsBaseReductionRate
+  commentId: P:NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.CofinsBaseReductionRate
+  id: CofinsBaseReductionRate
+  parent: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes
+  langs:
+  - csharp
+  - vb
+  name: CofinsBaseReductionRate
+  nameWithType: IncludeOSTaxes.CofinsBaseReductionRate
+  fullName: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.CofinsBaseReductionRate
+  type: Property
+  assemblies:
+  - NuvTools.Payment.Omie.ApiClient
+  namespace: NuvTools.Payment.Omie.ApiClient.DTOs.Requests
+  syntax:
+    content: >-
+      [JsonPropertyName("nAliqRedBaseCOFINS")]
+
+      public decimal? CofinsBaseReductionRate { get; set; }
+    parameters: []
+    return:
+      type: System.Nullable{System.Decimal}
+    content.vb: >-
+      <JsonPropertyName("nAliqRedBaseCOFINS")>
+
+      Public Property CofinsBaseReductionRate As Decimal?
+  overload: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.CofinsBaseReductionRate*
+  attributes:
+  - type: System.Text.Json.Serialization.JsonPropertyNameAttribute
+    ctor: System.Text.Json.Serialization.JsonPropertyNameAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: nAliqRedBaseCOFINS
+- uid: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.InssBaseReductionRate
+  commentId: P:NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.InssBaseReductionRate
+  id: InssBaseReductionRate
+  parent: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes
+  langs:
+  - csharp
+  - vb
+  name: InssBaseReductionRate
+  nameWithType: IncludeOSTaxes.InssBaseReductionRate
+  fullName: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.InssBaseReductionRate
+  type: Property
+  assemblies:
+  - NuvTools.Payment.Omie.ApiClient
+  namespace: NuvTools.Payment.Omie.ApiClient.DTOs.Requests
+  syntax:
+    content: >-
+      [JsonPropertyName("nAliqRedBaseINSS")]
+
+      public decimal? InssBaseReductionRate { get; set; }
+    parameters: []
+    return:
+      type: System.Nullable{System.Decimal}
+    content.vb: >-
+      <JsonPropertyName("nAliqRedBaseINSS")>
+
+      Public Property InssBaseReductionRate As Decimal?
+  overload: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.InssBaseReductionRate*
+  attributes:
+  - type: System.Text.Json.Serialization.JsonPropertyNameAttribute
+    ctor: System.Text.Json.Serialization.JsonPropertyNameAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: nAliqRedBaseINSS
+- uid: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.PisBaseReductionRate
+  commentId: P:NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.PisBaseReductionRate
+  id: PisBaseReductionRate
+  parent: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes
+  langs:
+  - csharp
+  - vb
+  name: PisBaseReductionRate
+  nameWithType: IncludeOSTaxes.PisBaseReductionRate
+  fullName: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.PisBaseReductionRate
+  type: Property
+  assemblies:
+  - NuvTools.Payment.Omie.ApiClient
+  namespace: NuvTools.Payment.Omie.ApiClient.DTOs.Requests
+  syntax:
+    content: >-
+      [JsonPropertyName("nAliqRedBasePIS")]
+
+      public decimal? PisBaseReductionRate { get; set; }
+    parameters: []
+    return:
+      type: System.Nullable{System.Decimal}
+    content.vb: >-
+      <JsonPropertyName("nAliqRedBasePIS")>
+
+      Public Property PisBaseReductionRate As Decimal?
+  overload: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.PisBaseReductionRate*
+  attributes:
+  - type: System.Text.Json.Serialization.JsonPropertyNameAttribute
+    ctor: System.Text.Json.Serialization.JsonPropertyNameAttribute.#ctor(System.String)
+    arguments:
+    - type: System.String
+      value: nAliqRedBasePIS
 - uid: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.IssRate
   commentId: P:NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.IssRate
   id: IssRate
@@ -1701,12 +1925,73 @@ references:
   name: System
   nameWithType: System
   fullName: System
-- uid: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.TaxClassification*
-  commentId: Overload:NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.TaxClassification
-  href: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.html#NuvTools_Payment_Omie_ApiClient_DTOs_Requests_IncludeOSTaxes_TaxClassification
-  name: TaxClassification
-  nameWithType: IncludeOSTaxes.TaxClassification
-  fullName: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.TaxClassification
+- uid: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.FromServiceRegistration*
+  commentId: Overload:NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.FromServiceRegistration
+  href: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.html#NuvTools_Payment_Omie_ApiClient_DTOs_Requests_IncludeOSTaxes_FromServiceRegistration_NuvTools_Payment_Omie_ApiClient_DTOs_Responses_ConsultServiceTaxes_
+  name: FromServiceRegistration
+  nameWithType: IncludeOSTaxes.FromServiceRegistration
+  fullName: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.FromServiceRegistration
+- uid: NuvTools.Payment.Omie.ApiClient.DTOs.Responses.ConsultServiceTaxes
+  commentId: T:NuvTools.Payment.Omie.ApiClient.DTOs.Responses.ConsultServiceTaxes
+  parent: NuvTools.Payment.Omie.ApiClient.DTOs.Responses
+  href: NuvTools.Payment.Omie.ApiClient.DTOs.Responses.ConsultServiceTaxes.html
+  name: ConsultServiceTaxes
+  nameWithType: ConsultServiceTaxes
+  fullName: NuvTools.Payment.Omie.ApiClient.DTOs.Responses.ConsultServiceTaxes
+- uid: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes
+  commentId: T:NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes
+  parent: NuvTools.Payment.Omie.ApiClient.DTOs.Requests
+  href: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.html
+  name: IncludeOSTaxes
+  nameWithType: IncludeOSTaxes
+  fullName: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes
+- uid: NuvTools.Payment.Omie.ApiClient.DTOs.Responses
+  commentId: N:NuvTools.Payment.Omie.ApiClient.DTOs.Responses
+  name: NuvTools.Payment.Omie.ApiClient.DTOs.Responses
+  nameWithType: NuvTools.Payment.Omie.ApiClient.DTOs.Responses
+  fullName: NuvTools.Payment.Omie.ApiClient.DTOs.Responses
+  spec.csharp:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Payment
+    name: Payment
+  - name: .
+  - uid: NuvTools.Payment.Omie
+    name: Omie
+  - name: .
+  - uid: NuvTools.Payment.Omie.ApiClient
+    name: ApiClient
+  - name: .
+  - uid: NuvTools.Payment.Omie.ApiClient.DTOs
+    name: DTOs
+  - name: .
+  - uid: NuvTools.Payment.Omie.ApiClient.DTOs.Responses
+    name: Responses
+  spec.vb:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Payment
+    name: Payment
+  - name: .
+  - uid: NuvTools.Payment.Omie
+    name: Omie
+  - name: .
+  - uid: NuvTools.Payment.Omie.ApiClient
+    name: ApiClient
+  - name: .
+  - uid: NuvTools.Payment.Omie.ApiClient.DTOs
+    name: DTOs
+  - name: .
+  - uid: NuvTools.Payment.Omie.ApiClient.DTOs.Responses
+    name: Responses
+- uid: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.IbsCbsCst*
+  commentId: Overload:NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.IbsCbsCst
+  href: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.html#NuvTools_Payment_Omie_ApiClient_DTOs_Requests_IncludeOSTaxes_IbsCbsCst
+  name: IbsCbsCst
+  nameWithType: IncludeOSTaxes.IbsCbsCst
+  fullName: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.IbsCbsCst
 - uid: System.String
   commentId: T:System.String
   parent: System
@@ -1718,6 +2003,12 @@ references:
   nameWithType.vb: String
   fullName.vb: String
   name.vb: String
+- uid: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.TaxClassification*
+  commentId: Overload:NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.TaxClassification
+  href: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.html#NuvTools_Payment_Omie_ApiClient_DTOs_Requests_IncludeOSTaxes_TaxClassification
+  name: TaxClassification
+  nameWithType: IncludeOSTaxes.TaxClassification
+  fullName: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.TaxClassification
 - uid: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.FixCofins*
   commentId: Overload:NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.FixCofins
   href: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.html#NuvTools_Payment_Omie_ApiClient_DTOs_Requests_IncludeOSTaxes_FixCofins
@@ -1912,6 +2203,30 @@ references:
   name: InssRate
   nameWithType: IncludeOSTaxes.InssRate
   fullName: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.InssRate
+- uid: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.IrrfRate*
+  commentId: Overload:NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.IrrfRate
+  href: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.html#NuvTools_Payment_Omie_ApiClient_DTOs_Requests_IncludeOSTaxes_IrrfRate
+  name: IrrfRate
+  nameWithType: IncludeOSTaxes.IrrfRate
+  fullName: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.IrrfRate
+- uid: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.CofinsBaseReductionRate*
+  commentId: Overload:NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.CofinsBaseReductionRate
+  href: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.html#NuvTools_Payment_Omie_ApiClient_DTOs_Requests_IncludeOSTaxes_CofinsBaseReductionRate
+  name: CofinsBaseReductionRate
+  nameWithType: IncludeOSTaxes.CofinsBaseReductionRate
+  fullName: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.CofinsBaseReductionRate
+- uid: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.InssBaseReductionRate*
+  commentId: Overload:NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.InssBaseReductionRate
+  href: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.html#NuvTools_Payment_Omie_ApiClient_DTOs_Requests_IncludeOSTaxes_InssBaseReductionRate
+  name: InssBaseReductionRate
+  nameWithType: IncludeOSTaxes.InssBaseReductionRate
+  fullName: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.InssBaseReductionRate
+- uid: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.PisBaseReductionRate*
+  commentId: Overload:NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.PisBaseReductionRate
+  href: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.html#NuvTools_Payment_Omie_ApiClient_DTOs_Requests_IncludeOSTaxes_PisBaseReductionRate
+  name: PisBaseReductionRate
+  nameWithType: IncludeOSTaxes.PisBaseReductionRate
+  fullName: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.PisBaseReductionRate
 - uid: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.IssRate*
   commentId: Overload:NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.IssRate
   href: NuvTools.Payment.Omie.ApiClient.DTOs.Requests.IncludeOSTaxes.html#NuvTools_Payment_Omie_ApiClient_DTOs_Requests_IncludeOSTaxes_IssRate

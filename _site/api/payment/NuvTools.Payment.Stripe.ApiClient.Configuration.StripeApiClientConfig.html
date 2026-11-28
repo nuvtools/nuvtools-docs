@@ -267,6 +267,93 @@ already holds something.</p>
 
 
 
+  <a id="NuvTools_Payment_Stripe_ApiClient_Configuration_StripeApiClientConfig_ConnectDashboardType_" data-uid="NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.ConnectDashboardType*"></a>
+
+  <h3 id="NuvTools_Payment_Stripe_ApiClient_Configuration_StripeApiClientConfig_ConnectDashboardType" data-uid="NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.ConnectDashboardType">
+  ConnectDashboardType
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The Stripe Dashboard a connected account gets: <code>express</code>, <code>full</code> or <code>none</code>. Blank
+creates the account by <a class="xref" href="NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.html#NuvTools_Payment_Stripe_ApiClient_Configuration_StripeApiClientConfig_ConnectAccountType">ConnectAccountType</a> instead, the older way.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string ConnectDashboardType { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="NuvTools_Payment_Stripe_ApiClient_Configuration_StripeApiClientConfig_ConnectDashboardType_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>
+Set, it creates the account with controller properties rather than a type. <code>none</code> means the
+payee never signs in to Stripe — the embedded onboarding asks for no Stripe authentication —
+and sees their payouts only in the application; the platform then pays Stripe's fees and
+answers for the account's losses, which Stripe requires of an account without a dashboard.
+Who collects the requirements is <a class="xref" href="NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.html#NuvTools_Payment_Stripe_ApiClient_Configuration_StripeApiClientConfig_ConnectRequirementCollection">ConnectRequirementCollection</a>.
+</p>
+<p>
+Permanent per account: Stripe cannot change a connected account's dashboard afterwards.
+</p>
+</div>
+
+
+
+
+  <a id="NuvTools_Payment_Stripe_ApiClient_Configuration_StripeApiClientConfig_ConnectRequirementCollection_" data-uid="NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.ConnectRequirementCollection*"></a>
+
+  <h3 id="NuvTools_Payment_Stripe_ApiClient_Configuration_StripeApiClientConfig_ConnectRequirementCollection" data-uid="NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.ConnectRequirementCollection">
+  ConnectRequirementCollection
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Who keeps a connected account's information up to date when Stripe's requirements change:
+<code>stripe</code> (the default) or <code>application</code>. Read only when
+<a class="xref" href="NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.html#NuvTools_Payment_Stripe_ApiClient_Configuration_StripeApiClientConfig_ConnectDashboardType">ConnectDashboardType</a> is set.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string ConnectRequirementCollection { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+  <h4 class="section" id="NuvTools_Payment_Stripe_ApiClient_Configuration_StripeApiClientConfig_ConnectRequirementCollection_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>
+With <code>stripe</code>, Stripe's embedded components ask the payee to sign in to Stripe before they
+write the account's legal details. With <code>application</code> — allowed only without a Stripe
+Dashboard — the onboarding session turns that sign-in off, and the application answers for
+bringing the payee back to the onboarding whenever Stripe asks for more.
+</p>
+</div>
+
+
+
+
   <a id="NuvTools_Payment_Stripe_ApiClient_Configuration_StripeApiClientConfig_ConnectWebhookSecret_" data-uid="NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.ConnectWebhookSecret*"></a>
 
   <h3 id="NuvTools_Payment_Stripe_ApiClient_Configuration_StripeApiClientConfig_ConnectWebhookSecret" data-uid="NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.ConnectWebhookSecret">

@@ -7,6 +7,8 @@ items:
   children:
   - NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.ConnectAccountType
   - NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.ConnectCapabilities
+  - NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.ConnectDashboardType
+  - NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.ConnectRequirementCollection
   - NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.ConnectWebhookSecret
   - NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.MaxNetworkRetries
   - NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.PaymentMethodTypes
@@ -166,6 +168,92 @@ items:
       type: System.String
     content.vb: Public Property ConnectAccountType As String
   overload: NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.ConnectAccountType*
+- uid: NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.ConnectDashboardType
+  commentId: P:NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.ConnectDashboardType
+  id: ConnectDashboardType
+  parent: NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig
+  langs:
+  - csharp
+  - vb
+  name: ConnectDashboardType
+  nameWithType: StripeApiClientConfig.ConnectDashboardType
+  fullName: NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.ConnectDashboardType
+  type: Property
+  assemblies:
+  - NuvTools.Payment.Stripe.ApiClient
+  namespace: NuvTools.Payment.Stripe.ApiClient.Configuration
+  summary: >-
+    The Stripe Dashboard a connected account gets: <code>express</code>, <code>full</code> or <code>none</code>. Blank
+
+    creates the account by <xref href="NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.ConnectAccountType" data-throw-if-not-resolved="false"></xref> instead, the older way.
+  remarks: >-
+    <p>
+
+    Set, it creates the account with controller properties rather than a type. <code>none</code> means the
+
+    payee never signs in to Stripe — the embedded onboarding asks for no Stripe authentication —
+
+    and sees their payouts only in the application; the platform then pays Stripe's fees and
+
+    answers for the account's losses, which Stripe requires of an account without a dashboard.
+
+    Who collects the requirements is <xref href="NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.ConnectRequirementCollection" data-throw-if-not-resolved="false"></xref>.
+
+    </p>
+
+    <p>
+
+    Permanent per account: Stripe cannot change a connected account's dashboard afterwards.
+
+    </p>
+  example: []
+  syntax:
+    content: public string ConnectDashboardType { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property ConnectDashboardType As String
+  overload: NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.ConnectDashboardType*
+- uid: NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.ConnectRequirementCollection
+  commentId: P:NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.ConnectRequirementCollection
+  id: ConnectRequirementCollection
+  parent: NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig
+  langs:
+  - csharp
+  - vb
+  name: ConnectRequirementCollection
+  nameWithType: StripeApiClientConfig.ConnectRequirementCollection
+  fullName: NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.ConnectRequirementCollection
+  type: Property
+  assemblies:
+  - NuvTools.Payment.Stripe.ApiClient
+  namespace: NuvTools.Payment.Stripe.ApiClient.Configuration
+  summary: >-
+    Who keeps a connected account's information up to date when Stripe's requirements change:
+
+    <code>stripe</code> (the default) or <code>application</code>. Read only when
+
+    <xref href="NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.ConnectDashboardType" data-throw-if-not-resolved="false"></xref> is set.
+  remarks: >-
+    <p>
+
+    With <code>stripe</code>, Stripe's embedded components ask the payee to sign in to Stripe before they
+
+    write the account's legal details. With <code>application</code> — allowed only without a Stripe
+
+    Dashboard — the onboarding session turns that sign-in off, and the application answers for
+
+    bringing the payee back to the onboarding whenever Stripe asks for more.
+
+    </p>
+  example: []
+  syntax:
+    content: public string ConnectRequirementCollection { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property ConnectRequirementCollection As String
+  overload: NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.ConnectRequirementCollection*
 - uid: NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.ConnectCapabilities
   commentId: P:NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.ConnectCapabilities
   id: ConnectCapabilities
@@ -599,6 +687,36 @@ references:
   name: ConnectAccountType
   nameWithType: StripeApiClientConfig.ConnectAccountType
   fullName: NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.ConnectAccountType
+- uid: NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.ConnectAccountType
+  commentId: P:NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.ConnectAccountType
+  href: NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.html#NuvTools_Payment_Stripe_ApiClient_Configuration_StripeApiClientConfig_ConnectAccountType
+  name: ConnectAccountType
+  nameWithType: StripeApiClientConfig.ConnectAccountType
+  fullName: NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.ConnectAccountType
+- uid: NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.ConnectRequirementCollection
+  commentId: P:NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.ConnectRequirementCollection
+  href: NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.html#NuvTools_Payment_Stripe_ApiClient_Configuration_StripeApiClientConfig_ConnectRequirementCollection
+  name: ConnectRequirementCollection
+  nameWithType: StripeApiClientConfig.ConnectRequirementCollection
+  fullName: NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.ConnectRequirementCollection
+- uid: NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.ConnectDashboardType*
+  commentId: Overload:NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.ConnectDashboardType
+  href: NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.html#NuvTools_Payment_Stripe_ApiClient_Configuration_StripeApiClientConfig_ConnectDashboardType
+  name: ConnectDashboardType
+  nameWithType: StripeApiClientConfig.ConnectDashboardType
+  fullName: NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.ConnectDashboardType
+- uid: NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.ConnectDashboardType
+  commentId: P:NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.ConnectDashboardType
+  href: NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.html#NuvTools_Payment_Stripe_ApiClient_Configuration_StripeApiClientConfig_ConnectDashboardType
+  name: ConnectDashboardType
+  nameWithType: StripeApiClientConfig.ConnectDashboardType
+  fullName: NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.ConnectDashboardType
+- uid: NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.ConnectRequirementCollection*
+  commentId: Overload:NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.ConnectRequirementCollection
+  href: NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.html#NuvTools_Payment_Stripe_ApiClient_Configuration_StripeApiClientConfig_ConnectRequirementCollection
+  name: ConnectRequirementCollection
+  nameWithType: StripeApiClientConfig.ConnectRequirementCollection
+  fullName: NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.ConnectRequirementCollection
 - uid: NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.ConnectCapabilities*
   commentId: Overload:NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.ConnectCapabilities
   href: NuvTools.Payment.Stripe.ApiClient.Configuration.StripeApiClientConfig.html#NuvTools_Payment_Stripe_ApiClient_Configuration_StripeApiClientConfig_ConnectCapabilities

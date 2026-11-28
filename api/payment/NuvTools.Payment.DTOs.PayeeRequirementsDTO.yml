@@ -1,0 +1,805 @@
+### YamlMime:ManagedReference
+items:
+- uid: NuvTools.Payment.DTOs.PayeeRequirementsDTO
+  commentId: T:NuvTools.Payment.DTOs.PayeeRequirementsDTO
+  id: PayeeRequirementsDTO
+  parent: NuvTools.Payment.DTOs
+  children:
+  - NuvTools.Payment.DTOs.PayeeRequirementsDTO.#ctor(System.Collections.Generic.IReadOnlyList{System.String},System.Collections.Generic.IReadOnlyList{System.String},System.Collections.Generic.IReadOnlyList{System.String},System.Collections.Generic.IReadOnlyList{System.String},System.Collections.Generic.IReadOnlyList{NuvTools.Payment.DTOs.PayeeRequirementErrorDTO},System.Nullable{System.DateTimeOffset})
+  - NuvTools.Payment.DTOs.PayeeRequirementsDTO.CurrentDeadline
+  - NuvTools.Payment.DTOs.PayeeRequirementsDTO.CurrentlyDue
+  - NuvTools.Payment.DTOs.PayeeRequirementsDTO.Errors
+  - NuvTools.Payment.DTOs.PayeeRequirementsDTO.EventuallyDue
+  - NuvTools.Payment.DTOs.PayeeRequirementsDTO.PastDue
+  - NuvTools.Payment.DTOs.PayeeRequirementsDTO.PendingVerification
+  langs:
+  - csharp
+  - vb
+  name: PayeeRequirementsDTO
+  nameWithType: PayeeRequirementsDTO
+  fullName: NuvTools.Payment.DTOs.PayeeRequirementsDTO
+  type: Class
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs
+  summary: What the provider still needs from a payee before it pays them, by the provider's own field names.
+  remarks: >-
+    <p>
+
+    The names are the provider's — <code>individual.address.city</code>, <code>external_account</code>,
+
+    <code>person_123.verification.proof_of_liveness</code> — so an application that builds its own form maps
+
+    them to its fields, and one it does not recognise is a reason to send the payee to the provider's
+
+    own onboarding rather than to guess.
+
+    </p>
+
+    <p>
+
+    None of these carry a value: they say which field is missing, never what it holds.
+
+    </p>
+  example: []
+  syntax:
+    content: 'public record PayeeRequirementsDTO : IEquatable<PayeeRequirementsDTO>'
+    content.vb: Public Class PayeeRequirementsDTO Implements IEquatable(Of PayeeRequirementsDTO)
+  inheritance:
+  - System.Object
+  implements:
+  - System.IEquatable{NuvTools.Payment.DTOs.PayeeRequirementsDTO}
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: NuvTools.Payment.DTOs.PayeeRequirementsDTO.#ctor(System.Collections.Generic.IReadOnlyList{System.String},System.Collections.Generic.IReadOnlyList{System.String},System.Collections.Generic.IReadOnlyList{System.String},System.Collections.Generic.IReadOnlyList{System.String},System.Collections.Generic.IReadOnlyList{NuvTools.Payment.DTOs.PayeeRequirementErrorDTO},System.Nullable{System.DateTimeOffset})
+  commentId: M:NuvTools.Payment.DTOs.PayeeRequirementsDTO.#ctor(System.Collections.Generic.IReadOnlyList{System.String},System.Collections.Generic.IReadOnlyList{System.String},System.Collections.Generic.IReadOnlyList{System.String},System.Collections.Generic.IReadOnlyList{System.String},System.Collections.Generic.IReadOnlyList{NuvTools.Payment.DTOs.PayeeRequirementErrorDTO},System.Nullable{System.DateTimeOffset})
+  id: '#ctor(System.Collections.Generic.IReadOnlyList{System.String},System.Collections.Generic.IReadOnlyList{System.String},System.Collections.Generic.IReadOnlyList{System.String},System.Collections.Generic.IReadOnlyList{System.String},System.Collections.Generic.IReadOnlyList{NuvTools.Payment.DTOs.PayeeRequirementErrorDTO},System.Nullable{System.DateTimeOffset})'
+  parent: NuvTools.Payment.DTOs.PayeeRequirementsDTO
+  langs:
+  - csharp
+  - vb
+  name: PayeeRequirementsDTO(IReadOnlyList<string>, IReadOnlyList<string>, IReadOnlyList<string>, IReadOnlyList<string>, IReadOnlyList<PayeeRequirementErrorDTO>, DateTimeOffset?)
+  nameWithType: PayeeRequirementsDTO.PayeeRequirementsDTO(IReadOnlyList<string>, IReadOnlyList<string>, IReadOnlyList<string>, IReadOnlyList<string>, IReadOnlyList<PayeeRequirementErrorDTO>, DateTimeOffset?)
+  fullName: NuvTools.Payment.DTOs.PayeeRequirementsDTO.PayeeRequirementsDTO(System.Collections.Generic.IReadOnlyList<string>, System.Collections.Generic.IReadOnlyList<string>, System.Collections.Generic.IReadOnlyList<string>, System.Collections.Generic.IReadOnlyList<string>, System.Collections.Generic.IReadOnlyList<NuvTools.Payment.DTOs.PayeeRequirementErrorDTO>, System.DateTimeOffset?)
+  type: Constructor
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs
+  summary: What the provider still needs from a payee before it pays them, by the provider's own field names.
+  remarks: >-
+    <p>
+
+    The names are the provider's — <code>individual.address.city</code>, <code>external_account</code>,
+
+    <code>person_123.verification.proof_of_liveness</code> — so an application that builds its own form maps
+
+    them to its fields, and one it does not recognise is a reason to send the payee to the provider's
+
+    own onboarding rather than to guess.
+
+    </p>
+
+    <p>
+
+    None of these carry a value: they say which field is missing, never what it holds.
+
+    </p>
+  example: []
+  syntax:
+    content: public PayeeRequirementsDTO(IReadOnlyList<string> CurrentlyDue, IReadOnlyList<string> EventuallyDue, IReadOnlyList<string> PastDue, IReadOnlyList<string> PendingVerification, IReadOnlyList<PayeeRequirementErrorDTO> Errors, DateTimeOffset? CurrentDeadline)
+    parameters:
+    - id: CurrentlyDue
+      type: System.Collections.Generic.IReadOnlyList{System.String}
+      description: Needed now; left unanswered past the deadline, the account is restricted.
+    - id: EventuallyDue
+      type: System.Collections.Generic.IReadOnlyList{System.String}
+      description: Needed at some point, the currently due included.
+    - id: PastDue
+      type: System.Collections.Generic.IReadOnlyList{System.String}
+      description: 'Already late: the account is restricted until they are answered.'
+    - id: PendingVerification
+      type: System.Collections.Generic.IReadOnlyList{System.String}
+      description: Answered and being checked; nothing to do but wait.
+    - id: Errors
+      type: System.Collections.Generic.IReadOnlyList{NuvTools.Payment.DTOs.PayeeRequirementErrorDTO}
+      description: Answers the provider refused, and why.
+    - id: CurrentDeadline
+      type: System.Nullable{System.DateTimeOffset}
+      description: When the currently due fields become past due, when the provider set a date.
+    content.vb: Public Sub New(CurrentlyDue As IReadOnlyList(Of String), EventuallyDue As IReadOnlyList(Of String), PastDue As IReadOnlyList(Of String), PendingVerification As IReadOnlyList(Of String), Errors As IReadOnlyList(Of PayeeRequirementErrorDTO), CurrentDeadline As DateTimeOffset?)
+  overload: NuvTools.Payment.DTOs.PayeeRequirementsDTO.#ctor*
+  nameWithType.vb: PayeeRequirementsDTO.New(IReadOnlyList(Of String), IReadOnlyList(Of String), IReadOnlyList(Of String), IReadOnlyList(Of String), IReadOnlyList(Of PayeeRequirementErrorDTO), DateTimeOffset?)
+  fullName.vb: NuvTools.Payment.DTOs.PayeeRequirementsDTO.New(System.Collections.Generic.IReadOnlyList(Of String), System.Collections.Generic.IReadOnlyList(Of String), System.Collections.Generic.IReadOnlyList(Of String), System.Collections.Generic.IReadOnlyList(Of String), System.Collections.Generic.IReadOnlyList(Of NuvTools.Payment.DTOs.PayeeRequirementErrorDTO), System.DateTimeOffset?)
+  name.vb: New(IReadOnlyList(Of String), IReadOnlyList(Of String), IReadOnlyList(Of String), IReadOnlyList(Of String), IReadOnlyList(Of PayeeRequirementErrorDTO), DateTimeOffset?)
+- uid: NuvTools.Payment.DTOs.PayeeRequirementsDTO.CurrentlyDue
+  commentId: P:NuvTools.Payment.DTOs.PayeeRequirementsDTO.CurrentlyDue
+  id: CurrentlyDue
+  parent: NuvTools.Payment.DTOs.PayeeRequirementsDTO
+  langs:
+  - csharp
+  - vb
+  name: CurrentlyDue
+  nameWithType: PayeeRequirementsDTO.CurrentlyDue
+  fullName: NuvTools.Payment.DTOs.PayeeRequirementsDTO.CurrentlyDue
+  type: Property
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs
+  summary: Needed now; left unanswered past the deadline, the account is restricted.
+  example: []
+  syntax:
+    content: public IReadOnlyList<string> CurrentlyDue { get; init; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IReadOnlyList{System.String}
+    content.vb: Public Property CurrentlyDue As IReadOnlyList(Of String)
+  overload: NuvTools.Payment.DTOs.PayeeRequirementsDTO.CurrentlyDue*
+- uid: NuvTools.Payment.DTOs.PayeeRequirementsDTO.EventuallyDue
+  commentId: P:NuvTools.Payment.DTOs.PayeeRequirementsDTO.EventuallyDue
+  id: EventuallyDue
+  parent: NuvTools.Payment.DTOs.PayeeRequirementsDTO
+  langs:
+  - csharp
+  - vb
+  name: EventuallyDue
+  nameWithType: PayeeRequirementsDTO.EventuallyDue
+  fullName: NuvTools.Payment.DTOs.PayeeRequirementsDTO.EventuallyDue
+  type: Property
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs
+  summary: Needed at some point, the currently due included.
+  example: []
+  syntax:
+    content: public IReadOnlyList<string> EventuallyDue { get; init; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IReadOnlyList{System.String}
+    content.vb: Public Property EventuallyDue As IReadOnlyList(Of String)
+  overload: NuvTools.Payment.DTOs.PayeeRequirementsDTO.EventuallyDue*
+- uid: NuvTools.Payment.DTOs.PayeeRequirementsDTO.PastDue
+  commentId: P:NuvTools.Payment.DTOs.PayeeRequirementsDTO.PastDue
+  id: PastDue
+  parent: NuvTools.Payment.DTOs.PayeeRequirementsDTO
+  langs:
+  - csharp
+  - vb
+  name: PastDue
+  nameWithType: PayeeRequirementsDTO.PastDue
+  fullName: NuvTools.Payment.DTOs.PayeeRequirementsDTO.PastDue
+  type: Property
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs
+  summary: 'Already late: the account is restricted until they are answered.'
+  example: []
+  syntax:
+    content: public IReadOnlyList<string> PastDue { get; init; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IReadOnlyList{System.String}
+    content.vb: Public Property PastDue As IReadOnlyList(Of String)
+  overload: NuvTools.Payment.DTOs.PayeeRequirementsDTO.PastDue*
+- uid: NuvTools.Payment.DTOs.PayeeRequirementsDTO.PendingVerification
+  commentId: P:NuvTools.Payment.DTOs.PayeeRequirementsDTO.PendingVerification
+  id: PendingVerification
+  parent: NuvTools.Payment.DTOs.PayeeRequirementsDTO
+  langs:
+  - csharp
+  - vb
+  name: PendingVerification
+  nameWithType: PayeeRequirementsDTO.PendingVerification
+  fullName: NuvTools.Payment.DTOs.PayeeRequirementsDTO.PendingVerification
+  type: Property
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs
+  summary: Answered and being checked; nothing to do but wait.
+  example: []
+  syntax:
+    content: public IReadOnlyList<string> PendingVerification { get; init; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IReadOnlyList{System.String}
+    content.vb: Public Property PendingVerification As IReadOnlyList(Of String)
+  overload: NuvTools.Payment.DTOs.PayeeRequirementsDTO.PendingVerification*
+- uid: NuvTools.Payment.DTOs.PayeeRequirementsDTO.Errors
+  commentId: P:NuvTools.Payment.DTOs.PayeeRequirementsDTO.Errors
+  id: Errors
+  parent: NuvTools.Payment.DTOs.PayeeRequirementsDTO
+  langs:
+  - csharp
+  - vb
+  name: Errors
+  nameWithType: PayeeRequirementsDTO.Errors
+  fullName: NuvTools.Payment.DTOs.PayeeRequirementsDTO.Errors
+  type: Property
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs
+  summary: Answers the provider refused, and why.
+  example: []
+  syntax:
+    content: public IReadOnlyList<PayeeRequirementErrorDTO> Errors { get; init; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IReadOnlyList{NuvTools.Payment.DTOs.PayeeRequirementErrorDTO}
+    content.vb: Public Property Errors As IReadOnlyList(Of PayeeRequirementErrorDTO)
+  overload: NuvTools.Payment.DTOs.PayeeRequirementsDTO.Errors*
+- uid: NuvTools.Payment.DTOs.PayeeRequirementsDTO.CurrentDeadline
+  commentId: P:NuvTools.Payment.DTOs.PayeeRequirementsDTO.CurrentDeadline
+  id: CurrentDeadline
+  parent: NuvTools.Payment.DTOs.PayeeRequirementsDTO
+  langs:
+  - csharp
+  - vb
+  name: CurrentDeadline
+  nameWithType: PayeeRequirementsDTO.CurrentDeadline
+  fullName: NuvTools.Payment.DTOs.PayeeRequirementsDTO.CurrentDeadline
+  type: Property
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs
+  summary: When the currently due fields become past due, when the provider set a date.
+  example: []
+  syntax:
+    content: public DateTimeOffset? CurrentDeadline { get; init; }
+    parameters: []
+    return:
+      type: System.Nullable{System.DateTimeOffset}
+    content.vb: Public Property CurrentDeadline As DateTimeOffset?
+  overload: NuvTools.Payment.DTOs.PayeeRequirementsDTO.CurrentDeadline*
+references:
+- uid: NuvTools.Payment.DTOs
+  commentId: N:NuvTools.Payment.DTOs
+  name: NuvTools.Payment.DTOs
+  nameWithType: NuvTools.Payment.DTOs
+  fullName: NuvTools.Payment.DTOs
+  spec.csharp:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Payment
+    name: Payment
+  - name: .
+  - uid: NuvTools.Payment.DTOs
+    name: DTOs
+  spec.vb:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Payment
+    name: Payment
+  - name: .
+  - uid: NuvTools.Payment.DTOs
+    name: DTOs
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.IEquatable{NuvTools.Payment.DTOs.PayeeRequirementsDTO}
+  commentId: T:System.IEquatable{NuvTools.Payment.DTOs.PayeeRequirementsDTO}
+  parent: System
+  definition: System.IEquatable`1
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<PayeeRequirementsDTO>
+  nameWithType: IEquatable<PayeeRequirementsDTO>
+  fullName: System.IEquatable<NuvTools.Payment.DTOs.PayeeRequirementsDTO>
+  nameWithType.vb: IEquatable(Of PayeeRequirementsDTO)
+  fullName.vb: System.IEquatable(Of NuvTools.Payment.DTOs.PayeeRequirementsDTO)
+  name.vb: IEquatable(Of PayeeRequirementsDTO)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - uid: NuvTools.Payment.DTOs.PayeeRequirementsDTO
+    name: PayeeRequirementsDTO
+    href: NuvTools.Payment.DTOs.PayeeRequirementsDTO.html
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: NuvTools.Payment.DTOs.PayeeRequirementsDTO
+    name: PayeeRequirementsDTO
+    href: NuvTools.Payment.DTOs.PayeeRequirementsDTO.html
+  - name: )
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.IEquatable`1
+  commentId: T:System.IEquatable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<T>
+  nameWithType: IEquatable<T>
+  fullName: System.IEquatable<T>
+  nameWithType.vb: IEquatable(Of T)
+  fullName.vb: System.IEquatable(Of T)
+  name.vb: IEquatable(Of T)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: NuvTools.Payment.DTOs.PayeeRequirementsDTO.#ctor*
+  commentId: Overload:NuvTools.Payment.DTOs.PayeeRequirementsDTO.#ctor
+  href: NuvTools.Payment.DTOs.PayeeRequirementsDTO.html#NuvTools_Payment_DTOs_PayeeRequirementsDTO__ctor_System_Collections_Generic_IReadOnlyList_System_String__System_Collections_Generic_IReadOnlyList_System_String__System_Collections_Generic_IReadOnlyList_System_String__System_Collections_Generic_IReadOnlyList_System_String__System_Collections_Generic_IReadOnlyList_NuvTools_Payment_DTOs_PayeeRequirementErrorDTO__System_Nullable_System_DateTimeOffset__
+  name: PayeeRequirementsDTO
+  nameWithType: PayeeRequirementsDTO.PayeeRequirementsDTO
+  fullName: NuvTools.Payment.DTOs.PayeeRequirementsDTO.PayeeRequirementsDTO
+  nameWithType.vb: PayeeRequirementsDTO.New
+  fullName.vb: NuvTools.Payment.DTOs.PayeeRequirementsDTO.New
+  name.vb: New
+- uid: System.Collections.Generic.IReadOnlyList{System.String}
+  commentId: T:System.Collections.Generic.IReadOnlyList{System.String}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<string>
+  nameWithType: IReadOnlyList<string>
+  fullName: System.Collections.Generic.IReadOnlyList<string>
+  nameWithType.vb: IReadOnlyList(Of String)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of String)
+  name.vb: IReadOnlyList(Of String)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: System.Collections.Generic.IReadOnlyList{NuvTools.Payment.DTOs.PayeeRequirementErrorDTO}
+  commentId: T:System.Collections.Generic.IReadOnlyList{NuvTools.Payment.DTOs.PayeeRequirementErrorDTO}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<PayeeRequirementErrorDTO>
+  nameWithType: IReadOnlyList<PayeeRequirementErrorDTO>
+  fullName: System.Collections.Generic.IReadOnlyList<NuvTools.Payment.DTOs.PayeeRequirementErrorDTO>
+  nameWithType.vb: IReadOnlyList(Of PayeeRequirementErrorDTO)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of NuvTools.Payment.DTOs.PayeeRequirementErrorDTO)
+  name.vb: IReadOnlyList(Of PayeeRequirementErrorDTO)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: NuvTools.Payment.DTOs.PayeeRequirementErrorDTO
+    name: PayeeRequirementErrorDTO
+    href: NuvTools.Payment.DTOs.PayeeRequirementErrorDTO.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: NuvTools.Payment.DTOs.PayeeRequirementErrorDTO
+    name: PayeeRequirementErrorDTO
+    href: NuvTools.Payment.DTOs.PayeeRequirementErrorDTO.html
+  - name: )
+- uid: System.Nullable{System.DateTimeOffset}
+  commentId: T:System.Nullable{System.DateTimeOffset}
+  parent: System
+  definition: System.Nullable`1
+  href: https://learn.microsoft.com/dotnet/api/system.datetimeoffset
+  name: DateTimeOffset?
+  nameWithType: DateTimeOffset?
+  fullName: System.DateTimeOffset?
+  spec.csharp:
+  - uid: System.DateTimeOffset
+    name: DateTimeOffset
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.datetimeoffset
+  - name: '?'
+  spec.vb:
+  - uid: System.DateTimeOffset
+    name: DateTimeOffset
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.datetimeoffset
+  - name: '?'
+- uid: System.Collections.Generic.IReadOnlyList`1
+  commentId: T:System.Collections.Generic.IReadOnlyList`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<T>
+  nameWithType: IReadOnlyList<T>
+  fullName: System.Collections.Generic.IReadOnlyList<T>
+  nameWithType.vb: IReadOnlyList(Of T)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of T)
+  name.vb: IReadOnlyList(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: System.Nullable`1
+  commentId: T:System.Nullable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  name: Nullable<T>
+  nameWithType: Nullable<T>
+  fullName: System.Nullable<T>
+  nameWithType.vb: Nullable(Of T)
+  fullName.vb: System.Nullable(Of T)
+  name.vb: Nullable(Of T)
+  spec.csharp:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: NuvTools.Payment.DTOs.PayeeRequirementsDTO.CurrentlyDue*
+  commentId: Overload:NuvTools.Payment.DTOs.PayeeRequirementsDTO.CurrentlyDue
+  href: NuvTools.Payment.DTOs.PayeeRequirementsDTO.html#NuvTools_Payment_DTOs_PayeeRequirementsDTO_CurrentlyDue
+  name: CurrentlyDue
+  nameWithType: PayeeRequirementsDTO.CurrentlyDue
+  fullName: NuvTools.Payment.DTOs.PayeeRequirementsDTO.CurrentlyDue
+- uid: NuvTools.Payment.DTOs.PayeeRequirementsDTO.EventuallyDue*
+  commentId: Overload:NuvTools.Payment.DTOs.PayeeRequirementsDTO.EventuallyDue
+  href: NuvTools.Payment.DTOs.PayeeRequirementsDTO.html#NuvTools_Payment_DTOs_PayeeRequirementsDTO_EventuallyDue
+  name: EventuallyDue
+  nameWithType: PayeeRequirementsDTO.EventuallyDue
+  fullName: NuvTools.Payment.DTOs.PayeeRequirementsDTO.EventuallyDue
+- uid: NuvTools.Payment.DTOs.PayeeRequirementsDTO.PastDue*
+  commentId: Overload:NuvTools.Payment.DTOs.PayeeRequirementsDTO.PastDue
+  href: NuvTools.Payment.DTOs.PayeeRequirementsDTO.html#NuvTools_Payment_DTOs_PayeeRequirementsDTO_PastDue
+  name: PastDue
+  nameWithType: PayeeRequirementsDTO.PastDue
+  fullName: NuvTools.Payment.DTOs.PayeeRequirementsDTO.PastDue
+- uid: NuvTools.Payment.DTOs.PayeeRequirementsDTO.PendingVerification*
+  commentId: Overload:NuvTools.Payment.DTOs.PayeeRequirementsDTO.PendingVerification
+  href: NuvTools.Payment.DTOs.PayeeRequirementsDTO.html#NuvTools_Payment_DTOs_PayeeRequirementsDTO_PendingVerification
+  name: PendingVerification
+  nameWithType: PayeeRequirementsDTO.PendingVerification
+  fullName: NuvTools.Payment.DTOs.PayeeRequirementsDTO.PendingVerification
+- uid: NuvTools.Payment.DTOs.PayeeRequirementsDTO.Errors*
+  commentId: Overload:NuvTools.Payment.DTOs.PayeeRequirementsDTO.Errors
+  href: NuvTools.Payment.DTOs.PayeeRequirementsDTO.html#NuvTools_Payment_DTOs_PayeeRequirementsDTO_Errors
+  name: Errors
+  nameWithType: PayeeRequirementsDTO.Errors
+  fullName: NuvTools.Payment.DTOs.PayeeRequirementsDTO.Errors
+- uid: NuvTools.Payment.DTOs.PayeeRequirementsDTO.CurrentDeadline*
+  commentId: Overload:NuvTools.Payment.DTOs.PayeeRequirementsDTO.CurrentDeadline
+  href: NuvTools.Payment.DTOs.PayeeRequirementsDTO.html#NuvTools_Payment_DTOs_PayeeRequirementsDTO_CurrentDeadline
+  name: CurrentDeadline
+  nameWithType: PayeeRequirementsDTO.CurrentDeadline
+  fullName: NuvTools.Payment.DTOs.PayeeRequirementsDTO.CurrentDeadline
