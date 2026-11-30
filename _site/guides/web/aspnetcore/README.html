@@ -115,6 +115,8 @@
 <li><strong>Download File Service</strong>: Trigger browser file downloads from byte arrays, streams, or text with chunked transfer for large files</li>
 <li><strong>Confirm Exit Service</strong>: Ask the browser to confirm before closing or reloading the tab when there are unsaved changes</li>
 <li><strong>Camera Component</strong>: Live camera preview and frame capture, with configurable resolution, camera, mirroring and image format</li>
+<li><strong>QR Code Component</strong>: Inline SVG QR code for links and codes, plus <code>QrCodeImage</code> for SVG/PNG on the server</li>
+<li><strong>Text Diff Component</strong>: Side-by-side line comparison (Myers) with the changed part of each line marked, plus <code>TextDiff</code> for the rows</li>
 </ul>
 <h3 id="nuvtoolsaspnetcoreblazormudblazor">NuvTools.AspNetCore.Blazor.MudBlazor</h3>
 <p>MudBlazor components and utilities for Blazor applications.</p>
@@ -325,6 +327,56 @@ the camera light goes off. Use <code>StartAsync</code>/<code>StopAsync</code> to
 the available cameras and <code>SwitchDeviceAsync</code> to change camera. <code>Mirrored</code> applies to both the preview
 and the captured frame, so what the user sees is what gets saved; capture defaults to the stream's
 native resolution unless <code>CaptureWidth</code>/<code>CaptureHeight</code> are set.</p>
+<h3 id="signature-pad-component-blazor">Signature Pad Component (Blazor)</h3>
+<p>A canvas to sign on with a finger, a stylus or the mouse. Pointer events make touch, pen and mouse behave
+the same, and the drawing buffer follows the device pixel ratio so strokes stay sharp on tablets. Like
+the camera, it renders no layout of its own:</p>
+<pre><code class="lang-razor">@using NuvTools.AspNetCore.Blazor.Components
+
+&lt;NuvSignaturePad @ref=&quot;_pad&quot; PenColor=&quot;#111&quot; PenWidth=&quot;2.5&quot; BackgroundColor=&quot;#fff&quot;
+                 Style=&quot;width:100%;height:200px;border:1px dashed #999;border-radius:8px&quot; /&gt;
+
+&lt;button @onclick=&quot;() =&gt; _pad.ClearAsync()&quot;&gt;Clear&lt;/button&gt;
+&lt;button @onclick=&quot;SignAsync&quot;&gt;Sign&lt;/button&gt;
+
+@code {
+    private NuvSignaturePad _pad = default!;
+
+    private async Task SignAsync()
+    {
+        var signature = await _pad.CaptureAsync();   // null when nothing was drawn
+        if (signature is null) return;
+
+        await Api.SaveSignatureAsync(signature.Base64); // PNG; also Bytes, DataUrl, Strokes
+    }
+}
+</code></pre>
+<p><code>IsEmptyAsync</code> tells whether anything was drawn and <code>OnStarted</code> fires on the first stroke. Resizing the
+window clears the pad, since scaling the old strokes would blur them.</p>
+<h3 id="qr-code-component-blazor">QR Code Component (Blazor)</h3>
+<p><code>NuvQrCode</code> draws a QR code as inline SVG. The encoder is part of this package (no JavaScript and no
+third-party library: UTF-8 byte mode, versions 1 to 40, all four correction levels), so it stays sharp at any
+size and works in WebAssembly and server rendering. Typical use: a link the user scans with a phone.</p>
+<pre><code class="lang-razor">&lt;NuvQrCode Value=&quot;@($&quot;{origin}/pair#code={code}&quot;)&quot; Size=&quot;240&quot; AriaLabel=&quot;Scan to pair&quot; /&gt;
+</code></pre>
+<p>Parameters: <code>Value</code>, <code>Size</code> (CSS pixels), <code>ErrorCorrection</code> (<code>Low</code>, <code>Medium</code>, <code>Quartile</code>, <code>High</code>),
+<code>DarkColor</code>, <code>LightColor</code>, <code>QuietZone</code>, plus <code>Class</code>, <code>Style</code> and any other attribute.</p>
+<p>For an image outside a page (a PDF, an e-mail), use <code>QrCodeImage</code>:</p>
+<pre><code class="lang-csharp">string svg = QrCodeImage.ToSvg(&quot;https://example.com&quot;);
+byte[] png = QrCodeImage.ToPng(&quot;https://example.com&quot;, pixelsPerModule: 8);
+</code></pre>
+<h3 id="text-diff-component-blazor">Text Diff Component (Blazor)</h3>
+<p><code>NuvTextDiff</code> shows two versions of a text side by side: removed lines on the left, added lines on the
+right, and changed lines paired with the differing part marked. It suits audit trails (formatted JSON
+before and after a change). The comparison is Myers' algorithm, implemented in this package.</p>
+<pre><code class="lang-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;_content/NuvTools.AspNetCore.Blazor/textdiff.css&quot; /&gt;
+</code></pre>
+<pre><code class="lang-razor">&lt;NuvTextDiff OldText=&quot;@before&quot; NewText=&quot;@after&quot; Style=&quot;max-height:420px;overflow:auto&quot; /&gt;
+</code></pre>
+<p>The colours are CSS variables on <code>.nuv-text-diff</code> (<code>--nuv-diff-removed</code>, <code>--nuv-diff-added</code>,
+<code>--nuv-diff-removed-change</code>, <code>--nuv-diff-added-change</code>, <code>--nuv-diff-font</code>, ...). <code>TextDiff.Compare</code>
+returns the rows (<code>TextDiffRow</code>: kind, old line, new line) to render them another way. Past
+<code>TextDiff.MaxEdits</code> line edits, texts are shown as all removed and all added.</p>
 <h3 id="pattern-converters-mudblazor">Pattern Converters (MudBlazor)</h3>
 <p>Apply input masks to MudTextField components:</p>
 <pre><code class="lang-csharp">@using NuvTools.AspNetCore.Blazor.MudBlazor.Converters

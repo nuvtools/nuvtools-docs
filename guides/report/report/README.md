@@ -33,7 +33,7 @@ dotnet add package NuvTools.Report
 ## Features
 
 - **Export**: PDF (landscape A4), Excel (.xlsx), CSV with configurable delimiters
-- **Import**: CSV and fixed-length (positional) file reading with attribute-based mapping
+- **Import**: CSV and fixed-length (positional) file reading with attribute-based mapping, and Excel (.xlsx) rows keyed by the header row
 - **Data binding**: Automatic population from object collections via reflection
 - **Custom converters**: Extensible field conversion with `IFieldConverter` / `FieldConverter<T>`
 - **Styling**: Customizable colors, fonts, and formatting
@@ -42,6 +42,7 @@ dotnet add package NuvTools.Report
 - **Output**: Base64-encoded output for API transmission
 - **Multi-table**: Documents with separate worksheets/pages
 - **PDF merging**: Combine multiple PDFs into one
+- **Documents**: billing documents (invoice, receipt, credit note) and section documents (records, dossiers) rendered to PDF
 - **DI integration**: `AddReportServices()` and `AddPdfReportServices()` extensions
 
 ## Architecture
@@ -82,7 +83,7 @@ Document
 using NuvTools.Report.Sheet.Extensions;
 using NuvTools.Report.Pdf.Extensions;
 
-builder.Services.AddSheetReportServices();       // ICsvReader, ICsvExporter, IExcelExporter
+builder.Services.AddSheetReportServices();       // ICsvReader, ICsvExporter, IExcelExporter, IExcelReader
 builder.Services.AddFixedLengthReportServices(); // IFixedLengthReader
 builder.Services.AddPdfReportServices();         // IPdfExporter, IPdfMerger
 ```
@@ -190,6 +191,38 @@ var pdf = renderer.Render(new BillingDocumentModel(
 
 The QuestPDF license applies here too.
 
+### Section documents
+
+`ISectionDocumentRenderer` (in `NuvTools.Report.Documents`, implemented by `NuvTools.Report.Pdf` and registered by
+`AddPdfReportServices`) renders a document read top to bottom in sections — a record, a dossier, a report — from a
+`SectionDocumentModel`: the issuer (name and optional PNG/JPEG/SVG logo), the title and subtitle, and the sections,
+each made of blocks:
+
+| Block | Prints |
+|---|---|
+| `SectionDocumentHeading` | A title for a group of blocks, with an optional lighter detail |
+| `SectionDocumentField` | `Label  value` on one line (a dash when empty) |
+| `SectionDocumentParagraph` | Running text, line breaks kept; `Tone` `Muted` (small, grey) or `Warning` (shaded box) |
+| `SectionDocumentImage` | A picture at its proportions (a signature), with an optional caption |
+| `SectionDocumentDivider` | A thin rule |
+
+The footer has an optional note on every page, the generation date and author, and the page number.
+`SectionDocumentLabels` translates the fixed words. An image or logo that cannot be decoded is left out (the
+logo falls back to the issuer's name) instead of failing the document.
+
+```csharp
+var pdf = renderer.Render(new SectionDocumentModel("Prontuário", "Clínica Exemplo",
+[
+    new("Identificação", [new SectionDocumentField("Nome", "Paciente Exemplo")]),
+    new("Alertas", [new SectionDocumentParagraph("Alergia: dipirona", SectionDocumentTone.Warning)])
+], "pt-BR", Subtitle: "Paciente Exemplo", IssuedAt: DateTimeOffset.UtcNow,
+   Labels: new SectionDocumentLabels { Page = "Página", IssuedAt = "Gerado em", IssuedBy = "por", Empty = "Nada registrado." }));
+```
+
+`HtmlText.ToParagraphs(html)` turns rich text from an editor into plain paragraphs for these documents (block
+elements become paragraphs, `<br>` stays a line break, list items get a bullet, entities are decoded). The QuestPDF
+license applies here too.
+
 ### Excel Export
 
 ```csharp
@@ -208,6 +241,30 @@ public class ReportService(IExcelExporter excelExporter)
         File.WriteAllBytes("report.xlsx", bytes);
 
         return base64;
+    }
+}
+```
+
+### Excel Reading
+
+`IExcelReader` returns one record per row, keyed by the header row (case-insensitive), with each cell's
+text as Excel displays it. Empty cells are left out and empty rows skipped, so a missing key means "no
+value". Mapping and validation stay with the caller.
+
+```csharp
+using NuvTools.Report.Sheet.Excel;
+
+public class ImportService(IExcelReader excelReader)
+{
+    public void Import(byte[] xlsx)
+    {
+        // First worksheet, header on row 1; pass ExcelReaderOptions to pick SheetName or HeaderRow.
+        var rows = excelReader.ReadBytes(xlsx);
+
+        foreach (var row in rows)
+        {
+            var name = row.TryGetValue("Name", out var value) ? value.Trim() : null;
+        }
     }
 }
 ```
@@ -465,7 +522,7 @@ nuvtools-report/
 │   │   ├── Pdf/                        # IPdfExporter, IPdfMerger
 │   │   ├── Sheet/
 │   │   │   ├── Csv/                    # ICsvReader, ICsvExporter, attributes, options
-│   │   │   └── Excel/                  # IExcelExporter
+│   │   │   └── Excel/                  # IExcelExporter, IExcelReader, ExcelReaderOptions
 │   │   ├── FixedLength/                # IFixedLengthReader, attributes, options
 │   │   ├── Parsing/                    # TrimMode, ParseException, converters (shared)
 │   │   └── Table/Models/               # Document, Table, Info, Style, Body, Row, Cell, Column

@@ -1,0 +1,950 @@
+### YamlMime:ManagedReference
+items:
+- uid: NuvTools.Report.Documents.SectionDocumentModel
+  commentId: T:NuvTools.Report.Documents.SectionDocumentModel
+  id: SectionDocumentModel
+  parent: NuvTools.Report.Documents
+  children:
+  - NuvTools.Report.Documents.SectionDocumentModel.#ctor(System.String,System.String,System.Collections.Generic.IReadOnlyList{NuvTools.Report.Documents.SectionDocumentSection},System.String,System.String,System.Byte[],System.Nullable{System.DateTimeOffset},System.String,System.String,NuvTools.Report.Documents.SectionDocumentLabels,System.String)
+  - NuvTools.Report.Documents.SectionDocumentModel.AccentColor
+  - NuvTools.Report.Documents.SectionDocumentModel.CultureName
+  - NuvTools.Report.Documents.SectionDocumentModel.FooterNote
+  - NuvTools.Report.Documents.SectionDocumentModel.IssuedAt
+  - NuvTools.Report.Documents.SectionDocumentModel.IssuedBy
+  - NuvTools.Report.Documents.SectionDocumentModel.IssuerLogo
+  - NuvTools.Report.Documents.SectionDocumentModel.IssuerName
+  - NuvTools.Report.Documents.SectionDocumentModel.Labels
+  - NuvTools.Report.Documents.SectionDocumentModel.Sections
+  - NuvTools.Report.Documents.SectionDocumentModel.Subtitle
+  - NuvTools.Report.Documents.SectionDocumentModel.Title
+  langs:
+  - csharp
+  - vb
+  name: SectionDocumentModel
+  nameWithType: SectionDocumentModel
+  fullName: NuvTools.Report.Documents.SectionDocumentModel
+  type: Class
+  assemblies:
+  - NuvTools.Report
+  namespace: NuvTools.Report.Documents
+  summary: >-
+    A document read top to bottom in sections — a record, a dossier, a report — each made of fields,
+
+    paragraphs and images. The application fills it in; the layout (A4, header with the issuer, page
+
+    numbers) is the package's.
+  example: []
+  syntax:
+    content: 'public record SectionDocumentModel : IEquatable<SectionDocumentModel>'
+    content.vb: Public Class SectionDocumentModel Implements IEquatable(Of SectionDocumentModel)
+  inheritance:
+  - System.Object
+  implements:
+  - System.IEquatable{NuvTools.Report.Documents.SectionDocumentModel}
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: NuvTools.Report.Documents.SectionDocumentModel.#ctor(System.String,System.String,System.Collections.Generic.IReadOnlyList{NuvTools.Report.Documents.SectionDocumentSection},System.String,System.String,System.Byte[],System.Nullable{System.DateTimeOffset},System.String,System.String,NuvTools.Report.Documents.SectionDocumentLabels,System.String)
+  commentId: M:NuvTools.Report.Documents.SectionDocumentModel.#ctor(System.String,System.String,System.Collections.Generic.IReadOnlyList{NuvTools.Report.Documents.SectionDocumentSection},System.String,System.String,System.Byte[],System.Nullable{System.DateTimeOffset},System.String,System.String,NuvTools.Report.Documents.SectionDocumentLabels,System.String)
+  id: '#ctor(System.String,System.String,System.Collections.Generic.IReadOnlyList{NuvTools.Report.Documents.SectionDocumentSection},System.String,System.String,System.Byte[],System.Nullable{System.DateTimeOffset},System.String,System.String,NuvTools.Report.Documents.SectionDocumentLabels,System.String)'
+  parent: NuvTools.Report.Documents.SectionDocumentModel
+  langs:
+  - csharp
+  - vb
+  name: SectionDocumentModel(string, string, IReadOnlyList<SectionDocumentSection>, string, string?, byte[]?, DateTimeOffset?, string?, string?, SectionDocumentLabels?, string)
+  nameWithType: SectionDocumentModel.SectionDocumentModel(string, string, IReadOnlyList<SectionDocumentSection>, string, string?, byte[]?, DateTimeOffset?, string?, string?, SectionDocumentLabels?, string)
+  fullName: NuvTools.Report.Documents.SectionDocumentModel.SectionDocumentModel(string, string, System.Collections.Generic.IReadOnlyList<NuvTools.Report.Documents.SectionDocumentSection>, string, string?, byte[]?, System.DateTimeOffset?, string?, string?, NuvTools.Report.Documents.SectionDocumentLabels?, string)
+  type: Constructor
+  assemblies:
+  - NuvTools.Report
+  namespace: NuvTools.Report.Documents
+  summary: >-
+    A document read top to bottom in sections — a record, a dossier, a report — each made of fields,
+
+    paragraphs and images. The application fills it in; the layout (A4, header with the issuer, page
+
+    numbers) is the package's.
+  example: []
+  syntax:
+    content: public SectionDocumentModel(string Title, string IssuerName, IReadOnlyList<SectionDocumentSection> Sections, string CultureName = "en-US", string? Subtitle = null, byte[]? IssuerLogo = null, DateTimeOffset? IssuedAt = null, string? IssuedBy = null, string? FooterNote = null, SectionDocumentLabels? Labels = null, string AccentColor = "#1F2937")
+    parameters:
+    - id: Title
+      type: System.String
+      description: What the document is, printed at the top — <code>Patient record</code>.
+    - id: IssuerName
+      type: System.String
+      description: Who issues it, printed in the header and used when the logo cannot be drawn.
+    - id: Sections
+      type: System.Collections.Generic.IReadOnlyList{NuvTools.Report.Documents.SectionDocumentSection}
+      description: The content, in order.
+    - id: CultureName
+      type: System.String
+      description: The culture dates are written in — <code>pt-BR</code>.
+    - id: Subtitle
+      type: System.String
+      description: Printed under the title — the subject of the document, a name — when given.
+    - id: IssuerLogo
+      type: System.Byte[]
+      description: The issuer's logo, PNG, JPEG or SVG; the name is printed instead when it is missing or unreadable.
+    - id: IssuedAt
+      type: System.Nullable{System.DateTimeOffset}
+      description: When it was generated, printed in the footer when given.
+    - id: IssuedBy
+      type: System.String
+      description: Who generated it, printed in the footer when given.
+    - id: FooterNote
+      type: System.String
+      description: A line printed on every page — a confidentiality notice, for instance.
+    - id: Labels
+      type: NuvTools.Report.Documents.SectionDocumentLabels
+      description: The fixed words, translated; English when not given.
+    - id: AccentColor
+      type: System.String
+      description: The colour of the title and the section headings, as <code>#RRGGBB</code>.
+    content.vb: Public Sub New(Title As String, IssuerName As String, Sections As IReadOnlyList(Of SectionDocumentSection), CultureName As String = "en-US", Subtitle As String = Nothing, IssuerLogo As Byte() = Nothing, IssuedAt As DateTimeOffset? = Nothing, IssuedBy As String = Nothing, FooterNote As String = Nothing, Labels As SectionDocumentLabels = Nothing, AccentColor As String = "#1F2937")
+  overload: NuvTools.Report.Documents.SectionDocumentModel.#ctor*
+  nameWithType.vb: SectionDocumentModel.New(String, String, IReadOnlyList(Of SectionDocumentSection), String, String, Byte(), DateTimeOffset?, String, String, SectionDocumentLabels, String)
+  fullName.vb: NuvTools.Report.Documents.SectionDocumentModel.New(String, String, System.Collections.Generic.IReadOnlyList(Of NuvTools.Report.Documents.SectionDocumentSection), String, String, Byte(), System.DateTimeOffset?, String, String, NuvTools.Report.Documents.SectionDocumentLabels, String)
+  name.vb: New(String, String, IReadOnlyList(Of SectionDocumentSection), String, String, Byte(), DateTimeOffset?, String, String, SectionDocumentLabels, String)
+- uid: NuvTools.Report.Documents.SectionDocumentModel.Title
+  commentId: P:NuvTools.Report.Documents.SectionDocumentModel.Title
+  id: Title
+  parent: NuvTools.Report.Documents.SectionDocumentModel
+  langs:
+  - csharp
+  - vb
+  name: Title
+  nameWithType: SectionDocumentModel.Title
+  fullName: NuvTools.Report.Documents.SectionDocumentModel.Title
+  type: Property
+  assemblies:
+  - NuvTools.Report
+  namespace: NuvTools.Report.Documents
+  summary: What the document is, printed at the top — <code>Patient record</code>.
+  example: []
+  syntax:
+    content: public string Title { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property Title As String
+  overload: NuvTools.Report.Documents.SectionDocumentModel.Title*
+- uid: NuvTools.Report.Documents.SectionDocumentModel.IssuerName
+  commentId: P:NuvTools.Report.Documents.SectionDocumentModel.IssuerName
+  id: IssuerName
+  parent: NuvTools.Report.Documents.SectionDocumentModel
+  langs:
+  - csharp
+  - vb
+  name: IssuerName
+  nameWithType: SectionDocumentModel.IssuerName
+  fullName: NuvTools.Report.Documents.SectionDocumentModel.IssuerName
+  type: Property
+  assemblies:
+  - NuvTools.Report
+  namespace: NuvTools.Report.Documents
+  summary: Who issues it, printed in the header and used when the logo cannot be drawn.
+  example: []
+  syntax:
+    content: public string IssuerName { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property IssuerName As String
+  overload: NuvTools.Report.Documents.SectionDocumentModel.IssuerName*
+- uid: NuvTools.Report.Documents.SectionDocumentModel.Sections
+  commentId: P:NuvTools.Report.Documents.SectionDocumentModel.Sections
+  id: Sections
+  parent: NuvTools.Report.Documents.SectionDocumentModel
+  langs:
+  - csharp
+  - vb
+  name: Sections
+  nameWithType: SectionDocumentModel.Sections
+  fullName: NuvTools.Report.Documents.SectionDocumentModel.Sections
+  type: Property
+  assemblies:
+  - NuvTools.Report
+  namespace: NuvTools.Report.Documents
+  summary: The content, in order.
+  example: []
+  syntax:
+    content: public IReadOnlyList<SectionDocumentSection> Sections { get; init; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IReadOnlyList{NuvTools.Report.Documents.SectionDocumentSection}
+    content.vb: Public Property Sections As IReadOnlyList(Of SectionDocumentSection)
+  overload: NuvTools.Report.Documents.SectionDocumentModel.Sections*
+- uid: NuvTools.Report.Documents.SectionDocumentModel.CultureName
+  commentId: P:NuvTools.Report.Documents.SectionDocumentModel.CultureName
+  id: CultureName
+  parent: NuvTools.Report.Documents.SectionDocumentModel
+  langs:
+  - csharp
+  - vb
+  name: CultureName
+  nameWithType: SectionDocumentModel.CultureName
+  fullName: NuvTools.Report.Documents.SectionDocumentModel.CultureName
+  type: Property
+  assemblies:
+  - NuvTools.Report
+  namespace: NuvTools.Report.Documents
+  summary: The culture dates are written in — <code>pt-BR</code>.
+  example: []
+  syntax:
+    content: public string CultureName { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property CultureName As String
+  overload: NuvTools.Report.Documents.SectionDocumentModel.CultureName*
+- uid: NuvTools.Report.Documents.SectionDocumentModel.Subtitle
+  commentId: P:NuvTools.Report.Documents.SectionDocumentModel.Subtitle
+  id: Subtitle
+  parent: NuvTools.Report.Documents.SectionDocumentModel
+  langs:
+  - csharp
+  - vb
+  name: Subtitle
+  nameWithType: SectionDocumentModel.Subtitle
+  fullName: NuvTools.Report.Documents.SectionDocumentModel.Subtitle
+  type: Property
+  assemblies:
+  - NuvTools.Report
+  namespace: NuvTools.Report.Documents
+  summary: Printed under the title — the subject of the document, a name — when given.
+  example: []
+  syntax:
+    content: public string? Subtitle { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property Subtitle As String
+  overload: NuvTools.Report.Documents.SectionDocumentModel.Subtitle*
+- uid: NuvTools.Report.Documents.SectionDocumentModel.IssuerLogo
+  commentId: P:NuvTools.Report.Documents.SectionDocumentModel.IssuerLogo
+  id: IssuerLogo
+  parent: NuvTools.Report.Documents.SectionDocumentModel
+  langs:
+  - csharp
+  - vb
+  name: IssuerLogo
+  nameWithType: SectionDocumentModel.IssuerLogo
+  fullName: NuvTools.Report.Documents.SectionDocumentModel.IssuerLogo
+  type: Property
+  assemblies:
+  - NuvTools.Report
+  namespace: NuvTools.Report.Documents
+  summary: The issuer's logo, PNG, JPEG or SVG; the name is printed instead when it is missing or unreadable.
+  example: []
+  syntax:
+    content: public byte[]? IssuerLogo { get; init; }
+    parameters: []
+    return:
+      type: System.Byte[]
+    content.vb: Public Property IssuerLogo As Byte()
+  overload: NuvTools.Report.Documents.SectionDocumentModel.IssuerLogo*
+- uid: NuvTools.Report.Documents.SectionDocumentModel.IssuedAt
+  commentId: P:NuvTools.Report.Documents.SectionDocumentModel.IssuedAt
+  id: IssuedAt
+  parent: NuvTools.Report.Documents.SectionDocumentModel
+  langs:
+  - csharp
+  - vb
+  name: IssuedAt
+  nameWithType: SectionDocumentModel.IssuedAt
+  fullName: NuvTools.Report.Documents.SectionDocumentModel.IssuedAt
+  type: Property
+  assemblies:
+  - NuvTools.Report
+  namespace: NuvTools.Report.Documents
+  summary: When it was generated, printed in the footer when given.
+  example: []
+  syntax:
+    content: public DateTimeOffset? IssuedAt { get; init; }
+    parameters: []
+    return:
+      type: System.Nullable{System.DateTimeOffset}
+    content.vb: Public Property IssuedAt As DateTimeOffset?
+  overload: NuvTools.Report.Documents.SectionDocumentModel.IssuedAt*
+- uid: NuvTools.Report.Documents.SectionDocumentModel.IssuedBy
+  commentId: P:NuvTools.Report.Documents.SectionDocumentModel.IssuedBy
+  id: IssuedBy
+  parent: NuvTools.Report.Documents.SectionDocumentModel
+  langs:
+  - csharp
+  - vb
+  name: IssuedBy
+  nameWithType: SectionDocumentModel.IssuedBy
+  fullName: NuvTools.Report.Documents.SectionDocumentModel.IssuedBy
+  type: Property
+  assemblies:
+  - NuvTools.Report
+  namespace: NuvTools.Report.Documents
+  summary: Who generated it, printed in the footer when given.
+  example: []
+  syntax:
+    content: public string? IssuedBy { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property IssuedBy As String
+  overload: NuvTools.Report.Documents.SectionDocumentModel.IssuedBy*
+- uid: NuvTools.Report.Documents.SectionDocumentModel.FooterNote
+  commentId: P:NuvTools.Report.Documents.SectionDocumentModel.FooterNote
+  id: FooterNote
+  parent: NuvTools.Report.Documents.SectionDocumentModel
+  langs:
+  - csharp
+  - vb
+  name: FooterNote
+  nameWithType: SectionDocumentModel.FooterNote
+  fullName: NuvTools.Report.Documents.SectionDocumentModel.FooterNote
+  type: Property
+  assemblies:
+  - NuvTools.Report
+  namespace: NuvTools.Report.Documents
+  summary: A line printed on every page — a confidentiality notice, for instance.
+  example: []
+  syntax:
+    content: public string? FooterNote { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property FooterNote As String
+  overload: NuvTools.Report.Documents.SectionDocumentModel.FooterNote*
+- uid: NuvTools.Report.Documents.SectionDocumentModel.Labels
+  commentId: P:NuvTools.Report.Documents.SectionDocumentModel.Labels
+  id: Labels
+  parent: NuvTools.Report.Documents.SectionDocumentModel
+  langs:
+  - csharp
+  - vb
+  name: Labels
+  nameWithType: SectionDocumentModel.Labels
+  fullName: NuvTools.Report.Documents.SectionDocumentModel.Labels
+  type: Property
+  assemblies:
+  - NuvTools.Report
+  namespace: NuvTools.Report.Documents
+  summary: The fixed words, translated; English when not given.
+  example: []
+  syntax:
+    content: public SectionDocumentLabels? Labels { get; init; }
+    parameters: []
+    return:
+      type: NuvTools.Report.Documents.SectionDocumentLabels
+    content.vb: Public Property Labels As SectionDocumentLabels
+  overload: NuvTools.Report.Documents.SectionDocumentModel.Labels*
+- uid: NuvTools.Report.Documents.SectionDocumentModel.AccentColor
+  commentId: P:NuvTools.Report.Documents.SectionDocumentModel.AccentColor
+  id: AccentColor
+  parent: NuvTools.Report.Documents.SectionDocumentModel
+  langs:
+  - csharp
+  - vb
+  name: AccentColor
+  nameWithType: SectionDocumentModel.AccentColor
+  fullName: NuvTools.Report.Documents.SectionDocumentModel.AccentColor
+  type: Property
+  assemblies:
+  - NuvTools.Report
+  namespace: NuvTools.Report.Documents
+  summary: The colour of the title and the section headings, as <code>#RRGGBB</code>.
+  example: []
+  syntax:
+    content: public string AccentColor { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property AccentColor As String
+  overload: NuvTools.Report.Documents.SectionDocumentModel.AccentColor*
+references:
+- uid: NuvTools.Report.Documents
+  commentId: N:NuvTools.Report.Documents
+  name: NuvTools.Report.Documents
+  nameWithType: NuvTools.Report.Documents
+  fullName: NuvTools.Report.Documents
+  spec.csharp:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Report
+    name: Report
+  - name: .
+  - uid: NuvTools.Report.Documents
+    name: Documents
+  spec.vb:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Report
+    name: Report
+  - name: .
+  - uid: NuvTools.Report.Documents
+    name: Documents
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.IEquatable{NuvTools.Report.Documents.SectionDocumentModel}
+  commentId: T:System.IEquatable{NuvTools.Report.Documents.SectionDocumentModel}
+  parent: System
+  definition: System.IEquatable`1
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<SectionDocumentModel>
+  nameWithType: IEquatable<SectionDocumentModel>
+  fullName: System.IEquatable<NuvTools.Report.Documents.SectionDocumentModel>
+  nameWithType.vb: IEquatable(Of SectionDocumentModel)
+  fullName.vb: System.IEquatable(Of NuvTools.Report.Documents.SectionDocumentModel)
+  name.vb: IEquatable(Of SectionDocumentModel)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - uid: NuvTools.Report.Documents.SectionDocumentModel
+    name: SectionDocumentModel
+    href: NuvTools.Report.Documents.SectionDocumentModel.html
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: NuvTools.Report.Documents.SectionDocumentModel
+    name: SectionDocumentModel
+    href: NuvTools.Report.Documents.SectionDocumentModel.html
+  - name: )
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.IEquatable`1
+  commentId: T:System.IEquatable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<T>
+  nameWithType: IEquatable<T>
+  fullName: System.IEquatable<T>
+  nameWithType.vb: IEquatable(Of T)
+  fullName.vb: System.IEquatable(Of T)
+  name.vb: IEquatable(Of T)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: NuvTools.Report.Documents.SectionDocumentModel.#ctor*
+  commentId: Overload:NuvTools.Report.Documents.SectionDocumentModel.#ctor
+  href: NuvTools.Report.Documents.SectionDocumentModel.html#NuvTools_Report_Documents_SectionDocumentModel__ctor_System_String_System_String_System_Collections_Generic_IReadOnlyList_NuvTools_Report_Documents_SectionDocumentSection__System_String_System_String_System_Byte___System_Nullable_System_DateTimeOffset__System_String_System_String_NuvTools_Report_Documents_SectionDocumentLabels_System_String_
+  name: SectionDocumentModel
+  nameWithType: SectionDocumentModel.SectionDocumentModel
+  fullName: NuvTools.Report.Documents.SectionDocumentModel.SectionDocumentModel
+  nameWithType.vb: SectionDocumentModel.New
+  fullName.vb: NuvTools.Report.Documents.SectionDocumentModel.New
+  name.vb: New
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: System.Collections.Generic.IReadOnlyList{NuvTools.Report.Documents.SectionDocumentSection}
+  commentId: T:System.Collections.Generic.IReadOnlyList{NuvTools.Report.Documents.SectionDocumentSection}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<SectionDocumentSection>
+  nameWithType: IReadOnlyList<SectionDocumentSection>
+  fullName: System.Collections.Generic.IReadOnlyList<NuvTools.Report.Documents.SectionDocumentSection>
+  nameWithType.vb: IReadOnlyList(Of SectionDocumentSection)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of NuvTools.Report.Documents.SectionDocumentSection)
+  name.vb: IReadOnlyList(Of SectionDocumentSection)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: NuvTools.Report.Documents.SectionDocumentSection
+    name: SectionDocumentSection
+    href: NuvTools.Report.Documents.SectionDocumentSection.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: NuvTools.Report.Documents.SectionDocumentSection
+    name: SectionDocumentSection
+    href: NuvTools.Report.Documents.SectionDocumentSection.html
+  - name: )
+- uid: System.Byte[]
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.byte
+  name: byte[]
+  nameWithType: byte[]
+  fullName: byte[]
+  nameWithType.vb: Byte()
+  fullName.vb: Byte()
+  name.vb: Byte()
+  spec.csharp:
+  - uid: System.Byte
+    name: byte
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.byte
+  - name: '['
+  - name: ']'
+  spec.vb:
+  - uid: System.Byte
+    name: Byte
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.byte
+  - name: (
+  - name: )
+- uid: System.Nullable{System.DateTimeOffset}
+  commentId: T:System.Nullable{System.DateTimeOffset}
+  parent: System
+  definition: System.Nullable`1
+  href: https://learn.microsoft.com/dotnet/api/system.datetimeoffset
+  name: DateTimeOffset?
+  nameWithType: DateTimeOffset?
+  fullName: System.DateTimeOffset?
+  spec.csharp:
+  - uid: System.DateTimeOffset
+    name: DateTimeOffset
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.datetimeoffset
+  - name: '?'
+  spec.vb:
+  - uid: System.DateTimeOffset
+    name: DateTimeOffset
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.datetimeoffset
+  - name: '?'
+- uid: NuvTools.Report.Documents.SectionDocumentLabels
+  commentId: T:NuvTools.Report.Documents.SectionDocumentLabels
+  parent: NuvTools.Report.Documents
+  href: NuvTools.Report.Documents.SectionDocumentLabels.html
+  name: SectionDocumentLabels
+  nameWithType: SectionDocumentLabels
+  fullName: NuvTools.Report.Documents.SectionDocumentLabels
+- uid: System.Collections.Generic.IReadOnlyList`1
+  commentId: T:System.Collections.Generic.IReadOnlyList`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<T>
+  nameWithType: IReadOnlyList<T>
+  fullName: System.Collections.Generic.IReadOnlyList<T>
+  nameWithType.vb: IReadOnlyList(Of T)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of T)
+  name.vb: IReadOnlyList(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: System.Nullable`1
+  commentId: T:System.Nullable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  name: Nullable<T>
+  nameWithType: Nullable<T>
+  fullName: System.Nullable<T>
+  nameWithType.vb: Nullable(Of T)
+  fullName.vb: System.Nullable(Of T)
+  name.vb: Nullable(Of T)
+  spec.csharp:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: NuvTools.Report.Documents.SectionDocumentModel.Title*
+  commentId: Overload:NuvTools.Report.Documents.SectionDocumentModel.Title
+  href: NuvTools.Report.Documents.SectionDocumentModel.html#NuvTools_Report_Documents_SectionDocumentModel_Title
+  name: Title
+  nameWithType: SectionDocumentModel.Title
+  fullName: NuvTools.Report.Documents.SectionDocumentModel.Title
+- uid: NuvTools.Report.Documents.SectionDocumentModel.IssuerName*
+  commentId: Overload:NuvTools.Report.Documents.SectionDocumentModel.IssuerName
+  href: NuvTools.Report.Documents.SectionDocumentModel.html#NuvTools_Report_Documents_SectionDocumentModel_IssuerName
+  name: IssuerName
+  nameWithType: SectionDocumentModel.IssuerName
+  fullName: NuvTools.Report.Documents.SectionDocumentModel.IssuerName
+- uid: NuvTools.Report.Documents.SectionDocumentModel.Sections*
+  commentId: Overload:NuvTools.Report.Documents.SectionDocumentModel.Sections
+  href: NuvTools.Report.Documents.SectionDocumentModel.html#NuvTools_Report_Documents_SectionDocumentModel_Sections
+  name: Sections
+  nameWithType: SectionDocumentModel.Sections
+  fullName: NuvTools.Report.Documents.SectionDocumentModel.Sections
+- uid: NuvTools.Report.Documents.SectionDocumentModel.CultureName*
+  commentId: Overload:NuvTools.Report.Documents.SectionDocumentModel.CultureName
+  href: NuvTools.Report.Documents.SectionDocumentModel.html#NuvTools_Report_Documents_SectionDocumentModel_CultureName
+  name: CultureName
+  nameWithType: SectionDocumentModel.CultureName
+  fullName: NuvTools.Report.Documents.SectionDocumentModel.CultureName
+- uid: NuvTools.Report.Documents.SectionDocumentModel.Subtitle*
+  commentId: Overload:NuvTools.Report.Documents.SectionDocumentModel.Subtitle
+  href: NuvTools.Report.Documents.SectionDocumentModel.html#NuvTools_Report_Documents_SectionDocumentModel_Subtitle
+  name: Subtitle
+  nameWithType: SectionDocumentModel.Subtitle
+  fullName: NuvTools.Report.Documents.SectionDocumentModel.Subtitle
+- uid: NuvTools.Report.Documents.SectionDocumentModel.IssuerLogo*
+  commentId: Overload:NuvTools.Report.Documents.SectionDocumentModel.IssuerLogo
+  href: NuvTools.Report.Documents.SectionDocumentModel.html#NuvTools_Report_Documents_SectionDocumentModel_IssuerLogo
+  name: IssuerLogo
+  nameWithType: SectionDocumentModel.IssuerLogo
+  fullName: NuvTools.Report.Documents.SectionDocumentModel.IssuerLogo
+- uid: NuvTools.Report.Documents.SectionDocumentModel.IssuedAt*
+  commentId: Overload:NuvTools.Report.Documents.SectionDocumentModel.IssuedAt
+  href: NuvTools.Report.Documents.SectionDocumentModel.html#NuvTools_Report_Documents_SectionDocumentModel_IssuedAt
+  name: IssuedAt
+  nameWithType: SectionDocumentModel.IssuedAt
+  fullName: NuvTools.Report.Documents.SectionDocumentModel.IssuedAt
+- uid: NuvTools.Report.Documents.SectionDocumentModel.IssuedBy*
+  commentId: Overload:NuvTools.Report.Documents.SectionDocumentModel.IssuedBy
+  href: NuvTools.Report.Documents.SectionDocumentModel.html#NuvTools_Report_Documents_SectionDocumentModel_IssuedBy
+  name: IssuedBy
+  nameWithType: SectionDocumentModel.IssuedBy
+  fullName: NuvTools.Report.Documents.SectionDocumentModel.IssuedBy
+- uid: NuvTools.Report.Documents.SectionDocumentModel.FooterNote*
+  commentId: Overload:NuvTools.Report.Documents.SectionDocumentModel.FooterNote
+  href: NuvTools.Report.Documents.SectionDocumentModel.html#NuvTools_Report_Documents_SectionDocumentModel_FooterNote
+  name: FooterNote
+  nameWithType: SectionDocumentModel.FooterNote
+  fullName: NuvTools.Report.Documents.SectionDocumentModel.FooterNote
+- uid: NuvTools.Report.Documents.SectionDocumentModel.Labels*
+  commentId: Overload:NuvTools.Report.Documents.SectionDocumentModel.Labels
+  href: NuvTools.Report.Documents.SectionDocumentModel.html#NuvTools_Report_Documents_SectionDocumentModel_Labels
+  name: Labels
+  nameWithType: SectionDocumentModel.Labels
+  fullName: NuvTools.Report.Documents.SectionDocumentModel.Labels
+- uid: NuvTools.Report.Documents.SectionDocumentModel.AccentColor*
+  commentId: Overload:NuvTools.Report.Documents.SectionDocumentModel.AccentColor
+  href: NuvTools.Report.Documents.SectionDocumentModel.html#NuvTools_Report_Documents_SectionDocumentModel_AccentColor
+  name: AccentColor
+  nameWithType: SectionDocumentModel.AccentColor
+  fullName: NuvTools.Report.Documents.SectionDocumentModel.AccentColor

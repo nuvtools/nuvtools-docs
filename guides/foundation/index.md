@@ -3,7 +3,7 @@ uid: guide-foundation
 ---
 # Foundation
 
-The building blocks every other package leans on: a standard result type, common helpers, bilingual resources and validation of Brazilian documents.
+The building blocks every other package leans on: a standard result type, common helpers with time-zone conversions on TimeProvider, bilingual resources, and validation and formatting of Brazilian documents, phones and postal codes.
 
 ## How the packages fit
 

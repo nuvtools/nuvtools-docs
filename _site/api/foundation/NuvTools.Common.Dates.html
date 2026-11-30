@@ -101,7 +101,8 @@ Classes
     </dl>
     <dl class="jumplist">
       <dt><a class="xref" href="NuvTools.Common.Dates.SystemDateTimeService.html">SystemDateTimeService</a></dt>
-      <dd><p>Default implementation of <a class="xref" href="NuvTools.Common.Dates.IDateTimeService.html">IDateTimeService</a> using <a class="xref" href="NuvTools.Common.Dates.TimeZoneExtensions.html">TimeZoneExtensions</a>.</p>
+      <dd><p>Default <a class="xref" href="NuvTools.Common.Dates.IDateTimeService.html">IDateTimeService</a>: the clock comes from a <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.timeprovider">TimeProvider</a>
+(<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.timeprovider.system">System</a> unless one is given) and the zone from a <a class="xref" href="NuvTools.Common.Dates.Enumerations.TimeZoneRegion.html">TimeZoneRegion</a>.</p>
 </dd>
     </dl>
     <dl class="jumplist">
@@ -114,7 +115,9 @@ Interfaces
 </h3>
     <dl class="jumplist">
       <dt><a class="xref" href="NuvTools.Common.Dates.IDateTimeService.html">IDateTimeService</a></dt>
-      <dd><p>Provides a timezone-aware abstraction for system date and time operations.</p>
+      <dd><p>The current time and a configured time zone (<a class="xref" href="NuvTools.Common.Dates.IDateTimeService.html#NuvTools_Common_Dates_IDateTimeService_Region">Region</a>), for code that needs the time people
+live by: &quot;today&quot; for a due date, a time printed on a document. The clock itself comes from a
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.timeprovider">TimeProvider</a>, so a test can drive it with a fake one.</p>
 </dd>
     </dl>
 

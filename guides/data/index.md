@@ -3,7 +3,7 @@ uid: guide-data
 ---
 # Data
 
-Paging, sorting and filtering that work on any IQueryable, and an Entity Framework Core base with CRUD, transactions and bulk operations, ready for SQL Server and PostgreSQL.
+Paging, sorting and filtering that work on any IQueryable, and an Entity Framework Core base with CRUD, transactions, bulk operations and a convention that keeps every date and time in UTC, ready for SQL Server (with Entra ID sign-in) and PostgreSQL.
 
 ## How the packages fit
 

@@ -56,6 +56,7 @@ Specialized helpers for SQL Server with EF Core:
 - **Simple Registration**: `AddDatabase` and `AddDatabaseByConnectionName` extension methods
 - **Configuration Integration**: Load connection strings from `appsettings.json`
 - **SQL Server Options**: Configure SQL Server-specific options via `SqlServerDbContextOptionsBuilder`
+- **Entra ID sign-in on .NET 11**: brings `Microsoft.Data.SqlClient.Extensions.Azure`, which SqlClient 7 split out, so `Authentication=Active Directory Default` (managed identity) keeps working with no extra reference
 
 ```bash
 dotnet add package NuvTools.Data.EntityFrameworkCore.SqlServer
@@ -175,6 +176,20 @@ public class ProductService
         // RemoveAndSaveAsync returns IResult
         return await _context.RemoveAndSaveAsync<Product>(id);
     }
+}
+```
+
+### Storing every date and time in UTC
+
+Call `StoreDateTimesInUtc()` from `ConfigureConventions` and the database keeps every instant in UTC, explicitly: each `DateTimeOffset` is written at +00:00 whatever offset it arrived with, and each `DateTime` is written and read as UTC. Calendar dates belong in `DateOnly` and are left alone.
+
+```csharp
+using NuvTools.Data.EntityFrameworkCore.Extensions;
+
+protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
+{
+    base.ConfigureConventions(configurationBuilder);
+    configurationBuilder.StoreDateTimesInUtc();
 }
 ```
 

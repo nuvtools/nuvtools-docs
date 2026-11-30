@@ -101,7 +101,7 @@
 <ul>
 <li><strong>General Validators</strong>: Email, numeric types (int, long, decimal), Base64/Data URI validation</li>
 <li><strong>Brazilian Document Validators</strong>: CPF, CNPJ (including the new RFB alphanumeric format), mobile phone, and ZIP code (CEP) validation</li>
-<li><strong>Document Formatting</strong>: CPF and CNPJ formatting helpers</li>
+<li><strong>Formatting</strong>: CPF, CNPJ, phone number and CEP formatting helpers</li>
 <li><strong>Data Annotations</strong>: CPF/CNPJ validation attributes, password complexity attributes</li>
 <li><strong>Localized Messages</strong>: Validation messages in English and Portuguese (pt-BR)</li>
 </ul>
@@ -151,7 +151,23 @@ string formatted = &quot;12345678901&quot;.FormatCPF();
 // Format CNPJ
 string formatted = &quot;12345678000195&quot;.FormatCNPJ();
 // Output: 12.345.678/0001-95
+
+// CPF or CNPJ, by length
+&quot;12345678000195&quot;.FormatCPForCNPJ();   // 12.345.678/0001-95
+
+// Phone: mobile (11 digits), landline (10), optional +55
+&quot;11999990000&quot;.FormatPhoneNumber();    // (11) 99999-0000
+&quot;1133334444&quot;.FormatPhoneNumber();     // (11) 3333-4444
+&quot;5511999990000&quot;.FormatPhoneNumber();  // +55 (11) 99999-0000
+
+// CEP
+&quot;01310100&quot;.FormatZipCode();           // 01310-100
+
+// For display of stored data: the value as it is when it does not fit, null when empty
+patient.MobilePhone.FormatOrOriginal(Format.FormatPhoneNumber);
 </code></pre>
+<p>Every formatter strips separators from its input and throws <code>FormatException</code> when the value does not fit
+(<code>FormatCPF</code> pads fewer than 11 digits with leading zeros, since a CPF kept as a number loses them).</p>
 <h3 id="data-annotations">Data Annotations</h3>
 <pre><code class="lang-csharp">using NuvTools.Validation.Brazil.Annotations;
 using NuvTools.Validation.Annotations;

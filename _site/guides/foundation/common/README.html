@@ -136,38 +136,36 @@ else
 <li>HTTP response conversion via <code>ToResultAsync()</code></li>
 </ul>
 <h3 id="2-timezone-aware-datetime-service">2. Timezone-Aware Date/Time Service</h3>
-<p>Cross-platform timezone handling with dependency injection support.</p>
+<p>The clock comes from <code>System.TimeProvider</code>; the service adds a configured time zone for the time people live by.</p>
 <pre><code class="lang-csharp">using NuvTools.Common.Dates;
 using NuvTools.Common.Dates.Enumerations;
 
-// Configure in DI container
+// Registers IDateTimeService and, if none is registered yet, TimeProvider.System
 services.AddDateTimeService(TimeZoneRegion.Brasilia);
 
-// Use in your service
-public class OrderService
+public class InvoiceService(IDateTimeService dateTime)
 {
-    private readonly IDateTimeService _dateTime;
+    public bool IsOverdue(DateOnly dueDate) =&gt; dueDate &lt; dateTime.Today; // today in Brasília, not the server's UTC date
 
-    public OrderService(IDateTimeService dateTime)
+    public void Stamp(Invoice invoice)
     {
-        _dateTime = dateTime;
-    }
-
-    public void CreateOrder()
-    {
-        var orderTime = _dateTime.Now; // Local time in Brasilia
-        var utcTime = _dateTime.UtcNow; // Always UTC
+        invoice.IssuedAt = dateTime.UtcNowOffset;                        // store instants in UTC
+        invoice.PrintedTime = dateTime.ConvertFromUtc(invoice.IssuedAt); // same instant at -03:00, for display
     }
 }
 
 // Extension methods for conversion
 var localTime = DateTime.UtcNow.ToTimeZone(TimeZoneRegion.Tokyo, UtcDirection.FromUtc);
 </code></pre>
+<p><strong>Testing:</strong> register a <code>FakeTimeProvider</code> (Microsoft.Extensions.TimeProvider.Testing) before <code>AddDateTimeService</code>,
+or pass one to <code>new SystemDateTimeService(region, timeProvider)</code>, and move the clock with <code>Advance</code>.</p>
 <p><strong>Features:</strong></p>
 <ul>
-<li>19 predefined timezone regions (Brasilia, UTC, Tokyo, NYC, London, etc.)</li>
+<li>Instants (<code>UtcNowOffset</code>, <code>NowOffset</code>, the <code>DateTimeOffset</code> conversions) keep their offset; <code>Now</code> and the
+<code>DateTime</code> conversions are the region's wall-clock time</li>
+<li><code>Today</code> (<code>DateOnly</code>) and <code>TimeZone</code> (<code>TimeZoneInfo</code>) for the configured region</li>
+<li>20 predefined timezone regions (Brasilia, UTC, Tokyo, NYC, London, etc.), resolved once and cached</li>
 <li>Automatic Windows/IANA timezone ID mapping</li>
-<li><code>IDateTimeService</code> abstraction for testability</li>
 <li>Custom UTC offset support</li>
 </ul>
 <h3 id="3-enhanced-enum-support">3. Enhanced Enum Support</h3>

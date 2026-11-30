@@ -3,7 +3,7 @@ uid: guide-web
 ---
 # ASP.NET Core and Blazor
 
-Helpers for ASP.NET Core applications and Blazor clients: CRUD service bases, composite localization, JavaScript interop and MudBlazor components.
+Helpers for ASP.NET Core applications and Blazor clients: CRUD service bases, composite localization, JavaScript interop, MudBlazor components, and Blazor components for signature capture, QR codes (SVG and PNG, no third-party encoder) and text comparison.
 
 ## How the packages fit
 
@@ -31,7 +31,7 @@ flowchart LR
 | Package | What it does | Builds on |
 | --- | --- | --- |
 | [AspNetCore](https://www.nuget.org/packages/NuvTools.AspNetCore) | ASP.NET Core helpers including composite localization. | — |
-| [AspNetCore.Blazor](https://www.nuget.org/packages/NuvTools.AspNetCore.Blazor) | Blazor helpers including JavaScript interop services for clipboard, localStorage, sessionStorage, loading indicator, file download, and exit confirmation, plus a camera capture component. | — |
+| [AspNetCore.Blazor](https://www.nuget.org/packages/NuvTools.AspNetCore.Blazor) | Blazor helpers including JavaScript interop services for clipboard, localStorage, sessionStorage, loading indicator, file download, and exit confirmation, plus camera capture, signature pad, QR code and text diff components. | — |
 | [AspNetCore.Blazor.MudBlazor](https://www.nuget.org/packages/NuvTools.AspNetCore.Blazor.MudBlazor) | MudBlazor helpers including converters, validators, and server-paged table base component. | `AspNetCore.Blazor`, `Common`, `Data` |
 | [AspNetCore.EntityFrameworkCore](https://www.nuget.org/packages/NuvTools.AspNetCore.EntityFrameworkCore) | Entity Framework Core service base classes with CRUD operations and database migration helpers for ASP.NET Core. | `AspNetCore`, `Data.EntityFrameworkCore` |
 

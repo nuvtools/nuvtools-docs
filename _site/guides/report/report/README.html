@@ -138,7 +138,7 @@ dotnet add package NuvTools.Report
 <h2 id="features">Features</h2>
 <ul>
 <li><strong>Export</strong>: PDF (landscape A4), Excel (.xlsx), CSV with configurable delimiters</li>
-<li><strong>Import</strong>: CSV and fixed-length (positional) file reading with attribute-based mapping</li>
+<li><strong>Import</strong>: CSV and fixed-length (positional) file reading with attribute-based mapping, and Excel (.xlsx) rows keyed by the header row</li>
 <li><strong>Data binding</strong>: Automatic population from object collections via reflection</li>
 <li><strong>Custom converters</strong>: Extensible field conversion with <code>IFieldConverter</code> / <code>FieldConverter&lt;T&gt;</code></li>
 <li><strong>Styling</strong>: Customizable colors, fonts, and formatting</li>
@@ -147,6 +147,7 @@ dotnet add package NuvTools.Report
 <li><strong>Output</strong>: Base64-encoded output for API transmission</li>
 <li><strong>Multi-table</strong>: Documents with separate worksheets/pages</li>
 <li><strong>PDF merging</strong>: Combine multiple PDFs into one</li>
+<li><strong>Documents</strong>: billing documents (invoice, receipt, credit note) and section documents (records, dossiers) rendered to PDF</li>
 <li><strong>DI integration</strong>: <code>AddReportServices()</code> and <code>AddPdfReportServices()</code> extensions</li>
 </ul>
 <h2 id="architecture">Architecture</h2>
@@ -199,7 +200,7 @@ dotnet add package NuvTools.Report
 <pre><code class="lang-csharp">using NuvTools.Report.Sheet.Extensions;
 using NuvTools.Report.Pdf.Extensions;
 
-builder.Services.AddSheetReportServices();       // ICsvReader, ICsvExporter, IExcelExporter
+builder.Services.AddSheetReportServices();       // ICsvReader, ICsvExporter, IExcelExporter, IExcelReader
 builder.Services.AddFixedLengthReportServices(); // IFixedLengthReader
 builder.Services.AddPdfReportServices();         // IPdfExporter, IPdfMerger
 </code></pre>
@@ -291,6 +292,54 @@ many A4 pages as the lines need.</p>
     &quot;BRL&quot;, [new BillingDocumentLine(&quot;Geography API&quot;, 15.50m)], 15.50m, &quot;pt-BR&quot;));
 </code></pre>
 <p>The QuestPDF license applies here too.</p>
+<h3 id="section-documents">Section documents</h3>
+<p><code>ISectionDocumentRenderer</code> (in <code>NuvTools.Report.Documents</code>, implemented by <code>NuvTools.Report.Pdf</code> and registered by
+<code>AddPdfReportServices</code>) renders a document read top to bottom in sections — a record, a dossier, a report — from a
+<code>SectionDocumentModel</code>: the issuer (name and optional PNG/JPEG/SVG logo), the title and subtitle, and the sections,
+each made of blocks:</p>
+<table>
+<thead>
+<tr>
+<th>Block</th>
+<th>Prints</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SectionDocumentHeading</code></td>
+<td>A title for a group of blocks, with an optional lighter detail</td>
+</tr>
+<tr>
+<td><code>SectionDocumentField</code></td>
+<td><code>Label  value</code> on one line (a dash when empty)</td>
+</tr>
+<tr>
+<td><code>SectionDocumentParagraph</code></td>
+<td>Running text, line breaks kept; <code>Tone</code> <code>Muted</code> (small, grey) or <code>Warning</code> (shaded box)</td>
+</tr>
+<tr>
+<td><code>SectionDocumentImage</code></td>
+<td>A picture at its proportions (a signature), with an optional caption</td>
+</tr>
+<tr>
+<td><code>SectionDocumentDivider</code></td>
+<td>A thin rule</td>
+</tr>
+</tbody>
+</table>
+<p>The footer has an optional note on every page, the generation date and author, and the page number.
+<code>SectionDocumentLabels</code> translates the fixed words. An image or logo that cannot be decoded is left out (the
+logo falls back to the issuer's name) instead of failing the document.</p>
+<pre><code class="lang-csharp">var pdf = renderer.Render(new SectionDocumentModel(&quot;Prontuário&quot;, &quot;Clínica Exemplo&quot;,
+[
+    new(&quot;Identificação&quot;, [new SectionDocumentField(&quot;Nome&quot;, &quot;Paciente Exemplo&quot;)]),
+    new(&quot;Alertas&quot;, [new SectionDocumentParagraph(&quot;Alergia: dipirona&quot;, SectionDocumentTone.Warning)])
+], &quot;pt-BR&quot;, Subtitle: &quot;Paciente Exemplo&quot;, IssuedAt: DateTimeOffset.UtcNow,
+   Labels: new SectionDocumentLabels { Page = &quot;Página&quot;, IssuedAt = &quot;Gerado em&quot;, IssuedBy = &quot;por&quot;, Empty = &quot;Nada registrado.&quot; }));
+</code></pre>
+<p><code>HtmlText.ToParagraphs(html)</code> turns rich text from an editor into plain paragraphs for these documents (block
+elements become paragraphs, <code>&lt;br&gt;</code> stays a line break, list items get a bullet, entities are decoded). The QuestPDF
+license applies here too.</p>
 <h3 id="excel-export">Excel Export</h3>
 <pre><code class="lang-csharp">using NuvTools.Report.Sheet.Excel;
 
@@ -307,6 +356,26 @@ public class ReportService(IExcelExporter excelExporter)
         File.WriteAllBytes(&quot;report.xlsx&quot;, bytes);
 
         return base64;
+    }
+}
+</code></pre>
+<h3 id="excel-reading">Excel Reading</h3>
+<p><code>IExcelReader</code> returns one record per row, keyed by the header row (case-insensitive), with each cell's
+text as Excel displays it. Empty cells are left out and empty rows skipped, so a missing key means &quot;no
+value&quot;. Mapping and validation stay with the caller.</p>
+<pre><code class="lang-csharp">using NuvTools.Report.Sheet.Excel;
+
+public class ImportService(IExcelReader excelReader)
+{
+    public void Import(byte[] xlsx)
+    {
+        // First worksheet, header on row 1; pass ExcelReaderOptions to pick SheetName or HeaderRow.
+        var rows = excelReader.ReadBytes(xlsx);
+
+        foreach (var row in rows)
+        {
+            var name = row.TryGetValue(&quot;Name&quot;, out var value) ? value.Trim() : null;
+        }
     }
 }
 </code></pre>
@@ -572,7 +641,7 @@ dotnet test NuvTools.Report.slnx
 │   │   ├── Pdf/                        # IPdfExporter, IPdfMerger
 │   │   ├── Sheet/
 │   │   │   ├── Csv/                    # ICsvReader, ICsvExporter, attributes, options
-│   │   │   └── Excel/                  # IExcelExporter
+│   │   │   └── Excel/                  # IExcelExporter, IExcelReader, ExcelReaderOptions
 │   │   ├── FixedLength/                # IFixedLengthReader, attributes, options
 │   │   ├── Parsing/                    # TrimMode, ParseException, converters (shared)
 │   │   └── Table/Models/               # Document, Table, Info, Style, Body, Row, Cell, Column

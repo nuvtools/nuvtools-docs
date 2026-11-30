@@ -133,6 +133,7 @@
 <li><strong>Simple Registration</strong>: <code>AddDatabase</code> and <code>AddDatabaseByConnectionName</code> extension methods</li>
 <li><strong>Configuration Integration</strong>: Load connection strings from <code>appsettings.json</code></li>
 <li><strong>SQL Server Options</strong>: Configure SQL Server-specific options via <code>SqlServerDbContextOptionsBuilder</code></li>
+<li><strong>Entra ID sign-in on .NET 11</strong>: brings <code>Microsoft.Data.SqlClient.Extensions.Azure</code>, which SqlClient 7 split out, so <code>Authentication=Active Directory Default</code> (managed identity) keeps working with no extra reference</li>
 </ul>
 <pre><code class="lang-bash">dotnet add package NuvTools.Data.EntityFrameworkCore.SqlServer
 </code></pre>
@@ -232,6 +233,16 @@ public class ProductService
         // RemoveAndSaveAsync returns IResult
         return await _context.RemoveAndSaveAsync&lt;Product&gt;(id);
     }
+}
+</code></pre>
+<h3 id="storing-every-date-and-time-in-utc">Storing every date and time in UTC</h3>
+<p>Call <code>StoreDateTimesInUtc()</code> from <code>ConfigureConventions</code> and the database keeps every instant in UTC, explicitly: each <code>DateTimeOffset</code> is written at +00:00 whatever offset it arrived with, and each <code>DateTime</code> is written and read as UTC. Calendar dates belong in <code>DateOnly</code> and are left alone.</p>
+<pre><code class="lang-csharp">using NuvTools.Data.EntityFrameworkCore.Extensions;
+
+protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
+{
+    base.ConfigureConventions(configurationBuilder);
+    configurationBuilder.StoreDateTimesInUtc();
 }
 </code></pre>
 <h3 id="serializing-a-read-then-write-dbcontextbase">Serializing a read-then-write (DbContextBase)</h3>

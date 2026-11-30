@@ -7,6 +7,10 @@ items:
   children:
   - NuvTools.Validation.Brazil.Format.FormatCNPJ(System.String)
   - NuvTools.Validation.Brazil.Format.FormatCPF(System.String)
+  - NuvTools.Validation.Brazil.Format.FormatCPForCNPJ(System.String)
+  - NuvTools.Validation.Brazil.Format.FormatOrOriginal(System.String,System.Func{System.String,System.String})
+  - NuvTools.Validation.Brazil.Format.FormatPhoneNumber(System.String)
+  - NuvTools.Validation.Brazil.Format.FormatZipCode(System.String)
   langs:
   - csharp
   - vb
@@ -17,7 +21,7 @@ items:
   assemblies:
   - NuvTools.Validation
   namespace: NuvTools.Validation.Brazil
-  summary: Provides formatting utilities for Brazilian document numbers.
+  summary: Provides formatting utilities for Brazilian document numbers, phone numbers and ZIP codes.
   example: []
   syntax:
     content: public static class Format
@@ -98,7 +102,12 @@ items:
   assemblies:
   - NuvTools.Validation
   namespace: NuvTools.Validation.Brazil
-  summary: 'Formats a CPF string into the standard Brazilian format: XXX.XXX.XXX-XX'
+  summary: >-
+    Formats a CPF string into the standard Brazilian format: XXX.XXX.XXX-XX.
+
+    Separators in the input are stripped; fewer than 11 digits are padded with leading zeros (a CPF
+
+    kept as a number loses them).
   example:
   - >-
     <pre><code class="lang-csharp">string formatted = "12345678901".FormatCPF();
@@ -109,15 +118,193 @@ items:
     parameters:
     - id: cpf
       type: System.String
-      description: The CPF number as a string (digits only).
+      description: The CPF number as a string (up to 11 digits, with or without separators).
     return:
       type: System.String
       description: The formatted CPF string.
     content.vb: Public Shared Function FormatCPF(cpf As String) As String
   overload: NuvTools.Validation.Brazil.Format.FormatCPF*
+  exceptions:
+  - type: System.ArgumentNullException
+    commentId: T:System.ArgumentNullException
+    description: Thrown when <code class="paramref">cpf</code> is null.
+  - type: System.FormatException
+    commentId: T:System.FormatException
+    description: Thrown when the input has no digits or more than 11.
   nameWithType.vb: Format.FormatCPF(String)
   fullName.vb: NuvTools.Validation.Brazil.Format.FormatCPF(String)
   name.vb: FormatCPF(String)
+- uid: NuvTools.Validation.Brazil.Format.FormatCPForCNPJ(System.String)
+  commentId: M:NuvTools.Validation.Brazil.Format.FormatCPForCNPJ(System.String)
+  id: FormatCPForCNPJ(System.String)
+  isExtensionMethod: true
+  parent: NuvTools.Validation.Brazil.Format
+  langs:
+  - csharp
+  - vb
+  name: FormatCPForCNPJ(string)
+  nameWithType: Format.FormatCPForCNPJ(string)
+  fullName: NuvTools.Validation.Brazil.Format.FormatCPForCNPJ(string)
+  type: Method
+  assemblies:
+  - NuvTools.Validation
+  namespace: NuvTools.Validation.Brazil
+  summary: 'Formats a CPF or a CNPJ, by length: 14 alphanumeric characters are a CNPJ, anything shorter a CPF.'
+  example:
+  - >-
+    <pre><code class="lang-csharp">"12345678901".FormatCPForCNPJ();    // "123.456.789-01"
+
+    "12345678000195".FormatCPForCNPJ(); // "12.345.678/0001-95"</code></pre>
+  syntax:
+    content: public static string FormatCPForCNPJ(this string value)
+    parameters:
+    - id: value
+      type: System.String
+      description: The CPF or CNPJ, with or without separators.
+    return:
+      type: System.String
+      description: The formatted document.
+    content.vb: Public Shared Function FormatCPForCNPJ(value As String) As String
+  overload: NuvTools.Validation.Brazil.Format.FormatCPForCNPJ*
+  exceptions:
+  - type: System.ArgumentNullException
+    commentId: T:System.ArgumentNullException
+    description: Thrown when <code class="paramref">value</code> is null.
+  - type: System.FormatException
+    commentId: T:System.FormatException
+    description: Thrown when the value is neither a CPF nor a CNPJ in size.
+  nameWithType.vb: Format.FormatCPForCNPJ(String)
+  fullName.vb: NuvTools.Validation.Brazil.Format.FormatCPForCNPJ(String)
+  name.vb: FormatCPForCNPJ(String)
+- uid: NuvTools.Validation.Brazil.Format.FormatPhoneNumber(System.String)
+  commentId: M:NuvTools.Validation.Brazil.Format.FormatPhoneNumber(System.String)
+  id: FormatPhoneNumber(System.String)
+  isExtensionMethod: true
+  parent: NuvTools.Validation.Brazil.Format
+  langs:
+  - csharp
+  - vb
+  name: FormatPhoneNumber(string)
+  nameWithType: Format.FormatPhoneNumber(string)
+  fullName: NuvTools.Validation.Brazil.Format.FormatPhoneNumber(string)
+  type: Method
+  assemblies:
+  - NuvTools.Validation
+  namespace: NuvTools.Validation.Brazil
+  summary: >-
+    Formats a Brazilian phone number: (XX) XXXXX-XXXX for a mobile (11 digits), (XX) XXXX-XXXX for a
+
+    landline (10 digits). With the country code (55 in front, 12 or 13 digits), it is kept as <code>+55</code>.
+  example:
+  - >-
+    <pre><code class="lang-csharp">"11999990000".FormatPhoneNumber();     // "(11) 99999-0000"
+
+    "1133334444".FormatPhoneNumber();      // "(11) 3333-4444"
+
+    "+5511999990000".FormatPhoneNumber();  // "+55 (11) 99999-0000"</code></pre>
+  syntax:
+    content: public static string FormatPhoneNumber(this string phoneNumber)
+    parameters:
+    - id: phoneNumber
+      type: System.String
+      description: The phone number, with or without separators.
+    return:
+      type: System.String
+      description: The formatted phone number.
+    content.vb: Public Shared Function FormatPhoneNumber(phoneNumber As String) As String
+  overload: NuvTools.Validation.Brazil.Format.FormatPhoneNumber*
+  exceptions:
+  - type: System.ArgumentNullException
+    commentId: T:System.ArgumentNullException
+    description: Thrown when <code class="paramref">phoneNumber</code> is null.
+  - type: System.FormatException
+    commentId: T:System.FormatException
+    description: Thrown when the number has neither 10 nor 11 digits (plus the optional 55).
+  nameWithType.vb: Format.FormatPhoneNumber(String)
+  fullName.vb: NuvTools.Validation.Brazil.Format.FormatPhoneNumber(String)
+  name.vb: FormatPhoneNumber(String)
+- uid: NuvTools.Validation.Brazil.Format.FormatZipCode(System.String)
+  commentId: M:NuvTools.Validation.Brazil.Format.FormatZipCode(System.String)
+  id: FormatZipCode(System.String)
+  isExtensionMethod: true
+  parent: NuvTools.Validation.Brazil.Format
+  langs:
+  - csharp
+  - vb
+  name: FormatZipCode(string)
+  nameWithType: Format.FormatZipCode(string)
+  fullName: NuvTools.Validation.Brazil.Format.FormatZipCode(string)
+  type: Method
+  assemblies:
+  - NuvTools.Validation
+  namespace: NuvTools.Validation.Brazil
+  summary: Formats a Brazilian ZIP code (CEP) as XXXXX-XXX.
+  example:
+  - <pre><code class="lang-csharp">"01310100".FormatZipCode(); // "01310-100"</code></pre>
+  syntax:
+    content: public static string FormatZipCode(this string zipCode)
+    parameters:
+    - id: zipCode
+      type: System.String
+      description: The ZIP code, with or without the hyphen.
+    return:
+      type: System.String
+      description: The formatted ZIP code.
+    content.vb: Public Shared Function FormatZipCode(zipCode As String) As String
+  overload: NuvTools.Validation.Brazil.Format.FormatZipCode*
+  exceptions:
+  - type: System.ArgumentNullException
+    commentId: T:System.ArgumentNullException
+    description: Thrown when <code class="paramref">zipCode</code> is null.
+  - type: System.FormatException
+    commentId: T:System.FormatException
+    description: Thrown when the input does not contain exactly 8 digits.
+  nameWithType.vb: Format.FormatZipCode(String)
+  fullName.vb: NuvTools.Validation.Brazil.Format.FormatZipCode(String)
+  name.vb: FormatZipCode(String)
+- uid: NuvTools.Validation.Brazil.Format.FormatOrOriginal(System.String,System.Func{System.String,System.String})
+  commentId: M:NuvTools.Validation.Brazil.Format.FormatOrOriginal(System.String,System.Func{System.String,System.String})
+  id: FormatOrOriginal(System.String,System.Func{System.String,System.String})
+  isExtensionMethod: true
+  parent: NuvTools.Validation.Brazil.Format
+  langs:
+  - csharp
+  - vb
+  name: FormatOrOriginal(string?, Func<string, string>)
+  nameWithType: Format.FormatOrOriginal(string?, Func<string, string>)
+  fullName: NuvTools.Validation.Brazil.Format.FormatOrOriginal(string?, System.Func<string, string>)
+  type: Method
+  assemblies:
+  - NuvTools.Validation
+  namespace: NuvTools.Validation.Brazil
+  summary: >-
+    Applies a formatter for display, keeping the value as it is when it does not fit the format and
+
+    returning null for an empty value. For showing stored data that may be incomplete or legacy
+
+    without failing the page or document that shows it.
+  example:
+  - >-
+    <pre><code class="lang-csharp">"11999990000".FormatOrOriginal(Format.FormatPhoneNumber); // "(11) 99999-0000"
+
+    "123".FormatOrOriginal(Format.FormatZipCode);             // "123"</code></pre>
+  syntax:
+    content: public static string? FormatOrOriginal(this string? value, Func<string, string> format)
+    parameters:
+    - id: value
+      type: System.String
+      description: The value to format.
+    - id: format
+      type: System.Func{System.String,System.String}
+      description: The formatter — <xref href="NuvTools.Validation.Brazil.Format.FormatCPF(System.String)" data-throw-if-not-resolved="false"></xref>, <xref href="NuvTools.Validation.Brazil.Format.FormatPhoneNumber(System.String)" data-throw-if-not-resolved="false"></xref>, ...
+    return:
+      type: System.String
+      description: The formatted value, the original value when it does not fit, or null when empty.
+    content.vb: Public Shared Function FormatOrOriginal(value As String, format As Func(Of String, String)) As String
+  overload: NuvTools.Validation.Brazil.Format.FormatOrOriginal*
+  nameWithType.vb: Format.FormatOrOriginal(String, Func(Of String, String))
+  fullName.vb: NuvTools.Validation.Brazil.Format.FormatOrOriginal(String, System.Func(Of String, String))
+  name.vb: FormatOrOriginal(String, Func(Of String, String))
 references:
 - uid: NuvTools.Validation.Brazil
   commentId: N:NuvTools.Validation.Brazil
@@ -416,3 +603,168 @@ references:
   name: FormatCPF
   nameWithType: Format.FormatCPF
   fullName: NuvTools.Validation.Brazil.Format.FormatCPF
+- uid: NuvTools.Validation.Brazil.Format.FormatCPForCNPJ*
+  commentId: Overload:NuvTools.Validation.Brazil.Format.FormatCPForCNPJ
+  href: NuvTools.Validation.Brazil.Format.html#NuvTools_Validation_Brazil_Format_FormatCPForCNPJ_System_String_
+  name: FormatCPForCNPJ
+  nameWithType: Format.FormatCPForCNPJ
+  fullName: NuvTools.Validation.Brazil.Format.FormatCPForCNPJ
+- uid: NuvTools.Validation.Brazil.Format.FormatPhoneNumber*
+  commentId: Overload:NuvTools.Validation.Brazil.Format.FormatPhoneNumber
+  href: NuvTools.Validation.Brazil.Format.html#NuvTools_Validation_Brazil_Format_FormatPhoneNumber_System_String_
+  name: FormatPhoneNumber
+  nameWithType: Format.FormatPhoneNumber
+  fullName: NuvTools.Validation.Brazil.Format.FormatPhoneNumber
+- uid: NuvTools.Validation.Brazil.Format.FormatZipCode*
+  commentId: Overload:NuvTools.Validation.Brazil.Format.FormatZipCode
+  href: NuvTools.Validation.Brazil.Format.html#NuvTools_Validation_Brazil_Format_FormatZipCode_System_String_
+  name: FormatZipCode
+  nameWithType: Format.FormatZipCode
+  fullName: NuvTools.Validation.Brazil.Format.FormatZipCode
+- uid: NuvTools.Validation.Brazil.Format.FormatCPF(System.String)
+  commentId: M:NuvTools.Validation.Brazil.Format.FormatCPF(System.String)
+  isExternal: true
+  href: NuvTools.Validation.Brazil.Format.html#NuvTools_Validation_Brazil_Format_FormatCPF_System_String_
+  name: FormatCPF(string)
+  nameWithType: Format.FormatCPF(string)
+  fullName: NuvTools.Validation.Brazil.Format.FormatCPF(string)
+  nameWithType.vb: Format.FormatCPF(String)
+  fullName.vb: NuvTools.Validation.Brazil.Format.FormatCPF(String)
+  name.vb: FormatCPF(String)
+  spec.csharp:
+  - uid: NuvTools.Validation.Brazil.Format.FormatCPF(System.String)
+    name: FormatCPF
+    href: NuvTools.Validation.Brazil.Format.html#NuvTools_Validation_Brazil_Format_FormatCPF_System_String_
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: NuvTools.Validation.Brazil.Format.FormatCPF(System.String)
+    name: FormatCPF
+    href: NuvTools.Validation.Brazil.Format.html#NuvTools_Validation_Brazil_Format_FormatCPF_System_String_
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: NuvTools.Validation.Brazil.Format.FormatPhoneNumber(System.String)
+  commentId: M:NuvTools.Validation.Brazil.Format.FormatPhoneNumber(System.String)
+  isExternal: true
+  href: NuvTools.Validation.Brazil.Format.html#NuvTools_Validation_Brazil_Format_FormatPhoneNumber_System_String_
+  name: FormatPhoneNumber(string)
+  nameWithType: Format.FormatPhoneNumber(string)
+  fullName: NuvTools.Validation.Brazil.Format.FormatPhoneNumber(string)
+  nameWithType.vb: Format.FormatPhoneNumber(String)
+  fullName.vb: NuvTools.Validation.Brazil.Format.FormatPhoneNumber(String)
+  name.vb: FormatPhoneNumber(String)
+  spec.csharp:
+  - uid: NuvTools.Validation.Brazil.Format.FormatPhoneNumber(System.String)
+    name: FormatPhoneNumber
+    href: NuvTools.Validation.Brazil.Format.html#NuvTools_Validation_Brazil_Format_FormatPhoneNumber_System_String_
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: NuvTools.Validation.Brazil.Format.FormatPhoneNumber(System.String)
+    name: FormatPhoneNumber
+    href: NuvTools.Validation.Brazil.Format.html#NuvTools_Validation_Brazil_Format_FormatPhoneNumber_System_String_
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: NuvTools.Validation.Brazil.Format.FormatOrOriginal*
+  commentId: Overload:NuvTools.Validation.Brazil.Format.FormatOrOriginal
+  href: NuvTools.Validation.Brazil.Format.html#NuvTools_Validation_Brazil_Format_FormatOrOriginal_System_String_System_Func_System_String_System_String__
+  name: FormatOrOriginal
+  nameWithType: Format.FormatOrOriginal
+  fullName: NuvTools.Validation.Brazil.Format.FormatOrOriginal
+- uid: System.Func{System.String,System.String}
+  commentId: T:System.Func{System.String,System.String}
+  parent: System
+  definition: System.Func`2
+  href: https://learn.microsoft.com/dotnet/api/system.func-2
+  name: Func<string, string>
+  nameWithType: Func<string, string>
+  fullName: System.Func<string, string>
+  nameWithType.vb: Func(Of String, String)
+  fullName.vb: System.Func(Of String, String)
+  name.vb: Func(Of String, String)
+  spec.csharp:
+  - uid: System.Func`2
+    name: Func
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.func-2
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '>'
+  spec.vb:
+  - uid: System.Func`2
+    name: Func
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.func-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: System.Func`2
+  commentId: T:System.Func`2
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.func-2
+  name: Func<T, TResult>
+  nameWithType: Func<T, TResult>
+  fullName: System.Func<T, TResult>
+  nameWithType.vb: Func(Of T, TResult)
+  fullName.vb: System.Func(Of T, TResult)
+  name.vb: Func(Of T, TResult)
+  spec.csharp:
+  - uid: System.Func`2
+    name: Func
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.func-2
+  - name: <
+  - name: T
+  - name: ','
+  - name: " "
+  - name: TResult
+  - name: '>'
+  spec.vb:
+  - uid: System.Func`2
+    name: Func
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.func-2
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: ','
+  - name: " "
+  - name: TResult
+  - name: )

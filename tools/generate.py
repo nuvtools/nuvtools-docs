@@ -32,22 +32,25 @@ AREAS = [
     {
         "key": "foundation",
         "title": "Foundation",
-        "intro": "The building blocks every other package leans on: a standard result type, common helpers, "
-        "bilingual resources and validation of Brazilian documents.",
+        "intro": "The building blocks every other package leans on: a standard result type, common helpers "
+        "with time-zone conversions on TimeProvider, bilingual resources, and validation and formatting of "
+        "Brazilian documents, phones and postal codes.",
         "repos": [("nuvtools-common", "NuvTools.Common"), ("nuvtools-resources", "NuvTools.Resources"), ("nuvtools-validation", "NuvTools.Validation")],
     },
     {
         "key": "data",
         "title": "Data",
         "intro": "Paging, sorting and filtering that work on any IQueryable, and an Entity Framework Core base "
-        "with CRUD, transactions and bulk operations, ready for SQL Server and PostgreSQL.",
+        "with CRUD, transactions, bulk operations and a convention that keeps every date and time in UTC, "
+        "ready for SQL Server (with Entra ID sign-in) and PostgreSQL.",
         "repos": [("nuvtools-data", "NuvTools.Data")],
     },
     {
         "key": "web",
         "title": "ASP.NET Core and Blazor",
         "intro": "Helpers for ASP.NET Core applications and Blazor clients: CRUD service bases, composite "
-        "localization, JavaScript interop and MudBlazor components.",
+        "localization, JavaScript interop, MudBlazor components, and Blazor components for signature "
+        "capture, QR codes (SVG and PNG, no third-party encoder) and text comparison.",
         "repos": [("nuvtools-aspnetcore", "NuvTools.AspNetCore")],
     },
     {
@@ -67,8 +70,8 @@ AREAS = [
     {
         "key": "report",
         "title": "Reports",
-        "intro": "One report model, bound from your own classes, exported to PDF, Excel and CSV, plus readers "
-        "for CSV and fixed-length files.",
+        "intro": "One report model, bound from your own classes, exported to PDF, Excel and CSV; section "
+        "documents such as records and dossiers in PDF; and readers for Excel, CSV and fixed-length files.",
         "repos": [("nuvtools-report", "NuvTools.Report")],
     },
     {

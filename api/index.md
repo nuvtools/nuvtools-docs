@@ -11,7 +11,7 @@ Every public type of the published packages, generated from their source (identi
 
 ## Foundation
 
-The building blocks every other package leans on: a standard result type, common helpers, bilingual resources and validation of Brazilian documents. See the [overview and guides](../guides/foundation/index.md).
+The building blocks every other package leans on: a standard result type, common helpers with time-zone conversions on TimeProvider, bilingual resources, and validation and formatting of Brazilian documents, phones and postal codes. See the [overview and guides](../guides/foundation/index.md).
 
 - <xref:NuvTools.Common.Dates>
 - <xref:NuvTools.Common.Dates.Enumerations>
@@ -42,9 +42,10 @@ The building blocks every other package leans on: a standard result type, common
 
 ## Data
 
-Paging, sorting and filtering that work on any IQueryable, and an Entity Framework Core base with CRUD, transactions and bulk operations, ready for SQL Server and PostgreSQL. See the [overview and guides](../guides/data/index.md).
+Paging, sorting and filtering that work on any IQueryable, and an Entity Framework Core base with CRUD, transactions, bulk operations and a convention that keeps every date and time in UTC, ready for SQL Server (with Entra ID sign-in) and PostgreSQL. See the [overview and guides](../guides/data/index.md).
 
 - <xref:NuvTools.Data.EntityFrameworkCore.Context>
+- <xref:NuvTools.Data.EntityFrameworkCore.Conventions>
 - <xref:NuvTools.Data.EntityFrameworkCore.Design>
 - <xref:NuvTools.Data.EntityFrameworkCore.Extensions>
 - <xref:NuvTools.Data.EntityFrameworkCore.Paging>
@@ -61,7 +62,7 @@ Paging, sorting and filtering that work on any IQueryable, and an Entity Framewo
 
 ## ASP.NET Core and Blazor
 
-Helpers for ASP.NET Core applications and Blazor clients: CRUD service bases, composite localization, JavaScript interop and MudBlazor components. See the [overview and guides](../guides/web/index.md).
+Helpers for ASP.NET Core applications and Blazor clients: CRUD service bases, composite localization, JavaScript interop, MudBlazor components, and Blazor components for signature capture, QR codes (SVG and PNG, no third-party encoder) and text comparison. See the [overview and guides](../guides/web/index.md).
 
 - <xref:NuvTools.AspNetCore.Blazor.Components>
 - <xref:NuvTools.AspNetCore.Blazor.Extensions>
@@ -141,7 +142,7 @@ Three transport-neutral contracts, e-mail, messaging and real time, each with it
 
 ## Reports
 
-One report model, bound from your own classes, exported to PDF, Excel and CSV, plus readers for CSV and fixed-length files. See the [overview and guides](../guides/report/index.md).
+One report model, bound from your own classes, exported to PDF, Excel and CSV; section documents such as records and dossiers in PDF; and readers for Excel, CSV and fixed-length files. See the [overview and guides](../guides/report/index.md).
 
 - <xref:NuvTools.Report.Documents>
 - <xref:NuvTools.Report.FixedLength>

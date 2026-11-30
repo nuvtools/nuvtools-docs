@@ -82,6 +82,28 @@ docfx build docfx.json --serve
 When a project is removed or renamed, delete `api/` and `_site/` before steps 2 and 3, so its old
 pages do not stay in the site.
 
+### Running step 2 on a machine with the .NET 11 SDK
+
+Two things get in the way, and both are set only for the shell that runs `docfx metadata`:
+
+- **docfx loads the newest SDK it finds**, and the .NET 11 Razor generator fails inside it
+  (`ReferencesNewerCompiler`, then `CS0115` on every component). Point `DOTNET_ROOT` and `PATH` at
+  a dotnet folder that holds only a .NET 10 SDK. It can be built from the installed one with
+  junctions (`dotnet.exe` copied; `host`, `shared`, `packs`, `sdk-manifests` and `sdk\10.0.x`
+  linked), so nothing is downloaded twice.
+- **The restore covers every target framework**, and a .NET 10 SDK refuses `net11.0`
+  (`NETSDK1045`). A one-line MSBuild file, passed through an environment variable, narrows the
+  restore to `net10.0` without touching any project:
+
+```powershell
+# net10only.targets: <Project><PropertyGroup><TargetFrameworks>net10.0</TargetFrameworks></PropertyGroup></Project>
+$env:DOTNET_ROOT = "<folder with only the .NET 10 SDK>"
+$env:DOTNET_MULTILEVEL_LOOKUP = "0"
+$env:PATH = "$env:DOTNET_ROOT;$env:PATH"
+$env:CustomAfterMicrosoftCommonCrossTargetingTargets = "<path to net10only.targets>"
+docfx metadata docfx.json
+```
+
 ## Publishing
 
 Commit the regenerated files together with `_site/` and push to `main`. The

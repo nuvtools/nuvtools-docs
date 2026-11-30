@@ -46,7 +46,12 @@ items:
   assemblies:
   - NuvTools.Common
   namespace: NuvTools.Common.Dates
-  summary: Registers <xref href="NuvTools.Common.Dates.IDateTimeService" data-throw-if-not-resolved="false"></xref> as a singleton with a specified <xref href="NuvTools.Common.Dates.Enumerations.TimeZoneRegion" data-throw-if-not-resolved="false"></xref>.
+  summary: >-
+    Registers <xref href="NuvTools.Common.Dates.IDateTimeService" data-throw-if-not-resolved="false"></xref> as a singleton for the given <xref href="NuvTools.Common.Dates.Enumerations.TimeZoneRegion" data-throw-if-not-resolved="false"></xref>, reading
+
+    the clock from the registered <xref href="System.TimeProvider" data-throw-if-not-resolved="false"></xref>. <xref href="System.TimeProvider.System" data-throw-if-not-resolved="false"></xref> is registered
+
+    when none is, so a host or a test can register its own (e.g. <code>FakeTimeProvider</code>) instead.
   example: []
   syntax:
     content: public static IServiceCollection AddDateTimeService(this IServiceCollection services, TimeZoneRegion region = TimeZoneRegion.Brasilia)
@@ -334,6 +339,21 @@ references:
   name: TimeZoneRegion
   nameWithType: TimeZoneRegion
   fullName: NuvTools.Common.Dates.Enumerations.TimeZoneRegion
+- uid: System.TimeProvider
+  commentId: T:System.TimeProvider
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.timeprovider
+  name: TimeProvider
+  nameWithType: TimeProvider
+  fullName: System.TimeProvider
+- uid: System.TimeProvider.System
+  commentId: P:System.TimeProvider.System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.timeprovider.system
+  name: System
+  nameWithType: TimeProvider.System
+  fullName: System.TimeProvider.System
 - uid: NuvTools.Common.Dates.DateTimeServiceCollectionExtensions.AddDateTimeService*
   commentId: Overload:NuvTools.Common.Dates.DateTimeServiceCollectionExtensions.AddDateTimeService
   href: NuvTools.Common.Dates.DateTimeServiceCollectionExtensions.html#NuvTools_Common_Dates_DateTimeServiceCollectionExtensions_AddDateTimeService_Microsoft_Extensions_DependencyInjection_IServiceCollection_NuvTools_Common_Dates_Enumerations_TimeZoneRegion_

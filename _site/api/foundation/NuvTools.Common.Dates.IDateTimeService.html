@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Interface IDateTimeService | Nuv Tools Framework ">
       
-      <meta name="description" content="Provides a timezone-aware abstraction for system date and time operations.">
+      <meta name="description" content="The current time and a configured time zone (), for code that needs the time people live by: &amp;quot;today&amp;quot; for a due date, a time printed on a document. The clock itself comes from a , so a test can drive it with a fake one.">
       <link rel="icon" href="../../images/icon.png">
       <link rel="stylesheet" href="../../public/docfx.min.css">
       <link rel="stylesheet" href="../../public/main.css">
@@ -97,7 +97,9 @@ Interface IDateTimeService
   <dl><dt>Assembly</dt><dd>NuvTools.Common.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"><p>Provides a timezone-aware abstraction for system date and time operations.</p>
+  <div class="markdown summary"><p>The current time and a configured time zone (<a class="xref" href="NuvTools.Common.Dates.IDateTimeService.html#NuvTools_Common_Dates_IDateTimeService_Region">Region</a>), for code that needs the time people
+live by: &quot;today&quot; for a due date, a time printed on a document. The clock itself comes from a
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.timeprovider">TimeProvider</a>, so a test can drive it with a fake one.</p>
 </div>
   <div class="markdown conceptual"></div>
 
@@ -131,6 +133,12 @@ Interface IDateTimeService
 
 
 
+  <h2 id="NuvTools_Common_Dates_IDateTimeService_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>Instants (<a class="xref" href="NuvTools.Common.Dates.IDateTimeService.html#NuvTools_Common_Dates_IDateTimeService_UtcNowOffset">UtcNowOffset</a>, <a class="xref" href="NuvTools.Common.Dates.IDateTimeService.html#NuvTools_Common_Dates_IDateTimeService_NowOffset">NowOffset</a>, the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.datetimeoffset">DateTimeOffset</a>
+conversions) carry their offset and compare correctly whatever zone they are shown in. Wall-clock values
+(<a class="xref" href="NuvTools.Common.Dates.IDateTimeService.html#NuvTools_Common_Dates_IDateTimeService_Now">Now</a>, the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.datetime">DateTime</a> conversions) are the time on a clock in the region, with no
+offset. Store instants in UTC.</p>
+</div>
 
 
   <h2 class="section" id="properties">Properties
@@ -144,7 +152,7 @@ Interface IDateTimeService
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Current local DateTime based on configured region.</p>
+  <div class="markdown level1 summary"><p>The current wall-clock time in the configured region.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -176,7 +184,7 @@ Interface IDateTimeService
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Current local DateTimeOffset based on configured region.</p>
+  <div class="markdown level1 summary"><p>The current instant with the region's offset (e.g. -03:00 in Brasília).</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -208,7 +216,7 @@ Interface IDateTimeService
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Configured timezone region.</p>
+  <div class="markdown level1 summary"><p>The configured region.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -233,6 +241,71 @@ Interface IDateTimeService
 
 
 
+  <a id="NuvTools_Common_Dates_IDateTimeService_TimeZone_" data-uid="NuvTools.Common.Dates.IDateTimeService.TimeZone*"></a>
+
+  <h3 id="NuvTools_Common_Dates_IDateTimeService_TimeZone" data-uid="NuvTools.Common.Dates.IDateTimeService.TimeZone">
+  TimeZone
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The configured region's time zone.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">TimeZoneInfo TimeZone { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.timezoneinfo">TimeZoneInfo</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NuvTools_Common_Dates_IDateTimeService_Today_" data-uid="NuvTools.Common.Dates.IDateTimeService.Today*"></a>
+
+  <h3 id="NuvTools_Common_Dates_IDateTimeService_Today" data-uid="NuvTools.Common.Dates.IDateTimeService.Today">
+  Today
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Today's date in the configured region. A server usually runs in UTC, where after 21:00 in Brasília the
+date is already tomorrow; read calendar dates (&quot;overdue&quot;, &quot;not in the future&quot;) against this one.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">DateOnly Today { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.dateonly">DateOnly</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
   <a id="NuvTools_Common_Dates_IDateTimeService_UtcNow_" data-uid="NuvTools.Common.Dates.IDateTimeService.UtcNow*"></a>
 
   <h3 id="NuvTools_Common_Dates_IDateTimeService_UtcNow" data-uid="NuvTools.Common.Dates.IDateTimeService.UtcNow">
@@ -240,7 +313,7 @@ Interface IDateTimeService
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Current UTC DateTime.</p>
+  <div class="markdown level1 summary"><p>The current instant as a UTC <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.datetime">DateTime</a>.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -272,7 +345,7 @@ Interface IDateTimeService
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Current UTC DateTimeOffset.</p>
+  <div class="markdown level1 summary"><p>The current instant at +00:00.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -308,7 +381,7 @@ Interface IDateTimeService
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Converts UTC DateTime to local region time.</p>
+  <div class="markdown level1 summary"><p>Converts a UTC <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.datetime">DateTime</a> to the region's wall-clock time.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -345,7 +418,7 @@ Interface IDateTimeService
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Converts UTC DateTimeOffset to local region time.</p>
+  <div class="markdown level1 summary"><p>Returns the same instant with the region's offset.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -382,7 +455,7 @@ Interface IDateTimeService
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Converts local DateTime to UTC.</p>
+  <div class="markdown level1 summary"><p>Converts the region's wall-clock time to a UTC <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.datetime">DateTime</a>.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -419,7 +492,7 @@ Interface IDateTimeService
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Converts local DateTimeOffset to UTC.</p>
+  <div class="markdown level1 summary"><p>Returns the same instant at +00:00.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 

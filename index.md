@@ -7,7 +7,7 @@ description: Open source .NET libraries by Nuv Tools — data, ASP.NET Core and 
 <div class="nt-hero">
   <span class="nt-hero__kicker">Open source · MIT</span>
   <h1>Nuv Tools Framework</h1>
-  <p>The .NET libraries behind every Nuv Tools product: data, ASP.NET Core and Blazor, security and identity, notifications, reports, storage and payments. Neutral contracts, one package per provider, ready for .NET 8, 9 and 10.</p>
+  <p>The .NET libraries behind every Nuv Tools product: data, ASP.NET Core and Blazor, security and identity, notifications, reports, storage and payments. Neutral contracts, one package per provider, ready for .NET 8, 9, 10 and 11.</p>
   <div class="nt-hero__actions">
     <a class="nt-btn" href="articles/getting-started.md"><i class="bi bi-rocket-takeoff"></i> Get started</a>
     <a class="nt-btn nt-btn--light" href="api/index.md"><i class="bi bi-braces"></i> API reference</a>
@@ -17,7 +17,7 @@ description: Open source .NET libraries by Nuv Tools — data, ASP.NET Core and 
 </div>
 
 <div class="nt-stats">
-  <div><strong>40</strong><span>packages on NuGet</span></div>
+  <div><strong>42</strong><span>packages on NuGet</span></div>
   <div><strong>200k+</strong><span>downloads</span></div>
   <div><strong>8</strong><span>areas</span></div>
   <div><strong>.NET 11</strong><span>and 8, 9, 10</span></div>
@@ -26,12 +26,12 @@ description: Open source .NET libraries by Nuv Tools — data, ASP.NET Core and 
 ## Explore by area
 
 <div class="nt-cards">
-  <a class="nt-card" href="guides/foundation/index.md"><i class="bi bi-bricks"></i><strong>Foundation</strong><span>Result pattern, common helpers, bilingual resources and Brazilian document validation.</span></a>
-  <a class="nt-card" href="guides/data/index.md"><i class="bi bi-database"></i><strong>Data</strong><span>Paging and filtering, and an EF Core base for SQL Server and PostgreSQL.</span></a>
-  <a class="nt-card" href="guides/web/index.md"><i class="bi bi-window-stack"></i><strong>ASP.NET Core and Blazor</strong><span>CRUD services, localization, JavaScript interop and MudBlazor components.</span></a>
+  <a class="nt-card" href="guides/foundation/index.md"><i class="bi bi-bricks"></i><strong>Foundation</strong><span>Result pattern, common helpers, bilingual resources, and Brazilian document validation and formatting.</span></a>
+  <a class="nt-card" href="guides/data/index.md"><i class="bi bi-database"></i><strong>Data</strong><span>Paging and filtering, and an EF Core base for SQL Server and PostgreSQL that keeps dates in UTC.</span></a>
+  <a class="nt-card" href="guides/web/index.md"><i class="bi bi-window-stack"></i><strong>ASP.NET Core and Blazor</strong><span>CRUD services, localization, JavaScript interop, MudBlazor, signature pad, QR codes and text diff.</span></a>
   <a class="nt-card" href="guides/security/index.md"><i class="bi bi-shield-lock"></i><strong>Security and identity</strong><span>JWT, cryptography, CAPTCHA, ASP.NET Identity, Key Vault signing and ICP-Brasil.</span></a>
   <a class="nt-card" href="guides/notification/index.md"><i class="bi bi-bell"></i><strong>Notifications</strong><span>E-mail, messaging and real time on SMTP, Twilio, Service Bus and SignalR.</span></a>
-  <a class="nt-card" href="guides/report/index.md"><i class="bi bi-file-earmark-bar-graph"></i><strong>Reports</strong><span>PDF, Excel and CSV from your own models, and fixed-length file reading.</span></a>
+  <a class="nt-card" href="guides/report/index.md"><i class="bi bi-file-earmark-bar-graph"></i><strong>Reports</strong><span>PDF, Excel and CSV from your own models, section documents, and Excel and fixed-length reading.</span></a>
   <a class="nt-card" href="guides/storage/index.md"><i class="bi bi-hdd-stack"></i><strong>Storage and ledger</strong><span>Blob storage and a tamper-evident ledger on Azure.</span></a>
   <a class="nt-card" href="guides/payment/index.md"><i class="bi bi-credit-card"></i><strong>Payments</strong><span>Neutral charge and payout contracts with Stripe and Omie clients.</span></a>
 </div>

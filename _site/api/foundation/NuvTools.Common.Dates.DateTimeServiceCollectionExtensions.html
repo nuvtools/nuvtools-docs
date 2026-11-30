@@ -160,7 +160,9 @@ Class DateTimeServiceCollectionExtensions
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Registers <a class="xref" href="NuvTools.Common.Dates.IDateTimeService.html">IDateTimeService</a> as a singleton with a specified <a class="xref" href="NuvTools.Common.Dates.Enumerations.TimeZoneRegion.html">TimeZoneRegion</a>.</p>
+  <div class="markdown level1 summary"><p>Registers <a class="xref" href="NuvTools.Common.Dates.IDateTimeService.html">IDateTimeService</a> as a singleton for the given <a class="xref" href="NuvTools.Common.Dates.Enumerations.TimeZoneRegion.html">TimeZoneRegion</a>, reading
+the clock from the registered <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.timeprovider">TimeProvider</a>. <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.timeprovider.system">System</a> is registered
+when none is, so a host or a test can register its own (e.g. <code>FakeTimeProvider</code>) instead.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 

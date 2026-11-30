@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="Class SystemDateTimeService | Nuv Tools Framework ">
       
-      <meta name="description" content="Default implementation of  using .">
+      <meta name="description" content="Default : the clock comes from a  ( unless one is given) and the zone from a .">
       <link rel="icon" href="../../images/icon.png">
       <link rel="stylesheet" href="../../public/docfx.min.css">
       <link rel="stylesheet" href="../../public/main.css">
@@ -97,7 +97,8 @@ Class SystemDateTimeService
   <dl><dt>Assembly</dt><dd>NuvTools.Common.dll</dd></dl>
   </div>
 
-  <div class="markdown summary"><p>Default implementation of <a class="xref" href="NuvTools.Common.Dates.IDateTimeService.html">IDateTimeService</a> using <a class="xref" href="NuvTools.Common.Dates.TimeZoneExtensions.html">TimeZoneExtensions</a>.</p>
+  <div class="markdown summary"><p>Default <a class="xref" href="NuvTools.Common.Dates.IDateTimeService.html">IDateTimeService</a>: the clock comes from a <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.timeprovider">TimeProvider</a>
+(<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.timeprovider.system">System</a> unless one is given) and the zone from a <a class="xref" href="NuvTools.Common.Dates.Enumerations.TimeZoneRegion.html">TimeZoneRegion</a>.</p>
 </div>
   <div class="markdown conceptual"></div>
 
@@ -182,7 +183,7 @@ Class SystemDateTimeService
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Default implementation of <a class="xref" href="NuvTools.Common.Dates.IDateTimeService.html">IDateTimeService</a> using <a class="xref" href="NuvTools.Common.Dates.TimeZoneExtensions.html">TimeZoneExtensions</a>.</p>
+  <div class="markdown level1 summary"><p>Uses the system clock.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -193,6 +194,40 @@ Class SystemDateTimeService
   <h4 class="section">Parameters</h4>
   <dl class="parameters">
     <dt><code>region</code> <a class="xref" href="NuvTools.Common.Dates.Enumerations.TimeZoneRegion.html">TimeZoneRegion</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NuvTools_Common_Dates_SystemDateTimeService__ctor_" data-uid="NuvTools.Common.Dates.SystemDateTimeService.#ctor*"></a>
+
+  <h3 id="NuvTools_Common_Dates_SystemDateTimeService__ctor_NuvTools_Common_Dates_Enumerations_TimeZoneRegion_System_TimeProvider_" data-uid="NuvTools.Common.Dates.SystemDateTimeService.#ctor(NuvTools.Common.Dates.Enumerations.TimeZoneRegion,System.TimeProvider)">
+  SystemDateTimeService(TimeZoneRegion, TimeProvider)
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Uses the given clock, e.g. a <code>FakeTimeProvider</code> in a test.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SystemDateTimeService(TimeZoneRegion region, TimeProvider timeProvider)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>region</code> <a class="xref" href="NuvTools.Common.Dates.Enumerations.TimeZoneRegion.html">TimeZoneRegion</a></dt>
+    <dd></dd>
+    <dt><code>timeProvider</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.timeprovider">TimeProvider</a></dt>
     <dd></dd>
   </dl>
 
@@ -218,7 +253,7 @@ Class SystemDateTimeService
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Current local DateTime based on configured region.</p>
+  <div class="markdown level1 summary"><p>The current wall-clock time in the configured region.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -250,7 +285,7 @@ Class SystemDateTimeService
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Current local DateTimeOffset based on configured region.</p>
+  <div class="markdown level1 summary"><p>The current instant with the region's offset (e.g. -03:00 in Brasília).</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -282,7 +317,7 @@ Class SystemDateTimeService
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Configured timezone region.</p>
+  <div class="markdown level1 summary"><p>The configured region.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -307,6 +342,71 @@ Class SystemDateTimeService
 
 
 
+  <a id="NuvTools_Common_Dates_SystemDateTimeService_TimeZone_" data-uid="NuvTools.Common.Dates.SystemDateTimeService.TimeZone*"></a>
+
+  <h3 id="NuvTools_Common_Dates_SystemDateTimeService_TimeZone" data-uid="NuvTools.Common.Dates.SystemDateTimeService.TimeZone">
+  TimeZone
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The configured region's time zone.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public TimeZoneInfo TimeZone { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.timezoneinfo">TimeZoneInfo</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="NuvTools_Common_Dates_SystemDateTimeService_Today_" data-uid="NuvTools.Common.Dates.SystemDateTimeService.Today*"></a>
+
+  <h3 id="NuvTools_Common_Dates_SystemDateTimeService_Today" data-uid="NuvTools.Common.Dates.SystemDateTimeService.Today">
+  Today
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Today's date in the configured region. A server usually runs in UTC, where after 21:00 in Brasília the
+date is already tomorrow; read calendar dates (&quot;overdue&quot;, &quot;not in the future&quot;) against this one.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public DateOnly Today { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.dateonly">DateOnly</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
   <a id="NuvTools_Common_Dates_SystemDateTimeService_UtcNow_" data-uid="NuvTools.Common.Dates.SystemDateTimeService.UtcNow*"></a>
 
   <h3 id="NuvTools_Common_Dates_SystemDateTimeService_UtcNow" data-uid="NuvTools.Common.Dates.SystemDateTimeService.UtcNow">
@@ -314,7 +414,7 @@ Class SystemDateTimeService
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Current UTC DateTime.</p>
+  <div class="markdown level1 summary"><p>The current instant as a UTC <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.datetime">DateTime</a>.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -346,7 +446,7 @@ Class SystemDateTimeService
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Current UTC DateTimeOffset.</p>
+  <div class="markdown level1 summary"><p>The current instant at +00:00.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -382,7 +482,7 @@ Class SystemDateTimeService
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Converts UTC DateTime to local region time.</p>
+  <div class="markdown level1 summary"><p>Converts a UTC <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.datetime">DateTime</a> to the region's wall-clock time.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -419,7 +519,7 @@ Class SystemDateTimeService
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Converts UTC DateTimeOffset to local region time.</p>
+  <div class="markdown level1 summary"><p>Returns the same instant with the region's offset.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -456,7 +556,7 @@ Class SystemDateTimeService
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Converts local DateTime to UTC.</p>
+  <div class="markdown level1 summary"><p>Converts the region's wall-clock time to a UTC <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.datetime">DateTime</a>.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
@@ -493,7 +593,7 @@ Class SystemDateTimeService
   
   </h3>
 
-  <div class="markdown level1 summary"><p>Converts local DateTimeOffset to UTC.</p>
+  <div class="markdown level1 summary"><p>Returns the same instant at +00:00.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 

@@ -23,7 +23,7 @@ Install-Package NuvTools.Validation
 
 - **General Validators**: Email, numeric types (int, long, decimal), Base64/Data URI validation
 - **Brazilian Document Validators**: CPF, CNPJ (including the new RFB alphanumeric format), mobile phone, and ZIP code (CEP) validation
-- **Document Formatting**: CPF and CNPJ formatting helpers
+- **Formatting**: CPF, CNPJ, phone number and CEP formatting helpers
 - **Data Annotations**: CPF/CNPJ validation attributes, password complexity attributes
 - **Localized Messages**: Validation messages in English and Portuguese (pt-BR)
 
@@ -82,7 +82,24 @@ string formatted = "12345678901".FormatCPF();
 // Format CNPJ
 string formatted = "12345678000195".FormatCNPJ();
 // Output: 12.345.678/0001-95
+
+// CPF or CNPJ, by length
+"12345678000195".FormatCPForCNPJ();   // 12.345.678/0001-95
+
+// Phone: mobile (11 digits), landline (10), optional +55
+"11999990000".FormatPhoneNumber();    // (11) 99999-0000
+"1133334444".FormatPhoneNumber();     // (11) 3333-4444
+"5511999990000".FormatPhoneNumber();  // +55 (11) 99999-0000
+
+// CEP
+"01310100".FormatZipCode();           // 01310-100
+
+// For display of stored data: the value as it is when it does not fit, null when empty
+patient.MobilePhone.FormatOrOriginal(Format.FormatPhoneNumber);
 ```
+
+Every formatter strips separators from its input and throws `FormatException` when the value does not fit
+(`FormatCPF` pads fewer than 11 digits with leading zeros, since a CPF kept as a number loses them).
 
 ### Data Annotations
 

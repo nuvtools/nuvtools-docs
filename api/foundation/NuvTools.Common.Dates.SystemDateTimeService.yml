@@ -6,6 +6,7 @@ items:
   parent: NuvTools.Common.Dates
   children:
   - NuvTools.Common.Dates.SystemDateTimeService.#ctor(NuvTools.Common.Dates.Enumerations.TimeZoneRegion)
+  - NuvTools.Common.Dates.SystemDateTimeService.#ctor(NuvTools.Common.Dates.Enumerations.TimeZoneRegion,System.TimeProvider)
   - NuvTools.Common.Dates.SystemDateTimeService.ConvertFromUtc(System.DateTime)
   - NuvTools.Common.Dates.SystemDateTimeService.ConvertFromUtc(System.DateTimeOffset)
   - NuvTools.Common.Dates.SystemDateTimeService.ConvertToUtc(System.DateTime)
@@ -13,6 +14,8 @@ items:
   - NuvTools.Common.Dates.SystemDateTimeService.Now
   - NuvTools.Common.Dates.SystemDateTimeService.NowOffset
   - NuvTools.Common.Dates.SystemDateTimeService.Region
+  - NuvTools.Common.Dates.SystemDateTimeService.TimeZone
+  - NuvTools.Common.Dates.SystemDateTimeService.Today
   - NuvTools.Common.Dates.SystemDateTimeService.UtcNow
   - NuvTools.Common.Dates.SystemDateTimeService.UtcNowOffset
   langs:
@@ -25,7 +28,10 @@ items:
   assemblies:
   - NuvTools.Common
   namespace: NuvTools.Common.Dates
-  summary: Default implementation of <xref href="NuvTools.Common.Dates.IDateTimeService" data-throw-if-not-resolved="false"></xref> using <xref href="NuvTools.Common.Dates.TimeZoneExtensions" data-throw-if-not-resolved="false"></xref>.
+  summary: >-
+    Default <xref href="NuvTools.Common.Dates.IDateTimeService" data-throw-if-not-resolved="false"></xref>: the clock comes from a <xref href="System.TimeProvider" data-throw-if-not-resolved="false"></xref>
+
+    (<xref href="System.TimeProvider.System" data-throw-if-not-resolved="false"></xref> unless one is given) and the zone from a <xref href="NuvTools.Common.Dates.Enumerations.TimeZoneRegion" data-throw-if-not-resolved="false"></xref>.
   example: []
   syntax:
     content: 'public class SystemDateTimeService : IDateTimeService'
@@ -61,7 +67,7 @@ items:
   assemblies:
   - NuvTools.Common
   namespace: NuvTools.Common.Dates
-  summary: Default implementation of <xref href="NuvTools.Common.Dates.IDateTimeService" data-throw-if-not-resolved="false"></xref> using <xref href="NuvTools.Common.Dates.TimeZoneExtensions" data-throw-if-not-resolved="false"></xref>.
+  summary: Uses the system clock.
   example: []
   syntax:
     content: public SystemDateTimeService(TimeZoneRegion region = TimeZoneRegion.Brasilia)
@@ -73,6 +79,34 @@ items:
   nameWithType.vb: SystemDateTimeService.New(TimeZoneRegion)
   fullName.vb: NuvTools.Common.Dates.SystemDateTimeService.New(NuvTools.Common.Dates.Enumerations.TimeZoneRegion)
   name.vb: New(TimeZoneRegion)
+- uid: NuvTools.Common.Dates.SystemDateTimeService.#ctor(NuvTools.Common.Dates.Enumerations.TimeZoneRegion,System.TimeProvider)
+  commentId: M:NuvTools.Common.Dates.SystemDateTimeService.#ctor(NuvTools.Common.Dates.Enumerations.TimeZoneRegion,System.TimeProvider)
+  id: '#ctor(NuvTools.Common.Dates.Enumerations.TimeZoneRegion,System.TimeProvider)'
+  parent: NuvTools.Common.Dates.SystemDateTimeService
+  langs:
+  - csharp
+  - vb
+  name: SystemDateTimeService(TimeZoneRegion, TimeProvider)
+  nameWithType: SystemDateTimeService.SystemDateTimeService(TimeZoneRegion, TimeProvider)
+  fullName: NuvTools.Common.Dates.SystemDateTimeService.SystemDateTimeService(NuvTools.Common.Dates.Enumerations.TimeZoneRegion, System.TimeProvider)
+  type: Constructor
+  assemblies:
+  - NuvTools.Common
+  namespace: NuvTools.Common.Dates
+  summary: Uses the given clock, e.g. a <code>FakeTimeProvider</code> in a test.
+  example: []
+  syntax:
+    content: public SystemDateTimeService(TimeZoneRegion region, TimeProvider timeProvider)
+    parameters:
+    - id: region
+      type: NuvTools.Common.Dates.Enumerations.TimeZoneRegion
+    - id: timeProvider
+      type: System.TimeProvider
+    content.vb: Public Sub New(region As TimeZoneRegion, timeProvider As TimeProvider)
+  overload: NuvTools.Common.Dates.SystemDateTimeService.#ctor*
+  nameWithType.vb: SystemDateTimeService.New(TimeZoneRegion, TimeProvider)
+  fullName.vb: NuvTools.Common.Dates.SystemDateTimeService.New(NuvTools.Common.Dates.Enumerations.TimeZoneRegion, System.TimeProvider)
+  name.vb: New(TimeZoneRegion, TimeProvider)
 - uid: NuvTools.Common.Dates.SystemDateTimeService.Region
   commentId: P:NuvTools.Common.Dates.SystemDateTimeService.Region
   id: Region
@@ -87,7 +121,7 @@ items:
   assemblies:
   - NuvTools.Common
   namespace: NuvTools.Common.Dates
-  summary: Configured timezone region.
+  summary: The configured region.
   example: []
   syntax:
     content: public TimeZoneRegion Region { get; }
@@ -98,6 +132,31 @@ items:
   overload: NuvTools.Common.Dates.SystemDateTimeService.Region*
   implements:
   - NuvTools.Common.Dates.IDateTimeService.Region
+- uid: NuvTools.Common.Dates.SystemDateTimeService.TimeZone
+  commentId: P:NuvTools.Common.Dates.SystemDateTimeService.TimeZone
+  id: TimeZone
+  parent: NuvTools.Common.Dates.SystemDateTimeService
+  langs:
+  - csharp
+  - vb
+  name: TimeZone
+  nameWithType: SystemDateTimeService.TimeZone
+  fullName: NuvTools.Common.Dates.SystemDateTimeService.TimeZone
+  type: Property
+  assemblies:
+  - NuvTools.Common
+  namespace: NuvTools.Common.Dates
+  summary: The configured region's time zone.
+  example: []
+  syntax:
+    content: public TimeZoneInfo TimeZone { get; }
+    parameters: []
+    return:
+      type: System.TimeZoneInfo
+    content.vb: Public ReadOnly Property TimeZone As TimeZoneInfo
+  overload: NuvTools.Common.Dates.SystemDateTimeService.TimeZone*
+  implements:
+  - NuvTools.Common.Dates.IDateTimeService.TimeZone
 - uid: NuvTools.Common.Dates.SystemDateTimeService.UtcNowOffset
   commentId: P:NuvTools.Common.Dates.SystemDateTimeService.UtcNowOffset
   id: UtcNowOffset
@@ -112,7 +171,7 @@ items:
   assemblies:
   - NuvTools.Common
   namespace: NuvTools.Common.Dates
-  summary: Current UTC DateTimeOffset.
+  summary: The current instant at +00:00.
   example: []
   syntax:
     content: public DateTimeOffset UtcNowOffset { get; }
@@ -123,31 +182,6 @@ items:
   overload: NuvTools.Common.Dates.SystemDateTimeService.UtcNowOffset*
   implements:
   - NuvTools.Common.Dates.IDateTimeService.UtcNowOffset
-- uid: NuvTools.Common.Dates.SystemDateTimeService.NowOffset
-  commentId: P:NuvTools.Common.Dates.SystemDateTimeService.NowOffset
-  id: NowOffset
-  parent: NuvTools.Common.Dates.SystemDateTimeService
-  langs:
-  - csharp
-  - vb
-  name: NowOffset
-  nameWithType: SystemDateTimeService.NowOffset
-  fullName: NuvTools.Common.Dates.SystemDateTimeService.NowOffset
-  type: Property
-  assemblies:
-  - NuvTools.Common
-  namespace: NuvTools.Common.Dates
-  summary: Current local DateTimeOffset based on configured region.
-  example: []
-  syntax:
-    content: public DateTimeOffset NowOffset { get; }
-    parameters: []
-    return:
-      type: System.DateTimeOffset
-    content.vb: Public ReadOnly Property NowOffset As DateTimeOffset
-  overload: NuvTools.Common.Dates.SystemDateTimeService.NowOffset*
-  implements:
-  - NuvTools.Common.Dates.IDateTimeService.NowOffset
 - uid: NuvTools.Common.Dates.SystemDateTimeService.UtcNow
   commentId: P:NuvTools.Common.Dates.SystemDateTimeService.UtcNow
   id: UtcNow
@@ -162,7 +196,7 @@ items:
   assemblies:
   - NuvTools.Common
   namespace: NuvTools.Common.Dates
-  summary: Current UTC DateTime.
+  summary: The current instant as a UTC <xref href="System.DateTime" data-throw-if-not-resolved="false"></xref>.
   example: []
   syntax:
     content: public DateTime UtcNow { get; }
@@ -173,6 +207,31 @@ items:
   overload: NuvTools.Common.Dates.SystemDateTimeService.UtcNow*
   implements:
   - NuvTools.Common.Dates.IDateTimeService.UtcNow
+- uid: NuvTools.Common.Dates.SystemDateTimeService.NowOffset
+  commentId: P:NuvTools.Common.Dates.SystemDateTimeService.NowOffset
+  id: NowOffset
+  parent: NuvTools.Common.Dates.SystemDateTimeService
+  langs:
+  - csharp
+  - vb
+  name: NowOffset
+  nameWithType: SystemDateTimeService.NowOffset
+  fullName: NuvTools.Common.Dates.SystemDateTimeService.NowOffset
+  type: Property
+  assemblies:
+  - NuvTools.Common
+  namespace: NuvTools.Common.Dates
+  summary: The current instant with the region's offset (e.g. -03:00 in Brasília).
+  example: []
+  syntax:
+    content: public DateTimeOffset NowOffset { get; }
+    parameters: []
+    return:
+      type: System.DateTimeOffset
+    content.vb: Public ReadOnly Property NowOffset As DateTimeOffset
+  overload: NuvTools.Common.Dates.SystemDateTimeService.NowOffset*
+  implements:
+  - NuvTools.Common.Dates.IDateTimeService.NowOffset
 - uid: NuvTools.Common.Dates.SystemDateTimeService.Now
   commentId: P:NuvTools.Common.Dates.SystemDateTimeService.Now
   id: Now
@@ -187,7 +246,7 @@ items:
   assemblies:
   - NuvTools.Common
   namespace: NuvTools.Common.Dates
-  summary: Current local DateTime based on configured region.
+  summary: The current wall-clock time in the configured region.
   example: []
   syntax:
     content: public DateTime Now { get; }
@@ -198,6 +257,34 @@ items:
   overload: NuvTools.Common.Dates.SystemDateTimeService.Now*
   implements:
   - NuvTools.Common.Dates.IDateTimeService.Now
+- uid: NuvTools.Common.Dates.SystemDateTimeService.Today
+  commentId: P:NuvTools.Common.Dates.SystemDateTimeService.Today
+  id: Today
+  parent: NuvTools.Common.Dates.SystemDateTimeService
+  langs:
+  - csharp
+  - vb
+  name: Today
+  nameWithType: SystemDateTimeService.Today
+  fullName: NuvTools.Common.Dates.SystemDateTimeService.Today
+  type: Property
+  assemblies:
+  - NuvTools.Common
+  namespace: NuvTools.Common.Dates
+  summary: >-
+    Today's date in the configured region. A server usually runs in UTC, where after 21:00 in Brasília the
+
+    date is already tomorrow; read calendar dates ("overdue", "not in the future") against this one.
+  example: []
+  syntax:
+    content: public DateOnly Today { get; }
+    parameters: []
+    return:
+      type: System.DateOnly
+    content.vb: Public ReadOnly Property Today As DateOnly
+  overload: NuvTools.Common.Dates.SystemDateTimeService.Today*
+  implements:
+  - NuvTools.Common.Dates.IDateTimeService.Today
 - uid: NuvTools.Common.Dates.SystemDateTimeService.ConvertFromUtc(System.DateTime)
   commentId: M:NuvTools.Common.Dates.SystemDateTimeService.ConvertFromUtc(System.DateTime)
   id: ConvertFromUtc(System.DateTime)
@@ -212,7 +299,7 @@ items:
   assemblies:
   - NuvTools.Common
   namespace: NuvTools.Common.Dates
-  summary: Converts UTC DateTime to local region time.
+  summary: Converts a UTC <xref href="System.DateTime" data-throw-if-not-resolved="false"></xref> to the region's wall-clock time.
   example: []
   syntax:
     content: public DateTime ConvertFromUtc(DateTime utcDateTime)
@@ -242,7 +329,7 @@ items:
   assemblies:
   - NuvTools.Common
   namespace: NuvTools.Common.Dates
-  summary: Converts local DateTime to UTC.
+  summary: Converts the region's wall-clock time to a UTC <xref href="System.DateTime" data-throw-if-not-resolved="false"></xref>.
   example: []
   syntax:
     content: public DateTime ConvertToUtc(DateTime localDateTime)
@@ -272,7 +359,7 @@ items:
   assemblies:
   - NuvTools.Common
   namespace: NuvTools.Common.Dates
-  summary: Converts UTC DateTimeOffset to local region time.
+  summary: Returns the same instant with the region's offset.
   example: []
   syntax:
     content: public DateTimeOffset ConvertFromUtc(DateTimeOffset utcDateTime)
@@ -299,7 +386,7 @@ items:
   assemblies:
   - NuvTools.Common
   namespace: NuvTools.Common.Dates
-  summary: Converts local DateTimeOffset to UTC.
+  summary: Returns the same instant at +00:00.
   example: []
   syntax:
     content: public DateTimeOffset ConvertToUtc(DateTimeOffset localDateTime)
@@ -320,13 +407,28 @@ references:
   name: IDateTimeService
   nameWithType: IDateTimeService
   fullName: NuvTools.Common.Dates.IDateTimeService
-- uid: NuvTools.Common.Dates.TimeZoneExtensions
-  commentId: T:NuvTools.Common.Dates.TimeZoneExtensions
-  parent: NuvTools.Common.Dates
-  href: NuvTools.Common.Dates.TimeZoneExtensions.html
-  name: TimeZoneExtensions
-  nameWithType: TimeZoneExtensions
-  fullName: NuvTools.Common.Dates.TimeZoneExtensions
+- uid: System.TimeProvider
+  commentId: T:System.TimeProvider
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.timeprovider
+  name: TimeProvider
+  nameWithType: TimeProvider
+  fullName: System.TimeProvider
+- uid: System.TimeProvider.System
+  commentId: P:System.TimeProvider.System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.timeprovider.system
+  name: System
+  nameWithType: TimeProvider.System
+  fullName: System.TimeProvider.System
+- uid: NuvTools.Common.Dates.Enumerations.TimeZoneRegion
+  commentId: T:NuvTools.Common.Dates.Enumerations.TimeZoneRegion
+  parent: NuvTools.Common.Dates.Enumerations
+  href: NuvTools.Common.Dates.Enumerations.TimeZoneRegion.html
+  name: TimeZoneRegion
+  nameWithType: TimeZoneRegion
+  fullName: NuvTools.Common.Dates.Enumerations.TimeZoneRegion
 - uid: NuvTools.Common.Dates
   commentId: N:NuvTools.Common.Dates
   name: NuvTools.Common.Dates
@@ -787,6 +889,35 @@ references:
   name: System
   nameWithType: System
   fullName: System
+- uid: NuvTools.Common.Dates.Enumerations
+  commentId: N:NuvTools.Common.Dates.Enumerations
+  name: NuvTools.Common.Dates.Enumerations
+  nameWithType: NuvTools.Common.Dates.Enumerations
+  fullName: NuvTools.Common.Dates.Enumerations
+  spec.csharp:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Common
+    name: Common
+  - name: .
+  - uid: NuvTools.Common.Dates
+    name: Dates
+  - name: .
+  - uid: NuvTools.Common.Dates.Enumerations
+    name: Enumerations
+  spec.vb:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Common
+    name: Common
+  - name: .
+  - uid: NuvTools.Common.Dates
+    name: Dates
+  - name: .
+  - uid: NuvTools.Common.Dates.Enumerations
+    name: Enumerations
 - uid: NuvTools.Common.Serialization.Json.ObjectExtensions.Clone``1(``0,System.Int32)
   commentId: M:NuvTools.Common.Serialization.Json.ObjectExtensions.Clone``1(``0,System.Int32)
   isExternal: true
@@ -1055,42 +1186,6 @@ references:
   nameWithType.vb: SystemDateTimeService.New
   fullName.vb: NuvTools.Common.Dates.SystemDateTimeService.New
   name.vb: New
-- uid: NuvTools.Common.Dates.Enumerations.TimeZoneRegion
-  commentId: T:NuvTools.Common.Dates.Enumerations.TimeZoneRegion
-  parent: NuvTools.Common.Dates.Enumerations
-  href: NuvTools.Common.Dates.Enumerations.TimeZoneRegion.html
-  name: TimeZoneRegion
-  nameWithType: TimeZoneRegion
-  fullName: NuvTools.Common.Dates.Enumerations.TimeZoneRegion
-- uid: NuvTools.Common.Dates.Enumerations
-  commentId: N:NuvTools.Common.Dates.Enumerations
-  name: NuvTools.Common.Dates.Enumerations
-  nameWithType: NuvTools.Common.Dates.Enumerations
-  fullName: NuvTools.Common.Dates.Enumerations
-  spec.csharp:
-  - uid: NuvTools
-    name: NuvTools
-  - name: .
-  - uid: NuvTools.Common
-    name: Common
-  - name: .
-  - uid: NuvTools.Common.Dates
-    name: Dates
-  - name: .
-  - uid: NuvTools.Common.Dates.Enumerations
-    name: Enumerations
-  spec.vb:
-  - uid: NuvTools
-    name: NuvTools
-  - name: .
-  - uid: NuvTools.Common
-    name: Common
-  - name: .
-  - uid: NuvTools.Common.Dates
-    name: Dates
-  - name: .
-  - uid: NuvTools.Common.Dates.Enumerations
-    name: Enumerations
 - uid: NuvTools.Common.Dates.SystemDateTimeService.Region*
   commentId: Overload:NuvTools.Common.Dates.SystemDateTimeService.Region
   href: NuvTools.Common.Dates.SystemDateTimeService.html#NuvTools_Common_Dates_SystemDateTimeService_Region
@@ -1104,6 +1199,27 @@ references:
   name: Region
   nameWithType: IDateTimeService.Region
   fullName: NuvTools.Common.Dates.IDateTimeService.Region
+- uid: NuvTools.Common.Dates.SystemDateTimeService.TimeZone*
+  commentId: Overload:NuvTools.Common.Dates.SystemDateTimeService.TimeZone
+  href: NuvTools.Common.Dates.SystemDateTimeService.html#NuvTools_Common_Dates_SystemDateTimeService_TimeZone
+  name: TimeZone
+  nameWithType: SystemDateTimeService.TimeZone
+  fullName: NuvTools.Common.Dates.SystemDateTimeService.TimeZone
+- uid: NuvTools.Common.Dates.IDateTimeService.TimeZone
+  commentId: P:NuvTools.Common.Dates.IDateTimeService.TimeZone
+  parent: NuvTools.Common.Dates.IDateTimeService
+  href: NuvTools.Common.Dates.IDateTimeService.html#NuvTools_Common_Dates_IDateTimeService_TimeZone
+  name: TimeZone
+  nameWithType: IDateTimeService.TimeZone
+  fullName: NuvTools.Common.Dates.IDateTimeService.TimeZone
+- uid: System.TimeZoneInfo
+  commentId: T:System.TimeZoneInfo
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.timezoneinfo
+  name: TimeZoneInfo
+  nameWithType: TimeZoneInfo
+  fullName: System.TimeZoneInfo
 - uid: NuvTools.Common.Dates.SystemDateTimeService.UtcNowOffset*
   commentId: Overload:NuvTools.Common.Dates.SystemDateTimeService.UtcNowOffset
   href: NuvTools.Common.Dates.SystemDateTimeService.html#NuvTools_Common_Dates_SystemDateTimeService_UtcNowOffset
@@ -1125,19 +1241,17 @@ references:
   name: DateTimeOffset
   nameWithType: DateTimeOffset
   fullName: System.DateTimeOffset
-- uid: NuvTools.Common.Dates.SystemDateTimeService.NowOffset*
-  commentId: Overload:NuvTools.Common.Dates.SystemDateTimeService.NowOffset
-  href: NuvTools.Common.Dates.SystemDateTimeService.html#NuvTools_Common_Dates_SystemDateTimeService_NowOffset
-  name: NowOffset
-  nameWithType: SystemDateTimeService.NowOffset
-  fullName: NuvTools.Common.Dates.SystemDateTimeService.NowOffset
-- uid: NuvTools.Common.Dates.IDateTimeService.NowOffset
-  commentId: P:NuvTools.Common.Dates.IDateTimeService.NowOffset
-  parent: NuvTools.Common.Dates.IDateTimeService
-  href: NuvTools.Common.Dates.IDateTimeService.html#NuvTools_Common_Dates_IDateTimeService_NowOffset
-  name: NowOffset
-  nameWithType: IDateTimeService.NowOffset
-  fullName: NuvTools.Common.Dates.IDateTimeService.NowOffset
+- uid: System.DateTime
+  commentId: T:System.DateTime
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.datetime
+  name: DateTime
+  nameWithType: DateTime
+  fullName: System.DateTime
+  nameWithType.vb: Date
+  fullName.vb: Date
+  name.vb: Date
 - uid: NuvTools.Common.Dates.SystemDateTimeService.UtcNow*
   commentId: Overload:NuvTools.Common.Dates.SystemDateTimeService.UtcNow
   href: NuvTools.Common.Dates.SystemDateTimeService.html#NuvTools_Common_Dates_SystemDateTimeService_UtcNow
@@ -1151,17 +1265,19 @@ references:
   name: UtcNow
   nameWithType: IDateTimeService.UtcNow
   fullName: NuvTools.Common.Dates.IDateTimeService.UtcNow
-- uid: System.DateTime
-  commentId: T:System.DateTime
-  parent: System
-  isExternal: true
-  href: https://learn.microsoft.com/dotnet/api/system.datetime
-  name: DateTime
-  nameWithType: DateTime
-  fullName: System.DateTime
-  nameWithType.vb: Date
-  fullName.vb: Date
-  name.vb: Date
+- uid: NuvTools.Common.Dates.SystemDateTimeService.NowOffset*
+  commentId: Overload:NuvTools.Common.Dates.SystemDateTimeService.NowOffset
+  href: NuvTools.Common.Dates.SystemDateTimeService.html#NuvTools_Common_Dates_SystemDateTimeService_NowOffset
+  name: NowOffset
+  nameWithType: SystemDateTimeService.NowOffset
+  fullName: NuvTools.Common.Dates.SystemDateTimeService.NowOffset
+- uid: NuvTools.Common.Dates.IDateTimeService.NowOffset
+  commentId: P:NuvTools.Common.Dates.IDateTimeService.NowOffset
+  parent: NuvTools.Common.Dates.IDateTimeService
+  href: NuvTools.Common.Dates.IDateTimeService.html#NuvTools_Common_Dates_IDateTimeService_NowOffset
+  name: NowOffset
+  nameWithType: IDateTimeService.NowOffset
+  fullName: NuvTools.Common.Dates.IDateTimeService.NowOffset
 - uid: NuvTools.Common.Dates.SystemDateTimeService.Now*
   commentId: Overload:NuvTools.Common.Dates.SystemDateTimeService.Now
   href: NuvTools.Common.Dates.SystemDateTimeService.html#NuvTools_Common_Dates_SystemDateTimeService_Now
@@ -1175,6 +1291,27 @@ references:
   name: Now
   nameWithType: IDateTimeService.Now
   fullName: NuvTools.Common.Dates.IDateTimeService.Now
+- uid: NuvTools.Common.Dates.SystemDateTimeService.Today*
+  commentId: Overload:NuvTools.Common.Dates.SystemDateTimeService.Today
+  href: NuvTools.Common.Dates.SystemDateTimeService.html#NuvTools_Common_Dates_SystemDateTimeService_Today
+  name: Today
+  nameWithType: SystemDateTimeService.Today
+  fullName: NuvTools.Common.Dates.SystemDateTimeService.Today
+- uid: NuvTools.Common.Dates.IDateTimeService.Today
+  commentId: P:NuvTools.Common.Dates.IDateTimeService.Today
+  parent: NuvTools.Common.Dates.IDateTimeService
+  href: NuvTools.Common.Dates.IDateTimeService.html#NuvTools_Common_Dates_IDateTimeService_Today
+  name: Today
+  nameWithType: IDateTimeService.Today
+  fullName: NuvTools.Common.Dates.IDateTimeService.Today
+- uid: System.DateOnly
+  commentId: T:System.DateOnly
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.dateonly
+  name: DateOnly
+  nameWithType: DateOnly
+  fullName: System.DateOnly
 - uid: NuvTools.Common.Dates.SystemDateTimeService.ConvertFromUtc*
   commentId: Overload:NuvTools.Common.Dates.SystemDateTimeService.ConvertFromUtc
   href: NuvTools.Common.Dates.SystemDateTimeService.html#NuvTools_Common_Dates_SystemDateTimeService_ConvertFromUtc_System_DateTime_

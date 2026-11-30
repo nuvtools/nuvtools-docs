@@ -34,6 +34,8 @@ Blazor services for browser APIs and common functionality.
 - **Download File Service**: Trigger browser file downloads from byte arrays, streams, or text with chunked transfer for large files
 - **Confirm Exit Service**: Ask the browser to confirm before closing or reloading the tab when there are unsaved changes
 - **Camera Component**: Live camera preview and frame capture, with configurable resolution, camera, mirroring and image format
+- **QR Code Component**: Inline SVG QR code for links and codes, plus `QrCodeImage` for SVG/PNG on the server
+- **Text Diff Component**: Side-by-side line comparison (Myers) with the changed part of each line marked, plus `TextDiff` for the rows
 
 ### NuvTools.AspNetCore.Blazor.MudBlazor
 
@@ -278,6 +280,76 @@ the camera light goes off. Use `StartAsync`/`StopAsync` to drive it manually, `G
 the available cameras and `SwitchDeviceAsync` to change camera. `Mirrored` applies to both the preview
 and the captured frame, so what the user sees is what gets saved; capture defaults to the stream's
 native resolution unless `CaptureWidth`/`CaptureHeight` are set.
+
+### Signature Pad Component (Blazor)
+
+A canvas to sign on with a finger, a stylus or the mouse. Pointer events make touch, pen and mouse behave
+the same, and the drawing buffer follows the device pixel ratio so strokes stay sharp on tablets. Like
+the camera, it renders no layout of its own:
+
+```razor
+@using NuvTools.AspNetCore.Blazor.Components
+
+<NuvSignaturePad @ref="_pad" PenColor="#111" PenWidth="2.5" BackgroundColor="#fff"
+                 Style="width:100%;height:200px;border:1px dashed #999;border-radius:8px" />
+
+<button @onclick="() => _pad.ClearAsync()">Clear</button>
+<button @onclick="SignAsync">Sign</button>
+
+@code {
+    private NuvSignaturePad _pad = default!;
+
+    private async Task SignAsync()
+    {
+        var signature = await _pad.CaptureAsync();   // null when nothing was drawn
+        if (signature is null) return;
+
+        await Api.SaveSignatureAsync(signature.Base64); // PNG; also Bytes, DataUrl, Strokes
+    }
+}
+```
+
+`IsEmptyAsync` tells whether anything was drawn and `OnStarted` fires on the first stroke. Resizing the
+window clears the pad, since scaling the old strokes would blur them.
+
+### QR Code Component (Blazor)
+
+`NuvQrCode` draws a QR code as inline SVG. The encoder is part of this package (no JavaScript and no
+third-party library: UTF-8 byte mode, versions 1 to 40, all four correction levels), so it stays sharp at any
+size and works in WebAssembly and server rendering. Typical use: a link the user scans with a phone.
+
+```razor
+<NuvQrCode Value="@($"{origin}/pair#code={code}")" Size="240" AriaLabel="Scan to pair" />
+```
+
+Parameters: `Value`, `Size` (CSS pixels), `ErrorCorrection` (`Low`, `Medium`, `Quartile`, `High`),
+`DarkColor`, `LightColor`, `QuietZone`, plus `Class`, `Style` and any other attribute.
+
+For an image outside a page (a PDF, an e-mail), use `QrCodeImage`:
+
+```csharp
+string svg = QrCodeImage.ToSvg("https://example.com");
+byte[] png = QrCodeImage.ToPng("https://example.com", pixelsPerModule: 8);
+```
+
+### Text Diff Component (Blazor)
+
+`NuvTextDiff` shows two versions of a text side by side: removed lines on the left, added lines on the
+right, and changed lines paired with the differing part marked. It suits audit trails (formatted JSON
+before and after a change). The comparison is Myers' algorithm, implemented in this package.
+
+```html
+<link rel="stylesheet" href="_content/NuvTools.AspNetCore.Blazor/textdiff.css" />
+```
+
+```razor
+<NuvTextDiff OldText="@before" NewText="@after" Style="max-height:420px;overflow:auto" />
+```
+
+The colours are CSS variables on `.nuv-text-diff` (`--nuv-diff-removed`, `--nuv-diff-added`,
+`--nuv-diff-removed-change`, `--nuv-diff-added-change`, `--nuv-diff-font`, ...). `TextDiff.Compare`
+returns the rows (`TextDiffRow`: kind, old line, new line) to render them another way. Past
+`TextDiff.MaxEdits` line edits, texts are shown as all removed and all added.
 
 ### Pattern Converters (MudBlazor)
 
