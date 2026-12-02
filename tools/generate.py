@@ -42,7 +42,7 @@ AREAS = [
         "title": "Data",
         "intro": "Paging, sorting and filtering that work on any IQueryable, and an Entity Framework Core base "
         "with CRUD, transactions, bulk operations and a convention that keeps every date and time in UTC, "
-        "ready for SQL Server (with Entra ID sign-in) and PostgreSQL.",
+        "ready for SQL Server (with Entra ID sign-in), PostgreSQL and SQLite.",
         "repos": [("nuvtools-data", "NuvTools.Data")],
     },
     {

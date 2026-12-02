@@ -14,7 +14,7 @@ flowchart BT
     Resources["Resources"]
     Validation["Validation"]
   end
-  Data["Data<br/>+ EF Core, SQL Server, PostgreSQL"]
+  Data["Data<br/>+ EF Core, SQL Server, PostgreSQL, SQLite"]
   Web["ASP.NET Core and Blazor"]
   Security["Security and identity"]
   Notification["Notifications"]

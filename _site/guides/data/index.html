@@ -87,7 +87,7 @@
         <article data-uid="guide-data">
 <h1 id="data">Data</h1>
 
-<p>Paging, sorting and filtering that work on any IQueryable, and an Entity Framework Core base with CRUD, transactions, bulk operations and a convention that keeps every date and time in UTC, ready for SQL Server (with Entra ID sign-in) and PostgreSQL.</p>
+<p>Paging, sorting and filtering that work on any IQueryable, and an Entity Framework Core base with CRUD, transactions, bulk operations and a convention that keeps every date and time in UTC, ready for SQL Server (with Entra ID sign-in), PostgreSQL and SQLite.</p>
 <h2 id="how-the-packages-fit">How the packages fit</h2>
 <p>Each arrow points at the package it builds on. Rounded, dashed boxes are Nuv Tools packages from another area.</p>
 <pre><code class="lang-mermaid">flowchart LR
@@ -95,11 +95,13 @@
   NuvTools_Data_EntityFrameworkCore[&quot;Data.EntityFrameworkCore&quot;]
   NuvTools_Data_EntityFrameworkCore_PostgreSQL[&quot;Data.EntityFrameworkCore.PostgreSQL&quot;]
   NuvTools_Data_EntityFrameworkCore_SqlServer[&quot;Data.EntityFrameworkCore.SqlServer&quot;]
+  NuvTools_Data_EntityFrameworkCore_Sqlite[&quot;Data.EntityFrameworkCore.Sqlite&quot;]
   NuvTools_Common([&quot;Common&quot;]):::outside
   NuvTools_Data_EntityFrameworkCore --&gt; NuvTools_Common
   NuvTools_Data_EntityFrameworkCore --&gt; NuvTools_Data
   NuvTools_Data_EntityFrameworkCore_PostgreSQL --&gt; NuvTools_Data_EntityFrameworkCore
   NuvTools_Data_EntityFrameworkCore_SqlServer --&gt; NuvTools_Data_EntityFrameworkCore
+  NuvTools_Data_EntityFrameworkCore_Sqlite --&gt; NuvTools_Data_EntityFrameworkCore
   classDef outside fill:#f2f6f8,stroke:#9fb3bd,stroke-dasharray: 4 3,color:#536772
 </code></pre>
 <h2 id="packages">Packages</h2>
@@ -130,6 +132,11 @@
 <tr>
 <td><a href="https://www.nuget.org/packages/NuvTools.Data.EntityFrameworkCore.SqlServer">Data.EntityFrameworkCore.SqlServer</a></td>
 <td>SQL Server integration for NuvTools.Data.EntityFrameworkCore with simplified DbContext registration and configuration from appsettings.json.</td>
+<td><code>Data.EntityFrameworkCore</code></td>
+</tr>
+<tr>
+<td><a href="https://www.nuget.org/packages/NuvTools.Data.EntityFrameworkCore.Sqlite">Data.EntityFrameworkCore.Sqlite</a></td>
+<td>SQLite integration for NuvTools.Data.EntityFrameworkCore with simplified DbContext registration and configuration from appsettings.json, for local and embedded databases.</td>
 <td><code>Data.EntityFrameworkCore</code></td>
 </tr>
 </tbody>

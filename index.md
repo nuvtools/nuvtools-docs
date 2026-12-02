@@ -17,7 +17,7 @@ description: Open source .NET libraries by Nuv Tools — data, ASP.NET Core and 
 </div>
 
 <div class="nt-stats">
-  <div><strong>42</strong><span>packages on NuGet</span></div>
+  <div><strong>43</strong><span>packages on NuGet</span></div>
   <div><strong>200k+</strong><span>downloads</span></div>
   <div><strong>8</strong><span>areas</span></div>
   <div><strong>.NET 11</strong><span>and 8, 9, 10</span></div>
@@ -27,7 +27,7 @@ description: Open source .NET libraries by Nuv Tools — data, ASP.NET Core and 
 
 <div class="nt-cards">
   <a class="nt-card" href="guides/foundation/index.md"><i class="bi bi-bricks"></i><strong>Foundation</strong><span>Result pattern, common helpers, bilingual resources, and Brazilian document validation and formatting.</span></a>
-  <a class="nt-card" href="guides/data/index.md"><i class="bi bi-database"></i><strong>Data</strong><span>Paging and filtering, and an EF Core base for SQL Server and PostgreSQL that keeps dates in UTC.</span></a>
+  <a class="nt-card" href="guides/data/index.md"><i class="bi bi-database"></i><strong>Data</strong><span>Paging and filtering, and an EF Core base for SQL Server, PostgreSQL and SQLite that keeps dates in UTC.</span></a>
   <a class="nt-card" href="guides/web/index.md"><i class="bi bi-window-stack"></i><strong>ASP.NET Core and Blazor</strong><span>CRUD services, localization, JavaScript interop, MudBlazor, signature pad, QR codes and text diff.</span></a>
   <a class="nt-card" href="guides/security/index.md"><i class="bi bi-shield-lock"></i><strong>Security and identity</strong><span>JWT, cryptography, CAPTCHA, ASP.NET Identity, Key Vault signing and ICP-Brasil.</span></a>
   <a class="nt-card" href="guides/notification/index.md"><i class="bi bi-bell"></i><strong>Notifications</strong><span>E-mail, messaging and real time on SMTP, Twilio, Service Bus and SignalR.</span></a>

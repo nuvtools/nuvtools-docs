@@ -89,7 +89,7 @@
 
 <p><a href="https://www.nuget.org/packages/NuvTools.Data/"><img src="https://img.shields.io/nuget/v/NuvTools.Data.svg" alt="NuGet"></a>
 <a href="https://github.com/nuvtools/nuvtools-data/blob/main/LICENSE"><img src="https://img.shields.io/github/license/nuvtools/nuvtools-data" alt="License"></a></p>
-<p>Nuv Tools Data Libraries are a set of .NET libraries designed to simplify and standardize data access and manipulation. They provide abstractions and helpers for common data operations, as well as seamless integration with Entity Framework Core for SQL Server and PostgreSQL.</p>
+<p>Nuv Tools Data Libraries are a set of .NET libraries designed to simplify and standardize data access and manipulation. They provide abstractions and helpers for common data operations, as well as seamless integration with Entity Framework Core for SQL Server, PostgreSQL and SQLite.</p>
 <h2 id="key-features">Key Features</h2>
 <ul>
 <li><strong>Multi-Framework Support</strong>: .NET 8, .NET 9, .NET 10, and .NET 11</li>
@@ -147,6 +147,16 @@
 </ul>
 <pre><code class="lang-bash">dotnet add package NuvTools.Data.EntityFrameworkCore.PostgreSQL
 </code></pre>
+<h3 id="nuvtoolsdataentityframeworkcoresqlite">NuvTools.Data.EntityFrameworkCore.Sqlite</h3>
+<p><a href="https://www.nuget.org/packages/NuvTools.Data.EntityFrameworkCore.Sqlite/"><img src="https://img.shields.io/nuget/v/NuvTools.Data.EntityFrameworkCore.Sqlite.svg" alt="NuGet"></a></p>
+<p>Specialized helpers for SQLite with EF Core, for local and embedded databases:</p>
+<ul>
+<li><strong>Simple Registration</strong>: <code>AddDatabase</code> and <code>AddDatabaseByConnectionName</code> extension methods</li>
+<li><strong>Configuration Integration</strong>: Load connection strings from <code>appsettings.json</code></li>
+<li><strong>SQLite Options</strong>: Configure SQLite-specific options via <code>SqliteDbContextOptionsBuilder</code></li>
+</ul>
+<pre><code class="lang-bash">dotnet add package NuvTools.Data.EntityFrameworkCore.Sqlite
+</code></pre>
 <h2 id="quick-start">Quick Start</h2>
 <h3 id="basic-paging-nuvtoolsdata">Basic Paging (NuvTools.Data)</h3>
 <pre><code class="lang-csharp">using NuvTools.Data.Paging;
@@ -201,6 +211,20 @@ public class MyDbContext : DbContextBase
     }
 }
 </code></pre>
+<h3 id="sqlite-nuvtoolsdataentityframeworkcoresqlite">SQLite (NuvTools.Data.EntityFrameworkCore.Sqlite)</h3>
+<pre><code class="lang-csharp">using NuvTools.Data.EntityFrameworkCore.Sqlite.Extensions;
+
+// A database file on the local machine
+builder.Services.AddDatabase&lt;MyDbContext&gt;(&quot;Data Source=app.db&quot;);
+
+// Or by connection name, with SQLite-specific options
+builder.Services.AddDatabaseByConnectionName&lt;MyDbContext&gt;(
+    &quot;DefaultConnection&quot;,
+    sqliteOptions =&gt; sqliteOptions.MigrationsAssembly(&quot;MyApp.Infrastructure.Data.Sqlite&quot;)
+);
+</code></pre>
+<p>No transaction lock is registered for SQLite: it allows one writer per database file, so
+<code>AcquireTransactionLockAsync</code> does nothing there.</p>
 <h3 id="using-dbcontextbase">Using DbContextBase</h3>
 <pre><code class="lang-csharp">using NuvTools.Data.EntityFrameworkCore.Context;
 
@@ -331,6 +355,7 @@ await _context.AddOrRemoveFromListAsync(products, p =&gt; p.Id);
 <ul>
 <li>SQL Server: Microsoft.EntityFrameworkCore.SqlServer</li>
 <li>PostgreSQL: Npgsql.EntityFrameworkCore.PostgreSQL (8.0.x / 9.0.x / 10.0.x / 11.0.x)</li>
+<li>SQLite: Microsoft.EntityFrameworkCore.Sqlite</li>
 </ul>
 </li>
 </ul>
@@ -423,6 +448,11 @@ exactly one package. The steps themselves are shared, in the reusable <code>pack
 <td><code>sqlserver-publish.yml</code></td>
 <td><code>sqlserver-vX.Y.Z</code></td>
 </tr>
+<tr>
+<td><code>NuvTools.Data.EntityFrameworkCore.Sqlite</code></td>
+<td><code>sqlite-publish.yml</code></td>
+<td><code>sqlite-vX.Y.Z</code></td>
+</tr>
 </tbody>
 </table>
 <ol>
@@ -443,7 +473,7 @@ project depends on whatever <code>&lt;Version&gt;</code> that one has in the com
 version is on nuget.org and refuses to push a package whose dependency is not there yet. So:</p>
 <ul>
 <li><code>NuvTools.Data</code> before <code>NuvTools.Data.EntityFrameworkCore</code>.</li>
-<li><code>NuvTools.Data.EntityFrameworkCore</code> before <code>NuvTools.Data.EntityFrameworkCore.PostgreSQL</code> and <code>NuvTools.Data.EntityFrameworkCore.SqlServer</code>.</li>
+<li><code>NuvTools.Data.EntityFrameworkCore</code> before <code>NuvTools.Data.EntityFrameworkCore.PostgreSQL</code>, <code>NuvTools.Data.EntityFrameworkCore.SqlServer</code> and <code>NuvTools.Data.EntityFrameworkCore.Sqlite</code>.</li>
 </ul>
 <p>That check knows a version exists, not what is in it: when a referenced package changes its public
 API, bump and publish it first, then bump and publish the packages built on it.</p>

@@ -42,7 +42,7 @@ The building blocks every other package leans on: a standard result type, common
 
 ## Data
 
-Paging, sorting and filtering that work on any IQueryable, and an Entity Framework Core base with CRUD, transactions, bulk operations and a convention that keeps every date and time in UTC, ready for SQL Server (with Entra ID sign-in) and PostgreSQL. See the [overview and guides](../guides/data/index.md).
+Paging, sorting and filtering that work on any IQueryable, and an Entity Framework Core base with CRUD, transactions, bulk operations and a convention that keeps every date and time in UTC, ready for SQL Server (with Entra ID sign-in), PostgreSQL and SQLite. See the [overview and guides](../guides/data/index.md).
 
 - <xref:NuvTools.Data.EntityFrameworkCore.Context>
 - <xref:NuvTools.Data.EntityFrameworkCore.Conventions>
@@ -53,6 +53,7 @@ Paging, sorting and filtering that work on any IQueryable, and an Entity Framewo
 - <xref:NuvTools.Data.EntityFrameworkCore.PostgreSQL.Extensions>
 - <xref:NuvTools.Data.EntityFrameworkCore.SqlServer.Context>
 - <xref:NuvTools.Data.EntityFrameworkCore.SqlServer.Extensions>
+- <xref:NuvTools.Data.EntityFrameworkCore.Sqlite.Extensions>
 - <xref:NuvTools.Data.Paging>
 - <xref:NuvTools.Data.Paging.Enumerations>
 - <xref:NuvTools.Data.Sorting>
