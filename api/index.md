@@ -123,7 +123,7 @@ Tokens, cryptography, SSRF protection and CAPTCHA, permission-based authorizatio
 
 ## Notifications
 
-Three transport-neutral contracts, e-mail, messaging and real time, each with its providers: SMTP and Twilio, Azure Service Bus, and Azure SignalR. See the [overview and guides](../guides/notification/index.md).
+Four transport-neutral contracts, e-mail, SMS, messaging and real time, each with its providers: SMTP and Twilio for e-mail, Twilio for SMS, Azure Service Bus, and Azure SignalR with a user-targeted sender and a single-connection client. See the [overview and guides](../guides/notification/index.md).
 
 - <xref:NuvTools.Notification.Mail>
 - <xref:NuvTools.Notification.Mail.Configuration>
@@ -138,6 +138,10 @@ Three transport-neutral contracts, e-mail, messaging and real time, each with it
 - <xref:NuvTools.Notification.Realtime.Azure.SignalR>
 - <xref:NuvTools.Notification.Realtime.Azure.SignalR.Client>
 - <xref:NuvTools.Notification.Realtime.Interfaces>
+- <xref:NuvTools.Notification.Sms>
+- <xref:NuvTools.Notification.Sms.Configuration>
+- <xref:NuvTools.Notification.Sms.Twilio>
+- <xref:NuvTools.Notification.Sms.Twilio.Configuration>
 
 <a id="area-report"></a>
 

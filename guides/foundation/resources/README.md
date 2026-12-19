@@ -15,6 +15,11 @@ A comprehensive localization library providing common UI resources (fields, acti
 - **.NET Multi-targeting**: Supports .NET 8, 9, 10, and 11
 - **FluentValidation Integration**: Dedicated resources for FluentValidation messages
 
+## What's New in v11.0.1
+
+- **pt-BR**: `Address` is translated as "Endereço"
+- **Dependencies**: Built against the December 2026 .NET servicing release
+
 ## What's New in v11.0.0
 
 - **.NET 11 Support**: Now targets `net8.0`, `net9.0`, `net10.0` and `net11.0` (target framework names normalized)

@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -89,7 +95,8 @@
 
 
   <h1 id="NuvTools_Data_Paging_PagingExtensions" data-uid="NuvTools.Data.Paging.PagingExtensions" class="text-break">
-Class PagingExtensions  
+    <span dir="auto">Class PagingExtensions</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -153,10 +160,112 @@ Class PagingExtensions
 </h2>
 
 
-  <a id="NuvTools_Data_Paging_PagingExtensions_PagingWrap_" data-uid="NuvTools.Data.Paging.PagingExtensions.PagingWrap*"></a>
+  <a id="NuvTools_Data_Paging_PagingExtensions_Paging_" data-uid="NuvTools.Data.Paging.PagingExtensions.Paging*" data-overload></a>
+
+  <h3 id="NuvTools_Data_Paging_PagingExtensions_Paging__1_System_Collections_Generic_IEnumerable___0__System_Int32_System_Int32_" data-uid="NuvTools.Data.Paging.PagingExtensions.Paging``1(System.Collections.Generic.IEnumerable{``0},System.Int32,System.Int32)">
+    <span dir="auto">Paging&lt;T&gt;(IEnumerable&lt;T&gt;, int, int)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Applies paging to an IEnumerable collection by skipping and taking the appropriate number of items.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;T&gt; Paging&lt;T&gt;(this IEnumerable&lt;T&gt; list, int pageIndex = 0, int pageSize = 50)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>list</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;T&gt;</dt>
+    <dd><p>The source enumerable collection.</p>
+</dd>
+    <dt><code>pageIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>The page index (0-indexed). Defaults to 0.</p>
+</dd>
+    <dt><code>pageSize</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>The number of items per page. Defaults to 50.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;T&gt;</dt>
+    <dd><p>An enumerable collection containing only the items for the requested page.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The type of items in the enumerable collection.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="NuvTools_Data_Paging_PagingExtensions_Paging_" data-uid="NuvTools.Data.Paging.PagingExtensions.Paging*" data-overload></a>
+
+  <h3 id="NuvTools_Data_Paging_PagingExtensions_Paging__1_System_Linq_IQueryable___0__System_Int32_System_Int32_" data-uid="NuvTools.Data.Paging.PagingExtensions.Paging``1(System.Linq.IQueryable{``0},System.Int32,System.Int32)">
+    <span dir="auto">Paging&lt;T&gt;(IQueryable&lt;T&gt;, int, int)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Applies paging to an IQueryable collection by skipping and taking the appropriate number of items.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static IQueryable&lt;T&gt; Paging&lt;T&gt;(this IQueryable&lt;T&gt; list, int pageIndex = 0, int pageSize = 50)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>list</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.linq.iqueryable-1">IQueryable</a>&lt;T&gt;</dt>
+    <dd><p>The source queryable collection.</p>
+</dd>
+    <dt><code>pageIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>The page index (0-indexed). Defaults to 0.</p>
+</dd>
+    <dt><code>pageSize</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd><p>The number of items per page. Defaults to 50.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.linq.iqueryable-1">IQueryable</a>&lt;T&gt;</dt>
+    <dd><p>A queryable collection containing only the items for the requested page.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The type of items in the queryable collection.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="NuvTools_Data_Paging_PagingExtensions_PagingWrap_" data-uid="NuvTools.Data.Paging.PagingExtensions.PagingWrap*" data-overload></a>
 
   <h3 id="NuvTools_Data_Paging_PagingExtensions_PagingWrap__1_System_Collections_Generic_IEnumerable___0__System_Int32_System_Int32_NuvTools_Data_Paging_Enumerations_PagingCountMode_" data-uid="NuvTools.Data.Paging.PagingExtensions.PagingWrap``1(System.Collections.Generic.IEnumerable{``0},System.Int32,System.Int32,NuvTools.Data.Paging.Enumerations.PagingCountMode)">
-  PagingWrap&lt;T&gt;(IEnumerable&lt;T&gt;, int, int, PagingCountMode)
+    <span dir="auto">PagingWrap&lt;T&gt;(IEnumerable&lt;T&gt;, int, int, PagingCountMode)</span>
   
   </h3>
 
@@ -207,112 +316,10 @@ Class PagingExtensions
 
 
 
-  <a id="NuvTools_Data_Paging_PagingExtensions_Paging_" data-uid="NuvTools.Data.Paging.PagingExtensions.Paging*"></a>
-
-  <h3 id="NuvTools_Data_Paging_PagingExtensions_Paging__1_System_Collections_Generic_IEnumerable___0__System_Int32_System_Int32_" data-uid="NuvTools.Data.Paging.PagingExtensions.Paging``1(System.Collections.Generic.IEnumerable{``0},System.Int32,System.Int32)">
-  Paging&lt;T&gt;(IEnumerable&lt;T&gt;, int, int)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Applies paging to an IEnumerable collection by skipping and taking the appropriate number of items.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;T&gt; Paging&lt;T&gt;(this IEnumerable&lt;T&gt; list, int pageIndex = 0, int pageSize = 50)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>list</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;T&gt;</dt>
-    <dd><p>The source enumerable collection.</p>
-</dd>
-    <dt><code>pageIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
-    <dd><p>The page index (0-indexed). Defaults to 0.</p>
-</dd>
-    <dt><code>pageSize</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
-    <dd><p>The number of items per page. Defaults to 50.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;T&gt;</dt>
-    <dd><p>An enumerable collection containing only the items for the requested page.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>T</code></dt>
-    <dd><p>The type of items in the enumerable collection.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-  <a id="NuvTools_Data_Paging_PagingExtensions_Paging_" data-uid="NuvTools.Data.Paging.PagingExtensions.Paging*"></a>
-
-  <h3 id="NuvTools_Data_Paging_PagingExtensions_Paging__1_System_Linq_IQueryable___0__System_Int32_System_Int32_" data-uid="NuvTools.Data.Paging.PagingExtensions.Paging``1(System.Linq.IQueryable{``0},System.Int32,System.Int32)">
-  Paging&lt;T&gt;(IQueryable&lt;T&gt;, int, int)
-  
-  </h3>
-
-  <div class="markdown level1 summary"><p>Applies paging to an IQueryable collection by skipping and taking the appropriate number of items.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static IQueryable&lt;T&gt; Paging&lt;T&gt;(this IQueryable&lt;T&gt; list, int pageIndex = 0, int pageSize = 50)</code></pre>
-  </div>
-
-  <h4 class="section">Parameters</h4>
-  <dl class="parameters">
-    <dt><code>list</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.linq.iqueryable-1">IQueryable</a>&lt;T&gt;</dt>
-    <dd><p>The source queryable collection.</p>
-</dd>
-    <dt><code>pageIndex</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
-    <dd><p>The page index (0-indexed). Defaults to 0.</p>
-</dd>
-    <dt><code>pageSize</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
-    <dd><p>The number of items per page. Defaults to 50.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Returns</h4>
-  <dl class="parameters">
-    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.linq.iqueryable-1">IQueryable</a>&lt;T&gt;</dt>
-    <dd><p>A queryable collection containing only the items for the requested page.</p>
-</dd>
-  </dl>
-
-  <h4 class="section">Type Parameters</h4>
-  <dl class="parameters">
-    <dt><code>T</code></dt>
-    <dd><p>The type of items in the queryable collection.</p>
-</dd>
-  </dl>
-
-
-
-
-
-
-
-
-
-
-  <a id="NuvTools_Data_Paging_PagingExtensions_ToPagingEnumerable_" data-uid="NuvTools.Data.Paging.PagingExtensions.ToPagingEnumerable*"></a>
+  <a id="NuvTools_Data_Paging_PagingExtensions_ToPagingEnumerable_" data-uid="NuvTools.Data.Paging.PagingExtensions.ToPagingEnumerable*" data-overload></a>
 
   <h3 id="NuvTools_Data_Paging_PagingExtensions_ToPagingEnumerable__1_NuvTools_Data_Paging_PagingWithQueryableList___0__" data-uid="NuvTools.Data.Paging.PagingExtensions.ToPagingEnumerable``1(NuvTools.Data.Paging.PagingWithQueryableList{``0})">
-  ToPagingEnumerable&lt;T&gt;(PagingWithQueryableList&lt;T&gt;)
+    <span dir="auto">ToPagingEnumerable&lt;T&gt;(PagingWithQueryableList&lt;T&gt;)</span>
   
   </h3>
 

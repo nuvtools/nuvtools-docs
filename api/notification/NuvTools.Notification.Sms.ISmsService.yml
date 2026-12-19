@@ -1,0 +1,229 @@
+### YamlMime:ManagedReference
+items:
+- uid: NuvTools.Notification.Sms.ISmsService
+  commentId: T:NuvTools.Notification.Sms.ISmsService
+  id: ISmsService
+  parent: NuvTools.Notification.Sms
+  children:
+  - NuvTools.Notification.Sms.ISmsService.SendAsync(NuvTools.Notification.Sms.SmsMessage,System.Threading.CancellationToken)
+  langs:
+  - csharp
+  - vb
+  name: ISmsService
+  nameWithType: ISmsService
+  fullName: NuvTools.Notification.Sms.ISmsService
+  type: Interface
+  assemblies:
+  - NuvTools.Notification.Sms
+  namespace: NuvTools.Notification.Sms
+  summary: Provides SMS sending, regardless of the underlying infrastructure.
+  remarks: >-
+    This is the only contract the application layer needs to depend on. Provider specific packages
+
+    contain nothing but the implementation and its configuration.
+  example: []
+  syntax:
+    content: public interface ISmsService
+    content.vb: Public Interface ISmsService
+  derivedClasses:
+  - NuvTools.Notification.Sms.Twilio.TwilioSmsService
+- uid: NuvTools.Notification.Sms.ISmsService.SendAsync(NuvTools.Notification.Sms.SmsMessage,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Notification.Sms.ISmsService.SendAsync(NuvTools.Notification.Sms.SmsMessage,System.Threading.CancellationToken)
+  id: SendAsync(NuvTools.Notification.Sms.SmsMessage,System.Threading.CancellationToken)
+  parent: NuvTools.Notification.Sms.ISmsService
+  langs:
+  - csharp
+  - vb
+  name: SendAsync(SmsMessage, CancellationToken)
+  nameWithType: ISmsService.SendAsync(SmsMessage, CancellationToken)
+  fullName: NuvTools.Notification.Sms.ISmsService.SendAsync(NuvTools.Notification.Sms.SmsMessage, System.Threading.CancellationToken)
+  type: Method
+  assemblies:
+  - NuvTools.Notification.Sms
+  namespace: NuvTools.Notification.Sms
+  summary: Send SMS based on selected infrastructure.
+  example: []
+  syntax:
+    content: Task<SmsSendResult> SendAsync(SmsMessage smsMessage, CancellationToken cancellationToken = default)
+    parameters:
+    - id: smsMessage
+      type: NuvTools.Notification.Sms.SmsMessage
+      description: Message abstraction containing the content and its recipient.
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+      description: The token to monitor for cancellation requests.
+    return:
+      type: System.Threading.Tasks.Task{NuvTools.Notification.Sms.SmsSendResult}
+      description: The provider reference of the accepted send request.
+    content.vb: Function SendAsync(smsMessage As SmsMessage, cancellationToken As CancellationToken = Nothing) As Task(Of SmsSendResult)
+  overload: NuvTools.Notification.Sms.ISmsService.SendAsync*
+references:
+- uid: NuvTools.Notification.Sms
+  commentId: N:NuvTools.Notification.Sms
+  name: NuvTools.Notification.Sms
+  nameWithType: NuvTools.Notification.Sms
+  fullName: NuvTools.Notification.Sms
+  spec.csharp:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Notification
+    name: Notification
+  - name: .
+  - uid: NuvTools.Notification.Sms
+    name: Sms
+  spec.vb:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Notification
+    name: Notification
+  - name: .
+  - uid: NuvTools.Notification.Sms
+    name: Sms
+- uid: NuvTools.Notification.Sms.ISmsService.SendAsync*
+  commentId: Overload:NuvTools.Notification.Sms.ISmsService.SendAsync
+  href: NuvTools.Notification.Sms.ISmsService.html#NuvTools_Notification_Sms_ISmsService_SendAsync_NuvTools_Notification_Sms_SmsMessage_System_Threading_CancellationToken_
+  name: SendAsync
+  nameWithType: ISmsService.SendAsync
+  fullName: NuvTools.Notification.Sms.ISmsService.SendAsync
+- uid: NuvTools.Notification.Sms.SmsMessage
+  commentId: T:NuvTools.Notification.Sms.SmsMessage
+  parent: NuvTools.Notification.Sms
+  href: NuvTools.Notification.Sms.SmsMessage.html
+  name: SmsMessage
+  nameWithType: SmsMessage
+  fullName: NuvTools.Notification.Sms.SmsMessage
+- uid: System.Threading.CancellationToken
+  commentId: T:System.Threading.CancellationToken
+  parent: System.Threading
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  name: CancellationToken
+  nameWithType: CancellationToken
+  fullName: System.Threading.CancellationToken
+- uid: System.Threading.Tasks.Task{NuvTools.Notification.Sms.SmsSendResult}
+  commentId: T:System.Threading.Tasks.Task{NuvTools.Notification.Sms.SmsSendResult}
+  parent: System.Threading.Tasks
+  definition: System.Threading.Tasks.Task`1
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<SmsSendResult>
+  nameWithType: Task<SmsSendResult>
+  fullName: System.Threading.Tasks.Task<NuvTools.Notification.Sms.SmsSendResult>
+  nameWithType.vb: Task(Of SmsSendResult)
+  fullName.vb: System.Threading.Tasks.Task(Of NuvTools.Notification.Sms.SmsSendResult)
+  name.vb: Task(Of SmsSendResult)
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - uid: NuvTools.Notification.Sms.SmsSendResult
+    name: SmsSendResult
+    href: NuvTools.Notification.Sms.SmsSendResult.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: NuvTools.Notification.Sms.SmsSendResult
+    name: SmsSendResult
+    href: NuvTools.Notification.Sms.SmsSendResult.html
+  - name: )
+- uid: System.Threading
+  commentId: N:System.Threading
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Threading
+  nameWithType: System.Threading
+  fullName: System.Threading
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+- uid: System.Threading.Tasks.Task`1
+  commentId: T:System.Threading.Tasks.Task`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<TResult>
+  nameWithType: Task<TResult>
+  fullName: System.Threading.Tasks.Task<TResult>
+  nameWithType.vb: Task(Of TResult)
+  fullName.vb: System.Threading.Tasks.Task(Of TResult)
+  name.vb: Task(Of TResult)
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - name: TResult
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TResult
+  - name: )
+- uid: System.Threading.Tasks
+  commentId: N:System.Threading.Tasks
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Threading.Tasks
+  nameWithType: System.Threading.Tasks
+  fullName: System.Threading.Tasks
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks

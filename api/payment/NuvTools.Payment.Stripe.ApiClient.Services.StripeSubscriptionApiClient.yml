@@ -11,8 +11,10 @@ items:
   - NuvTools.Payment.Stripe.ApiClient.Services.StripeSubscriptionApiClient.CreateManagementPageAsync(System.String,System.String,System.Threading.CancellationToken)
   - NuvTools.Payment.Stripe.ApiClient.Services.StripeSubscriptionApiClient.CreateSubscriptionAsync(NuvTools.Payment.DTOs.Requests.SubscriptionRequest,System.Threading.CancellationToken)
   - NuvTools.Payment.Stripe.ApiClient.Services.StripeSubscriptionApiClient.GetSubscriptionAsync(System.String,System.Threading.CancellationToken)
+  - NuvTools.Payment.Stripe.ApiClient.Services.StripeSubscriptionApiClient.MoveToCurrentPriceAsync(System.String,System.String,System.Threading.CancellationToken)
   - NuvTools.Payment.Stripe.ApiClient.Services.StripeSubscriptionApiClient.ResumeSubscriptionAsync(System.String,System.Threading.CancellationToken)
   - NuvTools.Payment.Stripe.ApiClient.Services.StripeSubscriptionApiClient.SetItemQuantityAsync(System.String,System.String,System.Int64,System.String,System.Threading.CancellationToken)
+  - NuvTools.Payment.Stripe.ApiClient.Services.StripeSubscriptionApiClient.SetTrialEndAsync(System.String,System.DateTimeOffset,System.Threading.CancellationToken)
   langs:
   - csharp
   - vb
@@ -290,6 +292,52 @@ items:
   nameWithType.vb: StripeSubscriptionApiClient.ResumeSubscriptionAsync(String, CancellationToken)
   fullName.vb: NuvTools.Payment.Stripe.ApiClient.Services.StripeSubscriptionApiClient.ResumeSubscriptionAsync(String, System.Threading.CancellationToken)
   name.vb: ResumeSubscriptionAsync(String, CancellationToken)
+- uid: NuvTools.Payment.Stripe.ApiClient.Services.StripeSubscriptionApiClient.SetTrialEndAsync(System.String,System.DateTimeOffset,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Stripe.ApiClient.Services.StripeSubscriptionApiClient.SetTrialEndAsync(System.String,System.DateTimeOffset,System.Threading.CancellationToken)
+  id: SetTrialEndAsync(System.String,System.DateTimeOffset,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Stripe.ApiClient.Services.StripeSubscriptionApiClient
+  langs:
+  - csharp
+  - vb
+  name: SetTrialEndAsync(string, DateTimeOffset, CancellationToken)
+  nameWithType: StripeSubscriptionApiClient.SetTrialEndAsync(string, DateTimeOffset, CancellationToken)
+  fullName: NuvTools.Payment.Stripe.ApiClient.Services.StripeSubscriptionApiClient.SetTrialEndAsync(string, System.DateTimeOffset, System.Threading.CancellationToken)
+  type: Method
+  assemblies:
+  - NuvTools.Payment.Stripe.ApiClient
+  namespace: NuvTools.Payment.Stripe.ApiClient.Services
+  summary: >-
+    Moves the end of a subscription's free trial, to lengthen or shorten it, and returns the
+
+    subscription as it stands afterwards.
+  remarks: >-
+    A moment that is not in the future ends the trial now: the first charge is made at once, and a
+
+    trial started without a payment method ends as the provider was told to end it. Nothing is
+
+    prorated, as a trial charges nothing.
+  example: []
+  syntax:
+    content: public Task<IResult<PaymentSubscriptionDTO>> SetTrialEndAsync(string subscriptionId, DateTimeOffset trialEndUtc, CancellationToken cancellationToken = default)
+    parameters:
+    - id: subscriptionId
+      type: System.String
+      description: The provider's identifier for it.
+    - id: trialEndUtc
+      type: System.DateTimeOffset
+      description: When the trial ends.
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+      description: Cancels the call.
+    return:
+      type: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{NuvTools.Payment.DTOs.PaymentSubscriptionDTO}}
+    content.vb: Public Function SetTrialEndAsync(subscriptionId As String, trialEndUtc As DateTimeOffset, cancellationToken As CancellationToken = Nothing) As Task(Of IResult(Of PaymentSubscriptionDTO))
+  overload: NuvTools.Payment.Stripe.ApiClient.Services.StripeSubscriptionApiClient.SetTrialEndAsync*
+  implements:
+  - NuvTools.Payment.Contracts.IPaymentSubscriptionClient.SetTrialEndAsync(System.String,System.DateTimeOffset,System.Threading.CancellationToken)
+  nameWithType.vb: StripeSubscriptionApiClient.SetTrialEndAsync(String, DateTimeOffset, CancellationToken)
+  fullName.vb: NuvTools.Payment.Stripe.ApiClient.Services.StripeSubscriptionApiClient.SetTrialEndAsync(String, System.DateTimeOffset, System.Threading.CancellationToken)
+  name.vb: SetTrialEndAsync(String, DateTimeOffset, CancellationToken)
 - uid: NuvTools.Payment.Stripe.ApiClient.Services.StripeSubscriptionApiClient.GetSubscriptionAsync(System.String,System.Threading.CancellationToken)
   commentId: M:NuvTools.Payment.Stripe.ApiClient.Services.StripeSubscriptionApiClient.GetSubscriptionAsync(System.String,System.Threading.CancellationToken)
   id: GetSubscriptionAsync(System.String,System.Threading.CancellationToken)
@@ -376,6 +424,53 @@ items:
   nameWithType.vb: StripeSubscriptionApiClient.SetItemQuantityAsync(String, String, Long, String, CancellationToken)
   fullName.vb: NuvTools.Payment.Stripe.ApiClient.Services.StripeSubscriptionApiClient.SetItemQuantityAsync(String, String, Long, String, System.Threading.CancellationToken)
   name.vb: SetItemQuantityAsync(String, String, Long, String, CancellationToken)
+- uid: NuvTools.Payment.Stripe.ApiClient.Services.StripeSubscriptionApiClient.MoveToCurrentPriceAsync(System.String,System.String,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Stripe.ApiClient.Services.StripeSubscriptionApiClient.MoveToCurrentPriceAsync(System.String,System.String,System.Threading.CancellationToken)
+  id: MoveToCurrentPriceAsync(System.String,System.String,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Stripe.ApiClient.Services.StripeSubscriptionApiClient
+  langs:
+  - csharp
+  - vb
+  name: MoveToCurrentPriceAsync(string, string, CancellationToken)
+  nameWithType: StripeSubscriptionApiClient.MoveToCurrentPriceAsync(string, string, CancellationToken)
+  fullName: NuvTools.Payment.Stripe.ApiClient.Services.StripeSubscriptionApiClient.MoveToCurrentPriceAsync(string, string, System.Threading.CancellationToken)
+  type: Method
+  assemblies:
+  - NuvTools.Payment.Stripe.ApiClient
+  namespace: NuvTools.Payment.Stripe.ApiClient.Services
+  summary: >-
+    Moves a subscription from a price that <xref href="NuvTools.Payment.Contracts.IPaymentPriceClient.ReplacePriceAsync(NuvTools.Payment.DTOs.Requests.PriceReplaceRequest%2cSystem.Threading.CancellationToken)" data-throw-if-not-resolved="false"></xref> retired
+
+    to the price that holds its lookup key now.
+  remarks: >-
+    Nothing is prorated: the period already running stays as it was charged and the next invoice uses
+
+    the new price; a trial ends on it. A subscription that carries no retired price of that key is
+
+    left alone, so the call can be repeated.
+  example: []
+  syntax:
+    content: public Task<IResult<bool>> MoveToCurrentPriceAsync(string subscriptionId, string priceLookupKey, CancellationToken cancellationToken = default)
+    parameters:
+    - id: subscriptionId
+      type: System.String
+      description: The provider's identifier for the subscription.
+    - id: priceLookupKey
+      type: System.String
+      description: The lookup key whose price was replaced.
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+      description: Cancels the call.
+    return:
+      type: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{System.Boolean}}
+      description: Whether the subscription was on a retired price and was moved.
+    content.vb: Public Function MoveToCurrentPriceAsync(subscriptionId As String, priceLookupKey As String, cancellationToken As CancellationToken = Nothing) As Task(Of IResult(Of Boolean))
+  overload: NuvTools.Payment.Stripe.ApiClient.Services.StripeSubscriptionApiClient.MoveToCurrentPriceAsync*
+  implements:
+  - NuvTools.Payment.Contracts.IPaymentSubscriptionClient.MoveToCurrentPriceAsync(System.String,System.String,System.Threading.CancellationToken)
+  nameWithType.vb: StripeSubscriptionApiClient.MoveToCurrentPriceAsync(String, String, CancellationToken)
+  fullName.vb: NuvTools.Payment.Stripe.ApiClient.Services.StripeSubscriptionApiClient.MoveToCurrentPriceAsync(String, String, System.Threading.CancellationToken)
+  name.vb: MoveToCurrentPriceAsync(String, String, CancellationToken)
 references:
 - uid: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.GetSubscriptionAsync(System.String,System.Threading.CancellationToken)
   commentId: M:NuvTools.Payment.Contracts.IPaymentSubscriptionClient.GetSubscriptionAsync(System.String,System.Threading.CancellationToken)
@@ -1368,6 +1463,73 @@ references:
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
   - name: )
+- uid: NuvTools.Payment.Stripe.ApiClient.Services.StripeSubscriptionApiClient.SetTrialEndAsync*
+  commentId: Overload:NuvTools.Payment.Stripe.ApiClient.Services.StripeSubscriptionApiClient.SetTrialEndAsync
+  href: NuvTools.Payment.Stripe.ApiClient.Services.StripeSubscriptionApiClient.html#NuvTools_Payment_Stripe_ApiClient_Services_StripeSubscriptionApiClient_SetTrialEndAsync_System_String_System_DateTimeOffset_System_Threading_CancellationToken_
+  name: SetTrialEndAsync
+  nameWithType: StripeSubscriptionApiClient.SetTrialEndAsync
+  fullName: NuvTools.Payment.Stripe.ApiClient.Services.StripeSubscriptionApiClient.SetTrialEndAsync
+- uid: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.SetTrialEndAsync(System.String,System.DateTimeOffset,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Contracts.IPaymentSubscriptionClient.SetTrialEndAsync(System.String,System.DateTimeOffset,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Contracts.IPaymentSubscriptionClient
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: SetTrialEndAsync(string, DateTimeOffset, CancellationToken)
+  nameWithType: IPaymentSubscriptionClient.SetTrialEndAsync(string, DateTimeOffset, CancellationToken)
+  fullName: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.SetTrialEndAsync(string, System.DateTimeOffset, System.Threading.CancellationToken)
+  nameWithType.vb: IPaymentSubscriptionClient.SetTrialEndAsync(String, DateTimeOffset, CancellationToken)
+  fullName.vb: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.SetTrialEndAsync(String, System.DateTimeOffset, System.Threading.CancellationToken)
+  name.vb: SetTrialEndAsync(String, DateTimeOffset, CancellationToken)
+  spec.csharp:
+  - uid: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.SetTrialEndAsync(System.String,System.DateTimeOffset,System.Threading.CancellationToken)
+    name: SetTrialEndAsync
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.DateTimeOffset
+    name: DateTimeOffset
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.datetimeoffset
+  - name: ','
+  - name: " "
+  - uid: System.Threading.CancellationToken
+    name: CancellationToken
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  - name: )
+  spec.vb:
+  - uid: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.SetTrialEndAsync(System.String,System.DateTimeOffset,System.Threading.CancellationToken)
+    name: SetTrialEndAsync
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.DateTimeOffset
+    name: DateTimeOffset
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.datetimeoffset
+  - name: ','
+  - name: " "
+  - uid: System.Threading.CancellationToken
+    name: CancellationToken
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  - name: )
+- uid: System.DateTimeOffset
+  commentId: T:System.DateTimeOffset
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.datetimeoffset
+  name: DateTimeOffset
+  nameWithType: DateTimeOffset
+  fullName: System.DateTimeOffset
 - uid: NuvTools.Payment.Stripe.ApiClient.Services.StripeSubscriptionApiClient.GetSubscriptionAsync*
   commentId: Overload:NuvTools.Payment.Stripe.ApiClient.Services.StripeSubscriptionApiClient.GetSubscriptionAsync
   href: NuvTools.Payment.Stripe.ApiClient.Services.StripeSubscriptionApiClient.html#NuvTools_Payment_Stripe_ApiClient_Services_StripeSubscriptionApiClient_GetSubscriptionAsync_System_String_System_Threading_CancellationToken_
@@ -1468,3 +1630,156 @@ references:
   nameWithType.vb: Long
   fullName.vb: Long
   name.vb: Long
+- uid: NuvTools.Payment.Contracts.IPaymentPriceClient.ReplacePriceAsync(NuvTools.Payment.DTOs.Requests.PriceReplaceRequest,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Contracts.IPaymentPriceClient.ReplacePriceAsync(NuvTools.Payment.DTOs.Requests.PriceReplaceRequest,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Contracts.IPaymentPriceClient
+  isExternal: true
+  href: NuvTools.Payment.Contracts.IPaymentPriceClient.html#NuvTools_Payment_Contracts_IPaymentPriceClient_ReplacePriceAsync_NuvTools_Payment_DTOs_Requests_PriceReplaceRequest_System_Threading_CancellationToken_
+  name: ReplacePriceAsync(PriceReplaceRequest, CancellationToken)
+  nameWithType: IPaymentPriceClient.ReplacePriceAsync(PriceReplaceRequest, CancellationToken)
+  fullName: NuvTools.Payment.Contracts.IPaymentPriceClient.ReplacePriceAsync(NuvTools.Payment.DTOs.Requests.PriceReplaceRequest, System.Threading.CancellationToken)
+  spec.csharp:
+  - uid: NuvTools.Payment.Contracts.IPaymentPriceClient.ReplacePriceAsync(NuvTools.Payment.DTOs.Requests.PriceReplaceRequest,System.Threading.CancellationToken)
+    name: ReplacePriceAsync
+    href: NuvTools.Payment.Contracts.IPaymentPriceClient.html#NuvTools_Payment_Contracts_IPaymentPriceClient_ReplacePriceAsync_NuvTools_Payment_DTOs_Requests_PriceReplaceRequest_System_Threading_CancellationToken_
+  - name: (
+  - uid: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest
+    name: PriceReplaceRequest
+    href: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.html
+  - name: ','
+  - name: " "
+  - uid: System.Threading.CancellationToken
+    name: CancellationToken
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  - name: )
+  spec.vb:
+  - uid: NuvTools.Payment.Contracts.IPaymentPriceClient.ReplacePriceAsync(NuvTools.Payment.DTOs.Requests.PriceReplaceRequest,System.Threading.CancellationToken)
+    name: ReplacePriceAsync
+    href: NuvTools.Payment.Contracts.IPaymentPriceClient.html#NuvTools_Payment_Contracts_IPaymentPriceClient_ReplacePriceAsync_NuvTools_Payment_DTOs_Requests_PriceReplaceRequest_System_Threading_CancellationToken_
+  - name: (
+  - uid: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest
+    name: PriceReplaceRequest
+    href: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.html
+  - name: ','
+  - name: " "
+  - uid: System.Threading.CancellationToken
+    name: CancellationToken
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  - name: )
+- uid: NuvTools.Payment.Stripe.ApiClient.Services.StripeSubscriptionApiClient.MoveToCurrentPriceAsync*
+  commentId: Overload:NuvTools.Payment.Stripe.ApiClient.Services.StripeSubscriptionApiClient.MoveToCurrentPriceAsync
+  href: NuvTools.Payment.Stripe.ApiClient.Services.StripeSubscriptionApiClient.html#NuvTools_Payment_Stripe_ApiClient_Services_StripeSubscriptionApiClient_MoveToCurrentPriceAsync_System_String_System_String_System_Threading_CancellationToken_
+  name: MoveToCurrentPriceAsync
+  nameWithType: StripeSubscriptionApiClient.MoveToCurrentPriceAsync
+  fullName: NuvTools.Payment.Stripe.ApiClient.Services.StripeSubscriptionApiClient.MoveToCurrentPriceAsync
+- uid: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.MoveToCurrentPriceAsync(System.String,System.String,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Contracts.IPaymentSubscriptionClient.MoveToCurrentPriceAsync(System.String,System.String,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Contracts.IPaymentSubscriptionClient
+  isExternal: true
+  href: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.html#NuvTools_Payment_Contracts_IPaymentSubscriptionClient_MoveToCurrentPriceAsync_System_String_System_String_System_Threading_CancellationToken_
+  name: MoveToCurrentPriceAsync(string, string, CancellationToken)
+  nameWithType: IPaymentSubscriptionClient.MoveToCurrentPriceAsync(string, string, CancellationToken)
+  fullName: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.MoveToCurrentPriceAsync(string, string, System.Threading.CancellationToken)
+  nameWithType.vb: IPaymentSubscriptionClient.MoveToCurrentPriceAsync(String, String, CancellationToken)
+  fullName.vb: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.MoveToCurrentPriceAsync(String, String, System.Threading.CancellationToken)
+  name.vb: MoveToCurrentPriceAsync(String, String, CancellationToken)
+  spec.csharp:
+  - uid: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.MoveToCurrentPriceAsync(System.String,System.String,System.Threading.CancellationToken)
+    name: MoveToCurrentPriceAsync
+    href: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.html#NuvTools_Payment_Contracts_IPaymentSubscriptionClient_MoveToCurrentPriceAsync_System_String_System_String_System_Threading_CancellationToken_
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Threading.CancellationToken
+    name: CancellationToken
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  - name: )
+  spec.vb:
+  - uid: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.MoveToCurrentPriceAsync(System.String,System.String,System.Threading.CancellationToken)
+    name: MoveToCurrentPriceAsync
+    href: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.html#NuvTools_Payment_Contracts_IPaymentSubscriptionClient_MoveToCurrentPriceAsync_System_String_System_String_System_Threading_CancellationToken_
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Threading.CancellationToken
+    name: CancellationToken
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  - name: )
+- uid: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{System.Boolean}}
+  commentId: T:System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{System.Boolean}}
+  parent: System.Threading.Tasks
+  definition: System.Threading.Tasks.Task`1
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<IResult<bool>>
+  nameWithType: Task<IResult<bool>>
+  fullName: System.Threading.Tasks.Task<NuvTools.Common.ResultWrapper.IResult<bool>>
+  nameWithType.vb: Task(Of IResult(Of Boolean))
+  fullName.vb: System.Threading.Tasks.Task(Of NuvTools.Common.ResultWrapper.IResult(Of Boolean))
+  name.vb: Task(Of IResult(Of Boolean))
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - uid: NuvTools.Common.ResultWrapper.IResult`1
+    name: IResult
+    isExternal: true
+  - name: <
+  - uid: System.Boolean
+    name: bool
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: '>'
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: NuvTools.Common.ResultWrapper.IResult`1
+    name: IResult
+    isExternal: true
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Boolean
+    name: Boolean
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: )
+  - name: )
+- uid: NuvTools.Payment.Contracts.IPaymentPriceClient
+  commentId: T:NuvTools.Payment.Contracts.IPaymentPriceClient
+  parent: NuvTools.Payment.Contracts
+  href: NuvTools.Payment.Contracts.IPaymentPriceClient.html
+  name: IPaymentPriceClient
+  nameWithType: IPaymentPriceClient
+  fullName: NuvTools.Payment.Contracts.IPaymentPriceClient

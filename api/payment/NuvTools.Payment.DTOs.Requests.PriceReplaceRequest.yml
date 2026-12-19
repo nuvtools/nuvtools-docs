@@ -1,0 +1,628 @@
+### YamlMime:ManagedReference
+items:
+- uid: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest
+  commentId: T:NuvTools.Payment.DTOs.Requests.PriceReplaceRequest
+  id: PriceReplaceRequest
+  parent: NuvTools.Payment.DTOs.Requests
+  children:
+  - NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.#ctor(System.String,System.Int64,System.String,System.String,System.String,System.String)
+  - NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.AmountMinor
+  - NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.CurrencyCode
+  - NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.IdempotencyKey
+  - NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.Interval
+  - NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.LookupKey
+  - NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.ProductName
+  langs:
+  - csharp
+  - vb
+  name: PriceReplaceRequest
+  nameWithType: PriceReplaceRequest
+  fullName: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest
+  type: Class
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs.Requests
+  summary: A new amount for the price a lookup key names, or the first price of a key that names none yet.
+  example: []
+  syntax:
+    content: 'public record PriceReplaceRequest : IEquatable<PriceReplaceRequest>'
+    content.vb: Public Class PriceReplaceRequest Implements IEquatable(Of PriceReplaceRequest)
+  inheritance:
+  - System.Object
+  implements:
+  - System.IEquatable{NuvTools.Payment.DTOs.Requests.PriceReplaceRequest}
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.#ctor(System.String,System.Int64,System.String,System.String,System.String,System.String)
+  commentId: M:NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.#ctor(System.String,System.Int64,System.String,System.String,System.String,System.String)
+  id: '#ctor(System.String,System.Int64,System.String,System.String,System.String,System.String)'
+  parent: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest
+  langs:
+  - csharp
+  - vb
+  name: PriceReplaceRequest(string, long, string?, string?, string?, string?)
+  nameWithType: PriceReplaceRequest.PriceReplaceRequest(string, long, string?, string?, string?, string?)
+  fullName: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.PriceReplaceRequest(string, long, string?, string?, string?, string?)
+  type: Constructor
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs.Requests
+  summary: A new amount for the price a lookup key names, or the first price of a key that names none yet.
+  example: []
+  syntax:
+    content: public PriceReplaceRequest(string LookupKey, long AmountMinor, string? CurrencyCode = null, string? Interval = null, string? ProductName = null, string? IdempotencyKey = null)
+    parameters:
+    - id: LookupKey
+      type: System.String
+      description: The lookup key the caller's catalogue names the price by.
+    - id: AmountMinor
+      type: System.Int64
+      description: What it charges from now on, in the currency's minor units.
+    - id: CurrencyCode
+      type: System.String
+      description: ISO 4217. Needed for a key's first price; <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> keeps the currency of the price replaced.
+    - id: Interval
+      type: System.String
+      description: >-
+        How often it charges (<code>month</code>, <code>year</code>). Used for a key's first price only, where
+
+        <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> makes a one-off price; a replacement keeps the interval of the price replaced.
+    - id: ProductName
+      type: System.String
+      description: >-
+        The name of the provider-side product a key's first price is created under. Needed for a first
+
+        price; a replacement stays under the product of the price replaced.
+    - id: IdempotencyKey
+      type: System.String
+      description: Makes a retried request create one price, not two.
+    content.vb: Public Sub New(LookupKey As String, AmountMinor As Long, CurrencyCode As String = Nothing, Interval As String = Nothing, ProductName As String = Nothing, IdempotencyKey As String = Nothing)
+  overload: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.#ctor*
+  nameWithType.vb: PriceReplaceRequest.New(String, Long, String, String, String, String)
+  fullName.vb: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.New(String, Long, String, String, String, String)
+  name.vb: New(String, Long, String, String, String, String)
+- uid: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.LookupKey
+  commentId: P:NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.LookupKey
+  id: LookupKey
+  parent: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest
+  langs:
+  - csharp
+  - vb
+  name: LookupKey
+  nameWithType: PriceReplaceRequest.LookupKey
+  fullName: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.LookupKey
+  type: Property
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs.Requests
+  summary: The lookup key the caller's catalogue names the price by.
+  example: []
+  syntax:
+    content: public string LookupKey { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property LookupKey As String
+  overload: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.LookupKey*
+- uid: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.AmountMinor
+  commentId: P:NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.AmountMinor
+  id: AmountMinor
+  parent: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest
+  langs:
+  - csharp
+  - vb
+  name: AmountMinor
+  nameWithType: PriceReplaceRequest.AmountMinor
+  fullName: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.AmountMinor
+  type: Property
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs.Requests
+  summary: What it charges from now on, in the currency's minor units.
+  example: []
+  syntax:
+    content: public long AmountMinor { get; init; }
+    parameters: []
+    return:
+      type: System.Int64
+    content.vb: Public Property AmountMinor As Long
+  overload: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.AmountMinor*
+- uid: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.CurrencyCode
+  commentId: P:NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.CurrencyCode
+  id: CurrencyCode
+  parent: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest
+  langs:
+  - csharp
+  - vb
+  name: CurrencyCode
+  nameWithType: PriceReplaceRequest.CurrencyCode
+  fullName: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.CurrencyCode
+  type: Property
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs.Requests
+  summary: ISO 4217. Needed for a key's first price; <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> keeps the currency of the price replaced.
+  example: []
+  syntax:
+    content: public string? CurrencyCode { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property CurrencyCode As String
+  overload: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.CurrencyCode*
+- uid: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.Interval
+  commentId: P:NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.Interval
+  id: Interval
+  parent: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest
+  langs:
+  - csharp
+  - vb
+  name: Interval
+  nameWithType: PriceReplaceRequest.Interval
+  fullName: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.Interval
+  type: Property
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs.Requests
+  summary: >-
+    How often it charges (<code>month</code>, <code>year</code>). Used for a key's first price only, where
+
+    <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> makes a one-off price; a replacement keeps the interval of the price replaced.
+  example: []
+  syntax:
+    content: public string? Interval { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property Interval As String
+  overload: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.Interval*
+- uid: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.ProductName
+  commentId: P:NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.ProductName
+  id: ProductName
+  parent: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest
+  langs:
+  - csharp
+  - vb
+  name: ProductName
+  nameWithType: PriceReplaceRequest.ProductName
+  fullName: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.ProductName
+  type: Property
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs.Requests
+  summary: >-
+    The name of the provider-side product a key's first price is created under. Needed for a first
+
+    price; a replacement stays under the product of the price replaced.
+  example: []
+  syntax:
+    content: public string? ProductName { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property ProductName As String
+  overload: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.ProductName*
+- uid: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.IdempotencyKey
+  commentId: P:NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.IdempotencyKey
+  id: IdempotencyKey
+  parent: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest
+  langs:
+  - csharp
+  - vb
+  name: IdempotencyKey
+  nameWithType: PriceReplaceRequest.IdempotencyKey
+  fullName: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.IdempotencyKey
+  type: Property
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs.Requests
+  summary: Makes a retried request create one price, not two.
+  example: []
+  syntax:
+    content: public string? IdempotencyKey { get; init; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property IdempotencyKey As String
+  overload: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.IdempotencyKey*
+references:
+- uid: NuvTools.Payment.DTOs.Requests
+  commentId: N:NuvTools.Payment.DTOs.Requests
+  name: NuvTools.Payment.DTOs.Requests
+  nameWithType: NuvTools.Payment.DTOs.Requests
+  fullName: NuvTools.Payment.DTOs.Requests
+  spec.csharp:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Payment
+    name: Payment
+  - name: .
+  - uid: NuvTools.Payment.DTOs
+    name: DTOs
+  - name: .
+  - uid: NuvTools.Payment.DTOs.Requests
+    name: Requests
+  spec.vb:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Payment
+    name: Payment
+  - name: .
+  - uid: NuvTools.Payment.DTOs
+    name: DTOs
+  - name: .
+  - uid: NuvTools.Payment.DTOs.Requests
+    name: Requests
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.IEquatable{NuvTools.Payment.DTOs.Requests.PriceReplaceRequest}
+  commentId: T:System.IEquatable{NuvTools.Payment.DTOs.Requests.PriceReplaceRequest}
+  parent: System
+  definition: System.IEquatable`1
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<PriceReplaceRequest>
+  nameWithType: IEquatable<PriceReplaceRequest>
+  fullName: System.IEquatable<NuvTools.Payment.DTOs.Requests.PriceReplaceRequest>
+  nameWithType.vb: IEquatable(Of PriceReplaceRequest)
+  fullName.vb: System.IEquatable(Of NuvTools.Payment.DTOs.Requests.PriceReplaceRequest)
+  name.vb: IEquatable(Of PriceReplaceRequest)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - uid: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest
+    name: PriceReplaceRequest
+    href: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.html
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest
+    name: PriceReplaceRequest
+    href: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.html
+  - name: )
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.IEquatable`1
+  commentId: T:System.IEquatable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<T>
+  nameWithType: IEquatable<T>
+  fullName: System.IEquatable<T>
+  nameWithType.vb: IEquatable(Of T)
+  fullName.vb: System.IEquatable(Of T)
+  name.vb: IEquatable(Of T)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.#ctor*
+  commentId: Overload:NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.#ctor
+  href: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.html#NuvTools_Payment_DTOs_Requests_PriceReplaceRequest__ctor_System_String_System_Int64_System_String_System_String_System_String_System_String_
+  name: PriceReplaceRequest
+  nameWithType: PriceReplaceRequest.PriceReplaceRequest
+  fullName: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.PriceReplaceRequest
+  nameWithType.vb: PriceReplaceRequest.New
+  fullName.vb: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.New
+  name.vb: New
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: System.Int64
+  commentId: T:System.Int64
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int64
+  name: long
+  nameWithType: long
+  fullName: long
+  nameWithType.vb: Long
+  fullName.vb: Long
+  name.vb: Long
+- uid: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.LookupKey*
+  commentId: Overload:NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.LookupKey
+  href: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.html#NuvTools_Payment_DTOs_Requests_PriceReplaceRequest_LookupKey
+  name: LookupKey
+  nameWithType: PriceReplaceRequest.LookupKey
+  fullName: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.LookupKey
+- uid: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.AmountMinor*
+  commentId: Overload:NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.AmountMinor
+  href: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.html#NuvTools_Payment_DTOs_Requests_PriceReplaceRequest_AmountMinor
+  name: AmountMinor
+  nameWithType: PriceReplaceRequest.AmountMinor
+  fullName: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.AmountMinor
+- uid: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.CurrencyCode*
+  commentId: Overload:NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.CurrencyCode
+  href: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.html#NuvTools_Payment_DTOs_Requests_PriceReplaceRequest_CurrencyCode
+  name: CurrencyCode
+  nameWithType: PriceReplaceRequest.CurrencyCode
+  fullName: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.CurrencyCode
+- uid: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.Interval*
+  commentId: Overload:NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.Interval
+  href: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.html#NuvTools_Payment_DTOs_Requests_PriceReplaceRequest_Interval
+  name: Interval
+  nameWithType: PriceReplaceRequest.Interval
+  fullName: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.Interval
+- uid: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.ProductName*
+  commentId: Overload:NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.ProductName
+  href: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.html#NuvTools_Payment_DTOs_Requests_PriceReplaceRequest_ProductName
+  name: ProductName
+  nameWithType: PriceReplaceRequest.ProductName
+  fullName: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.ProductName
+- uid: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.IdempotencyKey*
+  commentId: Overload:NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.IdempotencyKey
+  href: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.html#NuvTools_Payment_DTOs_Requests_PriceReplaceRequest_IdempotencyKey
+  name: IdempotencyKey
+  nameWithType: PriceReplaceRequest.IdempotencyKey
+  fullName: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.IdempotencyKey

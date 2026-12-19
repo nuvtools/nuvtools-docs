@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -468,6 +474,24 @@ public class ImportService(ICsvReader csvReader)
     }
 }
 </code></pre>
+<h4 id="reading-large-files">Reading Large Files</h4>
+<p><code>ReadString</code>, <code>ReadBytes</code>, <code>ReadBase64</code> and <code>ReadStream</code> load the whole content and return a list.
+For a file that does not fit in memory, <code>EnumerateStream&lt;T&gt;</code> and <code>EnumerateRecords</code> read one record at
+a time and hold nothing else. Both follow RFC 4180 fully — a quoted field may contain the delimiter
+and line breaks — and both leave the stream open.</p>
+<pre><code class="lang-csharp">using var file = File.OpenRead(&quot;companies.csv&quot;);
+
+// Typed, through the [CsvField] attributes.
+foreach (var product in csvReader.EnumerateStream&lt;ProductRecord&gt;(file))
+    Save(product);
+
+// Raw fields, when the caller maps them itself (e.g. to count and skip bad records).
+var options = new CsvReaderOptions { Delimiter = CsvDelimiter.Semicolon, Encoding = Encoding.Latin1 };
+foreach (var fields in csvReader.EnumerateRecords(file, options))
+    if (fields.Length == 7) Save(fields);
+</code></pre>
+<p>A <code>ParseException</code> from <code>EnumerateStream&lt;T&gt;</code> names the physical line the failing record starts on,
+which differs from the record number once a field has spanned lines.</p>
 <h4 id="generating-csv-headers">Generating CSV Headers</h4>
 <pre><code class="lang-csharp">using NuvTools.Report.Sheet.Csv;
 

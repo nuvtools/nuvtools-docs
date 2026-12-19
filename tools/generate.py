@@ -63,8 +63,9 @@ AREAS = [
     {
         "key": "notification",
         "title": "Notifications",
-        "intro": "Three transport-neutral contracts, e-mail, messaging and real time, each with its providers: "
-        "SMTP and Twilio, Azure Service Bus, and Azure SignalR.",
+        "intro": "Four transport-neutral contracts, e-mail, SMS, messaging and real time, each with its providers: "
+        "SMTP and Twilio for e-mail, Twilio for SMS, Azure Service Bus, and Azure SignalR with a user-targeted "
+        "sender and a single-connection client.",
         "repos": [("nuvtools-notification", "NuvTools.Notification")],
     },
     {

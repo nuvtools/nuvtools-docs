@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -89,7 +95,8 @@
 
 
   <h1 id="NuvTools_Report_Sheet_Csv_CsvReader" data-uid="NuvTools.Report.Sheet.Csv.CsvReader" class="text-break">
-Class CsvReader  
+    <span dir="auto">Class CsvReader</span>
+  
   </h1>
 
   <div class="facts text-secondary">
@@ -159,10 +166,93 @@ Class CsvReader
 </h2>
 
 
-  <a id="NuvTools_Report_Sheet_Csv_CsvReader_ReadBase64_" data-uid="NuvTools.Report.Sheet.Csv.CsvReader.ReadBase64*"></a>
+  <a id="NuvTools_Report_Sheet_Csv_CsvReader_EnumerateRecords_" data-uid="NuvTools.Report.Sheet.Csv.CsvReader.EnumerateRecords*" data-overload></a>
+
+  <h3 id="NuvTools_Report_Sheet_Csv_CsvReader_EnumerateRecords_System_IO_Stream_NuvTools_Report_Sheet_Csv_CsvReaderOptions_" data-uid="NuvTools.Report.Sheet.Csv.CsvReader.EnumerateRecords(System.IO.Stream,NuvTools.Report.Sheet.Csv.CsvReaderOptions)">
+    <span dir="auto">EnumerateRecords(Stream, CsvReaderOptions?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reads CSV from a stream one record at a time and returns each record's raw field values.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IEnumerable&lt;string[]&gt; EnumerateRecords(Stream stream, CsvReaderOptions? options = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>stream</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream">Stream</a></dt>
+    <dd></dd>
+    <dt><code>options</code> <a class="xref" href="NuvTools.Report.Sheet.Csv.CsvReaderOptions.html">CsvReaderOptions</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>[]&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NuvTools_Report_Sheet_Csv_CsvReader_EnumerateStream_" data-uid="NuvTools.Report.Sheet.Csv.CsvReader.EnumerateStream*" data-overload></a>
+
+  <h3 id="NuvTools_Report_Sheet_Csv_CsvReader_EnumerateStream__1_System_IO_Stream_NuvTools_Report_Sheet_Csv_CsvReaderOptions_" data-uid="NuvTools.Report.Sheet.Csv.CsvReader.EnumerateStream``1(System.IO.Stream,NuvTools.Report.Sheet.Csv.CsvReaderOptions)">
+    <span dir="auto">EnumerateStream&lt;T&gt;(Stream, CsvReaderOptions?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Reads CSV from a stream one record at a time and maps each to <code class="typeparamref">T</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IEnumerable&lt;T&gt; EnumerateStream&lt;T&gt;(Stream stream, CsvReaderOptions? options = null) where T : new()</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>stream</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream">Stream</a></dt>
+    <dd></dd>
+    <dt><code>options</code> <a class="xref" href="NuvTools.Report.Sheet.Csv.CsvReaderOptions.html">CsvReaderOptions</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;T&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="NuvTools_Report_Sheet_Csv_CsvReader_ReadBase64_" data-uid="NuvTools.Report.Sheet.Csv.CsvReader.ReadBase64*" data-overload></a>
 
   <h3 id="NuvTools_Report_Sheet_Csv_CsvReader_ReadBase64__1_System_String_NuvTools_Report_Sheet_Csv_CsvReaderOptions_" data-uid="NuvTools.Report.Sheet.Csv.CsvReader.ReadBase64``1(System.String,NuvTools.Report.Sheet.Csv.CsvReaderOptions)">
-  ReadBase64&lt;T&gt;(string, CsvReaderOptions?)
+    <span dir="auto">ReadBase64&lt;T&gt;(string, CsvReaderOptions?)</span>
   
   </h3>
 
@@ -203,10 +293,10 @@ Class CsvReader
 
 
 
-  <a id="NuvTools_Report_Sheet_Csv_CsvReader_ReadBytes_" data-uid="NuvTools.Report.Sheet.Csv.CsvReader.ReadBytes*"></a>
+  <a id="NuvTools_Report_Sheet_Csv_CsvReader_ReadBytes_" data-uid="NuvTools.Report.Sheet.Csv.CsvReader.ReadBytes*" data-overload></a>
 
   <h3 id="NuvTools_Report_Sheet_Csv_CsvReader_ReadBytes__1_System_Byte___NuvTools_Report_Sheet_Csv_CsvReaderOptions_" data-uid="NuvTools.Report.Sheet.Csv.CsvReader.ReadBytes``1(System.Byte[],NuvTools.Report.Sheet.Csv.CsvReaderOptions)">
-  ReadBytes&lt;T&gt;(byte[], CsvReaderOptions?)
+    <span dir="auto">ReadBytes&lt;T&gt;(byte[], CsvReaderOptions?)</span>
   
   </h3>
 
@@ -247,10 +337,10 @@ Class CsvReader
 
 
 
-  <a id="NuvTools_Report_Sheet_Csv_CsvReader_ReadStream_" data-uid="NuvTools.Report.Sheet.Csv.CsvReader.ReadStream*"></a>
+  <a id="NuvTools_Report_Sheet_Csv_CsvReader_ReadStream_" data-uid="NuvTools.Report.Sheet.Csv.CsvReader.ReadStream*" data-overload></a>
 
   <h3 id="NuvTools_Report_Sheet_Csv_CsvReader_ReadStream__1_System_IO_Stream_NuvTools_Report_Sheet_Csv_CsvReaderOptions_" data-uid="NuvTools.Report.Sheet.Csv.CsvReader.ReadStream``1(System.IO.Stream,NuvTools.Report.Sheet.Csv.CsvReaderOptions)">
-  ReadStream&lt;T&gt;(Stream, CsvReaderOptions?)
+    <span dir="auto">ReadStream&lt;T&gt;(Stream, CsvReaderOptions?)</span>
   
   </h3>
 
@@ -291,10 +381,10 @@ Class CsvReader
 
 
 
-  <a id="NuvTools_Report_Sheet_Csv_CsvReader_ReadString_" data-uid="NuvTools.Report.Sheet.Csv.CsvReader.ReadString*"></a>
+  <a id="NuvTools_Report_Sheet_Csv_CsvReader_ReadString_" data-uid="NuvTools.Report.Sheet.Csv.CsvReader.ReadString*" data-overload></a>
 
   <h3 id="NuvTools_Report_Sheet_Csv_CsvReader_ReadString__1_System_String_NuvTools_Report_Sheet_Csv_CsvReaderOptions_" data-uid="NuvTools.Report.Sheet.Csv.CsvReader.ReadString``1(System.String,NuvTools.Report.Sheet.Csv.CsvReaderOptions)">
-  ReadString&lt;T&gt;(string, CsvReaderOptions?)
+    <span dir="auto">ReadString&lt;T&gt;(string, CsvReaderOptions?)</span>
   
   </h3>
 

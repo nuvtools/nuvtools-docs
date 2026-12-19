@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -154,7 +160,7 @@ capabilities, and they are declared here so that the application layer never ref
 </tr>
 <tr>
 <td><code>IPaymentSubscriptionClient</code></td>
-<td>Recurring billing run by the provider: a subscription to a price found by its lookup key, started from a saved card (or a hosted checkout), cancelled at the period end or resumed, and read as it stands now</td>
+<td>Recurring billing run by the provider: a subscription to a price found by its lookup key, started from a saved card (or a hosted checkout), or as a free trial that needs no card and whose end can be moved, cancelled at the period end or resumed, and read as it stands now</td>
 </tr>
 <tr>
 <td><code>IPaymentInvoiceClient</code></td>
@@ -162,7 +168,7 @@ capabilities, and they are declared here so that the application layer never ref
 </tr>
 <tr>
 <td><code>IPaymentPriceClient</code></td>
-<td>The provider's prices read by their lookup keys — amount, currency and interval — so a catalogue can show what a plan costs before it is bought</td>
+<td>The provider's prices read by their lookup keys — amount, currency and interval — so a catalogue can show what a plan costs before it is bought; and a key given a new amount (<code>ReplacePriceAsync</code>): a new price takes the key and the old one is retired, after which <code>IPaymentSubscriptionClient.MoveToCurrentPriceAsync</code> moves each running subscription to it with no proration</td>
 </tr>
 <tr>
 <td><code>IPaymentWebhookVerifier</code></td>
@@ -209,7 +215,9 @@ destination charge cannot express</li>
 <li>Caller-supplied idempotency keys on every money-moving call</li>
 <li><strong>Subscriptions</strong> on Stripe Billing, the price found by its lookup key: started from a saved card
 (<code>payment_behavior=allow_incomplete</code>; a card asking for 3-D Secure returns the client secret the
-caller's page confirms with), or through Checkout; cancelled at the period end and resumed; the
+caller's page confirms with), or through Checkout; started as a free trial with no payment method
+(<code>trial_period_days</code>, cancelled if it ends without one) whose end <code>SetTrialEndAsync</code> moves, with
+<code>customer.subscription.trial_will_end</code> read as <code>SubscriptionTrialEnding</code>; cancelled at the period end and resumed; the
 customer portal; the subscription read with its status, price key and period</li>
 <li><strong>Invoices</strong> on Stripe Invoicing: one issued for the caller's own lines in keyed steps (draft, items,
 finalization, one charge), so a repeat after a failure part-way issues nothing twice; a refused first

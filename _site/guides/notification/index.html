@@ -23,10 +23,16 @@
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -87,7 +93,7 @@
         <article data-uid="guide-notification">
 <h1 id="notifications">Notifications</h1>
 
-<p>Three transport-neutral contracts, e-mail, messaging and real time, each with its providers: SMTP and Twilio, Azure Service Bus, and Azure SignalR.</p>
+<p>Four transport-neutral contracts, e-mail, SMS, messaging and real time, each with its providers: SMTP and Twilio for e-mail, Twilio for SMS, Azure Service Bus, and Azure SignalR with a user-targeted sender and a single-connection client.</p>
 <h2 id="how-the-packages-fit">How the packages fit</h2>
 <p>Each arrow points at the package it builds on. Rounded, dashed boxes are Nuv Tools packages from another area.</p>
 <pre><code class="lang-mermaid">flowchart LR
@@ -99,10 +105,13 @@
   NuvTools_Notification_Realtime[&quot;Notification.Realtime&quot;]
   NuvTools_Notification_Realtime_Azure_SignalR[&quot;Notification.Realtime.Azure.SignalR&quot;]
   NuvTools_Notification_Realtime_Azure_SignalR_Client[&quot;Notification.Realtime.Azure.SignalR.Client&quot;]
+  NuvTools_Notification_Sms[&quot;Notification.Sms&quot;]
+  NuvTools_Notification_Sms_Twilio[&quot;Notification.Sms.Twilio&quot;]
   NuvTools_Notification_Mail_Smtp --&gt; NuvTools_Notification_Mail
   NuvTools_Notification_Mail_Twilio --&gt; NuvTools_Notification_Mail
   NuvTools_Notification_Messaging_Azure_ServiceBus --&gt; NuvTools_Notification_Messaging
   NuvTools_Notification_Realtime_Azure_SignalR --&gt; NuvTools_Notification_Realtime
+  NuvTools_Notification_Sms_Twilio --&gt; NuvTools_Notification_Sms
   classDef outside fill:#f2f6f8,stroke:#9fb3bd,stroke-dasharray: 4 3,color:#536772
 </code></pre>
 <h2 id="packages">Packages</h2>
@@ -154,6 +163,16 @@
 <td><a href="https://www.nuget.org/packages/NuvTools.Notification.Realtime.Azure.SignalR.Client">Notification.Realtime.Azure.SignalR.Client</a></td>
 <td>Azure SignalR client-side implementation for receiving real-time notifications.</td>
 <td>—</td>
+</tr>
+<tr>
+<td><a href="https://www.nuget.org/packages/NuvTools.Notification.Sms">Notification.Sms</a></td>
+<td>Abstraction library for SMS notifications in .NET applications.</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://www.nuget.org/packages/NuvTools.Notification.Sms.Twilio">Notification.Sms.Twilio</a></td>
+<td>Twilio SMS implementation for NuvTools.Notification.Sms.</td>
+<td><code>Notification.Sms</code></td>
 </tr>
 </tbody>
 </table>

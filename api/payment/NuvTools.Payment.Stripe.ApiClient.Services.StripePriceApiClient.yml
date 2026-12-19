@@ -7,6 +7,7 @@ items:
   children:
   - NuvTools.Payment.Stripe.ApiClient.Services.StripePriceApiClient.#ctor(Stripe.IStripeClient,Microsoft.Extensions.Logging.ILogger{NuvTools.Payment.Stripe.ApiClient.Services.StripePriceApiClient})
   - NuvTools.Payment.Stripe.ApiClient.Services.StripePriceApiClient.GetPricesAsync(System.Collections.Generic.IReadOnlyCollection{System.String},System.Threading.CancellationToken)
+  - NuvTools.Payment.Stripe.ApiClient.Services.StripePriceApiClient.ReplacePriceAsync(NuvTools.Payment.DTOs.Requests.PriceReplaceRequest,System.Threading.CancellationToken)
   langs:
   - csharp
   - vb
@@ -18,17 +19,17 @@ items:
   - NuvTools.Payment.Stripe.ApiClient
   namespace: NuvTools.Payment.Stripe.ApiClient.Services
   summary: >-
-    Reading the prices kept by the provider, found by the lookup keys the caller's catalogue names
+    The prices kept by the provider, found by the lookup keys the caller's catalogue names them by:
 
-    them by.
+    reading them, and giving a key a new amount.
   remarks: >-
     <p>
 
-    <b>Read only.</b> Prices are created and replaced in the provider's dashboard; a caller only needs
+    <b>The provider holds the price.</b> A caller reads it to show what a plan costs before it is
 
-    to show what a plan costs before it is bought, and the checkout or the subscription charges what
+    bought, and the checkout or the subscription charges what the provider holds whatever the caller
 
-    the provider holds whatever the caller showed.
+    showed. A price is replaced here or in the provider's dashboard, by moving the key either way.
 
     </p>
 
@@ -70,17 +71,17 @@ items:
   - NuvTools.Payment.Stripe.ApiClient
   namespace: NuvTools.Payment.Stripe.ApiClient.Services
   summary: >-
-    Reading the prices kept by the provider, found by the lookup keys the caller's catalogue names
+    The prices kept by the provider, found by the lookup keys the caller's catalogue names them by:
 
-    them by.
+    reading them, and giving a key a new amount.
   remarks: >-
     <p>
 
-    <b>Read only.</b> Prices are created and replaced in the provider's dashboard; a caller only needs
+    <b>The provider holds the price.</b> A caller reads it to show what a plan costs before it is
 
-    to show what a plan costs before it is bought, and the checkout or the subscription charges what
+    bought, and the checkout or the subscription charges what the provider holds whatever the caller
 
-    the provider holds whatever the caller showed.
+    showed. A price is replaced here or in the provider's dashboard, by moving the key either way.
 
     </p>
 
@@ -142,6 +143,60 @@ items:
   nameWithType.vb: StripePriceApiClient.GetPricesAsync(IReadOnlyCollection(Of String), CancellationToken)
   fullName.vb: NuvTools.Payment.Stripe.ApiClient.Services.StripePriceApiClient.GetPricesAsync(System.Collections.Generic.IReadOnlyCollection(Of String), System.Threading.CancellationToken)
   name.vb: GetPricesAsync(IReadOnlyCollection(Of String), CancellationToken)
+- uid: NuvTools.Payment.Stripe.ApiClient.Services.StripePriceApiClient.ReplacePriceAsync(NuvTools.Payment.DTOs.Requests.PriceReplaceRequest,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Stripe.ApiClient.Services.StripePriceApiClient.ReplacePriceAsync(NuvTools.Payment.DTOs.Requests.PriceReplaceRequest,System.Threading.CancellationToken)
+  id: ReplacePriceAsync(NuvTools.Payment.DTOs.Requests.PriceReplaceRequest,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Stripe.ApiClient.Services.StripePriceApiClient
+  langs:
+  - csharp
+  - vb
+  name: ReplacePriceAsync(PriceReplaceRequest, CancellationToken)
+  nameWithType: StripePriceApiClient.ReplacePriceAsync(PriceReplaceRequest, CancellationToken)
+  fullName: NuvTools.Payment.Stripe.ApiClient.Services.StripePriceApiClient.ReplacePriceAsync(NuvTools.Payment.DTOs.Requests.PriceReplaceRequest, System.Threading.CancellationToken)
+  type: Method
+  assemblies:
+  - NuvTools.Payment.Stripe.ApiClient
+  namespace: NuvTools.Payment.Stripe.ApiClient.Services
+  summary: >-
+    Gives a lookup key a new amount: creates a price, moves the key to it and retires the price that
+
+    held the key. A key that names no price yet gets its first one.
+  remarks: >-
+    <p>
+
+    A provider's price cannot be edited, which is why it is replaced. New subscriptions and checkouts
+
+    find the new price by the key at once. Subscriptions already running stay on the retired price
+
+    until each is moved with <xref href="NuvTools.Payment.Contracts.IPaymentSubscriptionClient.MoveToCurrentPriceAsync(System.String%2cSystem.String%2cSystem.Threading.CancellationToken)" data-throw-if-not-resolved="false"></xref>; the
+
+    retired price remembers the key it held, so they are still reported under it meanwhile.
+
+    </p>
+
+    <p>
+
+    A key whose price already charges the amount asked for is left alone and returned as it is, so
+
+    the call can be repeated.
+
+    </p>
+  example: []
+  syntax:
+    content: public Task<IResult<PaymentPriceDTO>> ReplacePriceAsync(PriceReplaceRequest request, CancellationToken cancellationToken = default)
+    parameters:
+    - id: request
+      type: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest
+      description: The key and its new amount.
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+      description: Cancels the call.
+    return:
+      type: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{NuvTools.Payment.DTOs.PaymentPriceDTO}}
+    content.vb: Public Function ReplacePriceAsync(request As PriceReplaceRequest, cancellationToken As CancellationToken = Nothing) As Task(Of IResult(Of PaymentPriceDTO))
+  overload: NuvTools.Payment.Stripe.ApiClient.Services.StripePriceApiClient.ReplacePriceAsync*
+  implements:
+  - NuvTools.Payment.Contracts.IPaymentPriceClient.ReplacePriceAsync(NuvTools.Payment.DTOs.Requests.PriceReplaceRequest,System.Threading.CancellationToken)
 references:
 - uid: NuvTools.Payment.Stripe.ApiClient.Services
   commentId: N:NuvTools.Payment.Stripe.ApiClient.Services
@@ -885,3 +940,190 @@ references:
     name: Tasks
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+- uid: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.MoveToCurrentPriceAsync(System.String,System.String,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Contracts.IPaymentSubscriptionClient.MoveToCurrentPriceAsync(System.String,System.String,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Contracts.IPaymentSubscriptionClient
+  isExternal: true
+  href: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.html#NuvTools_Payment_Contracts_IPaymentSubscriptionClient_MoveToCurrentPriceAsync_System_String_System_String_System_Threading_CancellationToken_
+  name: MoveToCurrentPriceAsync(string, string, CancellationToken)
+  nameWithType: IPaymentSubscriptionClient.MoveToCurrentPriceAsync(string, string, CancellationToken)
+  fullName: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.MoveToCurrentPriceAsync(string, string, System.Threading.CancellationToken)
+  nameWithType.vb: IPaymentSubscriptionClient.MoveToCurrentPriceAsync(String, String, CancellationToken)
+  fullName.vb: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.MoveToCurrentPriceAsync(String, String, System.Threading.CancellationToken)
+  name.vb: MoveToCurrentPriceAsync(String, String, CancellationToken)
+  spec.csharp:
+  - uid: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.MoveToCurrentPriceAsync(System.String,System.String,System.Threading.CancellationToken)
+    name: MoveToCurrentPriceAsync
+    href: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.html#NuvTools_Payment_Contracts_IPaymentSubscriptionClient_MoveToCurrentPriceAsync_System_String_System_String_System_Threading_CancellationToken_
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Threading.CancellationToken
+    name: CancellationToken
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  - name: )
+  spec.vb:
+  - uid: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.MoveToCurrentPriceAsync(System.String,System.String,System.Threading.CancellationToken)
+    name: MoveToCurrentPriceAsync
+    href: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.html#NuvTools_Payment_Contracts_IPaymentSubscriptionClient_MoveToCurrentPriceAsync_System_String_System_String_System_Threading_CancellationToken_
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Threading.CancellationToken
+    name: CancellationToken
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  - name: )
+- uid: NuvTools.Payment.Stripe.ApiClient.Services.StripePriceApiClient.ReplacePriceAsync*
+  commentId: Overload:NuvTools.Payment.Stripe.ApiClient.Services.StripePriceApiClient.ReplacePriceAsync
+  href: NuvTools.Payment.Stripe.ApiClient.Services.StripePriceApiClient.html#NuvTools_Payment_Stripe_ApiClient_Services_StripePriceApiClient_ReplacePriceAsync_NuvTools_Payment_DTOs_Requests_PriceReplaceRequest_System_Threading_CancellationToken_
+  name: ReplacePriceAsync
+  nameWithType: StripePriceApiClient.ReplacePriceAsync
+  fullName: NuvTools.Payment.Stripe.ApiClient.Services.StripePriceApiClient.ReplacePriceAsync
+- uid: NuvTools.Payment.Contracts.IPaymentPriceClient.ReplacePriceAsync(NuvTools.Payment.DTOs.Requests.PriceReplaceRequest,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Payment.Contracts.IPaymentPriceClient.ReplacePriceAsync(NuvTools.Payment.DTOs.Requests.PriceReplaceRequest,System.Threading.CancellationToken)
+  parent: NuvTools.Payment.Contracts.IPaymentPriceClient
+  isExternal: true
+  href: NuvTools.Payment.Contracts.IPaymentPriceClient.html#NuvTools_Payment_Contracts_IPaymentPriceClient_ReplacePriceAsync_NuvTools_Payment_DTOs_Requests_PriceReplaceRequest_System_Threading_CancellationToken_
+  name: ReplacePriceAsync(PriceReplaceRequest, CancellationToken)
+  nameWithType: IPaymentPriceClient.ReplacePriceAsync(PriceReplaceRequest, CancellationToken)
+  fullName: NuvTools.Payment.Contracts.IPaymentPriceClient.ReplacePriceAsync(NuvTools.Payment.DTOs.Requests.PriceReplaceRequest, System.Threading.CancellationToken)
+  spec.csharp:
+  - uid: NuvTools.Payment.Contracts.IPaymentPriceClient.ReplacePriceAsync(NuvTools.Payment.DTOs.Requests.PriceReplaceRequest,System.Threading.CancellationToken)
+    name: ReplacePriceAsync
+    href: NuvTools.Payment.Contracts.IPaymentPriceClient.html#NuvTools_Payment_Contracts_IPaymentPriceClient_ReplacePriceAsync_NuvTools_Payment_DTOs_Requests_PriceReplaceRequest_System_Threading_CancellationToken_
+  - name: (
+  - uid: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest
+    name: PriceReplaceRequest
+    href: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.html
+  - name: ','
+  - name: " "
+  - uid: System.Threading.CancellationToken
+    name: CancellationToken
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  - name: )
+  spec.vb:
+  - uid: NuvTools.Payment.Contracts.IPaymentPriceClient.ReplacePriceAsync(NuvTools.Payment.DTOs.Requests.PriceReplaceRequest,System.Threading.CancellationToken)
+    name: ReplacePriceAsync
+    href: NuvTools.Payment.Contracts.IPaymentPriceClient.html#NuvTools_Payment_Contracts_IPaymentPriceClient_ReplacePriceAsync_NuvTools_Payment_DTOs_Requests_PriceReplaceRequest_System_Threading_CancellationToken_
+  - name: (
+  - uid: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest
+    name: PriceReplaceRequest
+    href: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.html
+  - name: ','
+  - name: " "
+  - uid: System.Threading.CancellationToken
+    name: CancellationToken
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  - name: )
+- uid: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest
+  commentId: T:NuvTools.Payment.DTOs.Requests.PriceReplaceRequest
+  parent: NuvTools.Payment.DTOs.Requests
+  href: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest.html
+  name: PriceReplaceRequest
+  nameWithType: PriceReplaceRequest
+  fullName: NuvTools.Payment.DTOs.Requests.PriceReplaceRequest
+- uid: System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{NuvTools.Payment.DTOs.PaymentPriceDTO}}
+  commentId: T:System.Threading.Tasks.Task{NuvTools.Common.ResultWrapper.IResult{NuvTools.Payment.DTOs.PaymentPriceDTO}}
+  parent: System.Threading.Tasks
+  definition: System.Threading.Tasks.Task`1
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  name: Task<IResult<PaymentPriceDTO>>
+  nameWithType: Task<IResult<PaymentPriceDTO>>
+  fullName: System.Threading.Tasks.Task<NuvTools.Common.ResultWrapper.IResult<NuvTools.Payment.DTOs.PaymentPriceDTO>>
+  nameWithType.vb: Task(Of IResult(Of PaymentPriceDTO))
+  fullName.vb: System.Threading.Tasks.Task(Of NuvTools.Common.ResultWrapper.IResult(Of NuvTools.Payment.DTOs.PaymentPriceDTO))
+  name.vb: Task(Of IResult(Of PaymentPriceDTO))
+  spec.csharp:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - uid: NuvTools.Common.ResultWrapper.IResult`1
+    name: IResult
+    isExternal: true
+  - name: <
+  - uid: NuvTools.Payment.DTOs.PaymentPriceDTO
+    name: PaymentPriceDTO
+    href: NuvTools.Payment.DTOs.PaymentPriceDTO.html
+  - name: '>'
+  - name: '>'
+  spec.vb:
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: NuvTools.Common.ResultWrapper.IResult`1
+    name: IResult
+    isExternal: true
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: NuvTools.Payment.DTOs.PaymentPriceDTO
+    name: PaymentPriceDTO
+    href: NuvTools.Payment.DTOs.PaymentPriceDTO.html
+  - name: )
+  - name: )
+- uid: NuvTools.Payment.Contracts.IPaymentSubscriptionClient
+  commentId: T:NuvTools.Payment.Contracts.IPaymentSubscriptionClient
+  parent: NuvTools.Payment.Contracts
+  href: NuvTools.Payment.Contracts.IPaymentSubscriptionClient.html
+  name: IPaymentSubscriptionClient
+  nameWithType: IPaymentSubscriptionClient
+  fullName: NuvTools.Payment.Contracts.IPaymentSubscriptionClient
+- uid: NuvTools.Payment.DTOs.Requests
+  commentId: N:NuvTools.Payment.DTOs.Requests
+  name: NuvTools.Payment.DTOs.Requests
+  nameWithType: NuvTools.Payment.DTOs.Requests
+  fullName: NuvTools.Payment.DTOs.Requests
+  spec.csharp:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Payment
+    name: Payment
+  - name: .
+  - uid: NuvTools.Payment.DTOs
+    name: DTOs
+  - name: .
+  - uid: NuvTools.Payment.DTOs.Requests
+    name: Requests
+  spec.vb:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Payment
+    name: Payment
+  - name: .
+  - uid: NuvTools.Payment.DTOs
+    name: DTOs
+  - name: .
+  - uid: NuvTools.Payment.DTOs.Requests
+    name: Requests

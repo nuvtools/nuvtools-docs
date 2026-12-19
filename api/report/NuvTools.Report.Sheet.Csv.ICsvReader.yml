@@ -5,6 +5,8 @@ items:
   id: ICsvReader
   parent: NuvTools.Report.Sheet.Csv
   children:
+  - NuvTools.Report.Sheet.Csv.ICsvReader.EnumerateRecords(System.IO.Stream,NuvTools.Report.Sheet.Csv.CsvReaderOptions)
+  - NuvTools.Report.Sheet.Csv.ICsvReader.EnumerateStream``1(System.IO.Stream,NuvTools.Report.Sheet.Csv.CsvReaderOptions)
   - NuvTools.Report.Sheet.Csv.ICsvReader.ReadBase64``1(System.String,NuvTools.Report.Sheet.Csv.CsvReaderOptions)
   - NuvTools.Report.Sheet.Csv.ICsvReader.ReadBytes``1(System.Byte[],NuvTools.Report.Sheet.Csv.CsvReaderOptions)
   - NuvTools.Report.Sheet.Csv.ICsvReader.ReadStream``1(System.IO.Stream,NuvTools.Report.Sheet.Csv.CsvReaderOptions)
@@ -154,6 +156,90 @@ items:
   nameWithType.vb: ICsvReader.ReadStream(Of T)(Stream, CsvReaderOptions)
   fullName.vb: NuvTools.Report.Sheet.Csv.ICsvReader.ReadStream(Of T)(System.IO.Stream, NuvTools.Report.Sheet.Csv.CsvReaderOptions)
   name.vb: ReadStream(Of T)(Stream, CsvReaderOptions)
+- uid: NuvTools.Report.Sheet.Csv.ICsvReader.EnumerateStream``1(System.IO.Stream,NuvTools.Report.Sheet.Csv.CsvReaderOptions)
+  commentId: M:NuvTools.Report.Sheet.Csv.ICsvReader.EnumerateStream``1(System.IO.Stream,NuvTools.Report.Sheet.Csv.CsvReaderOptions)
+  id: EnumerateStream``1(System.IO.Stream,NuvTools.Report.Sheet.Csv.CsvReaderOptions)
+  parent: NuvTools.Report.Sheet.Csv.ICsvReader
+  langs:
+  - csharp
+  - vb
+  name: EnumerateStream<T>(Stream, CsvReaderOptions?)
+  nameWithType: ICsvReader.EnumerateStream<T>(Stream, CsvReaderOptions?)
+  fullName: NuvTools.Report.Sheet.Csv.ICsvReader.EnumerateStream<T>(System.IO.Stream, NuvTools.Report.Sheet.Csv.CsvReaderOptions?)
+  type: Method
+  assemblies:
+  - NuvTools.Report
+  namespace: NuvTools.Report.Sheet.Csv
+  summary: >-
+    Reads CSV from a stream lazily, one record at a time, and maps each to <code class="typeparamref">T</code>.
+
+    Only the current record is held in memory, so a file of any size can be read. Quoted fields
+
+    may contain the delimiter and line breaks (RFC 4180); a <xref href="NuvTools.Report.Parsing.ParseException" data-throw-if-not-resolved="false"></xref>
+
+    names the physical line the failing record starts on.
+  remarks: >-
+    The stream is decoded with <xref href="NuvTools.Report.Sheet.Csv.CsvReaderOptions.Encoding" data-throw-if-not-resolved="false"></xref> and left open. The sequence
+
+    can be enumerated once.
+  example: []
+  syntax:
+    content: 'IEnumerable<T> EnumerateStream<T>(Stream stream, CsvReaderOptions? options = null) where T : new()'
+    parameters:
+    - id: stream
+      type: System.IO.Stream
+    - id: options
+      type: NuvTools.Report.Sheet.Csv.CsvReaderOptions
+    typeParameters:
+    - id: T
+    return:
+      type: System.Collections.Generic.IEnumerable{{T}}
+    content.vb: Function EnumerateStream(Of T As New)(stream As Stream, options As CsvReaderOptions = Nothing) As IEnumerable(Of T)
+  overload: NuvTools.Report.Sheet.Csv.ICsvReader.EnumerateStream*
+  nameWithType.vb: ICsvReader.EnumerateStream(Of T)(Stream, CsvReaderOptions)
+  fullName.vb: NuvTools.Report.Sheet.Csv.ICsvReader.EnumerateStream(Of T)(System.IO.Stream, NuvTools.Report.Sheet.Csv.CsvReaderOptions)
+  name.vb: EnumerateStream(Of T)(Stream, CsvReaderOptions)
+- uid: NuvTools.Report.Sheet.Csv.ICsvReader.EnumerateRecords(System.IO.Stream,NuvTools.Report.Sheet.Csv.CsvReaderOptions)
+  commentId: M:NuvTools.Report.Sheet.Csv.ICsvReader.EnumerateRecords(System.IO.Stream,NuvTools.Report.Sheet.Csv.CsvReaderOptions)
+  id: EnumerateRecords(System.IO.Stream,NuvTools.Report.Sheet.Csv.CsvReaderOptions)
+  parent: NuvTools.Report.Sheet.Csv.ICsvReader
+  langs:
+  - csharp
+  - vb
+  name: EnumerateRecords(Stream, CsvReaderOptions?)
+  nameWithType: ICsvReader.EnumerateRecords(Stream, CsvReaderOptions?)
+  fullName: NuvTools.Report.Sheet.Csv.ICsvReader.EnumerateRecords(System.IO.Stream, NuvTools.Report.Sheet.Csv.CsvReaderOptions?)
+  type: Method
+  assemblies:
+  - NuvTools.Report
+  namespace: NuvTools.Report.Sheet.Csv
+  summary: >-
+    Reads CSV from a stream lazily, one record at a time, and returns each record's raw field values,
+
+    unquoted and untrimmed. Use it when the caller maps the fields itself, for example to count and
+
+    skip malformed records instead of stopping at the first one.
+  remarks: >-
+    The delimiter is <xref href="NuvTools.Report.Sheet.Csv.CsvReaderOptions.Delimiter" data-throw-if-not-resolved="false"></xref>, or a comma when it is not set. The stream
+
+    is decoded with <xref href="NuvTools.Report.Sheet.Csv.CsvReaderOptions.Encoding" data-throw-if-not-resolved="false"></xref> and left open. The sequence can be
+
+    enumerated once.
+  example: []
+  syntax:
+    content: IEnumerable<string[]> EnumerateRecords(Stream stream, CsvReaderOptions? options = null)
+    parameters:
+    - id: stream
+      type: System.IO.Stream
+    - id: options
+      type: NuvTools.Report.Sheet.Csv.CsvReaderOptions
+    return:
+      type: System.Collections.Generic.IEnumerable{System.String[]}
+    content.vb: Function EnumerateRecords(stream As Stream, options As CsvReaderOptions = Nothing) As IEnumerable(Of String())
+  overload: NuvTools.Report.Sheet.Csv.ICsvReader.EnumerateRecords*
+  nameWithType.vb: ICsvReader.EnumerateRecords(Stream, CsvReaderOptions)
+  fullName.vb: NuvTools.Report.Sheet.Csv.ICsvReader.EnumerateRecords(System.IO.Stream, NuvTools.Report.Sheet.Csv.CsvReaderOptions)
+  name.vb: EnumerateRecords(Stream, CsvReaderOptions)
 references:
 - uid: NuvTools.Report.Sheet.Csv
   commentId: N:NuvTools.Report.Sheet.Csv
@@ -385,3 +471,129 @@ references:
     name: IO
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.io
+- uid: NuvTools.Report.Parsing.ParseException
+  commentId: T:NuvTools.Report.Parsing.ParseException
+  href: NuvTools.Report.Parsing.ParseException.html
+  name: ParseException
+  nameWithType: ParseException
+  fullName: NuvTools.Report.Parsing.ParseException
+- uid: NuvTools.Report.Sheet.Csv.CsvReaderOptions.Encoding
+  commentId: P:NuvTools.Report.Sheet.Csv.CsvReaderOptions.Encoding
+  href: NuvTools.Report.Sheet.Csv.CsvReaderOptions.html#NuvTools_Report_Sheet_Csv_CsvReaderOptions_Encoding
+  name: Encoding
+  nameWithType: CsvReaderOptions.Encoding
+  fullName: NuvTools.Report.Sheet.Csv.CsvReaderOptions.Encoding
+- uid: NuvTools.Report.Sheet.Csv.ICsvReader.EnumerateStream*
+  commentId: Overload:NuvTools.Report.Sheet.Csv.ICsvReader.EnumerateStream
+  href: NuvTools.Report.Sheet.Csv.ICsvReader.html#NuvTools_Report_Sheet_Csv_ICsvReader_EnumerateStream__1_System_IO_Stream_NuvTools_Report_Sheet_Csv_CsvReaderOptions_
+  name: EnumerateStream
+  nameWithType: ICsvReader.EnumerateStream
+  fullName: NuvTools.Report.Sheet.Csv.ICsvReader.EnumerateStream
+- uid: System.Collections.Generic.IEnumerable{{T}}
+  commentId: T:System.Collections.Generic.IEnumerable{``0}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IEnumerable`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  name: IEnumerable<T>
+  nameWithType: IEnumerable<T>
+  fullName: System.Collections.Generic.IEnumerable<T>
+  nameWithType.vb: IEnumerable(Of T)
+  fullName.vb: System.Collections.Generic.IEnumerable(Of T)
+  name.vb: IEnumerable(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic.IEnumerable`1
+  commentId: T:System.Collections.Generic.IEnumerable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  name: IEnumerable<T>
+  nameWithType: IEnumerable<T>
+  fullName: System.Collections.Generic.IEnumerable<T>
+  nameWithType.vb: IEnumerable(Of T)
+  fullName.vb: System.Collections.Generic.IEnumerable(Of T)
+  name.vb: IEnumerable(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: NuvTools.Report.Sheet.Csv.CsvReaderOptions.Delimiter
+  commentId: P:NuvTools.Report.Sheet.Csv.CsvReaderOptions.Delimiter
+  href: NuvTools.Report.Sheet.Csv.CsvReaderOptions.html#NuvTools_Report_Sheet_Csv_CsvReaderOptions_Delimiter
+  name: Delimiter
+  nameWithType: CsvReaderOptions.Delimiter
+  fullName: NuvTools.Report.Sheet.Csv.CsvReaderOptions.Delimiter
+- uid: NuvTools.Report.Sheet.Csv.ICsvReader.EnumerateRecords*
+  commentId: Overload:NuvTools.Report.Sheet.Csv.ICsvReader.EnumerateRecords
+  href: NuvTools.Report.Sheet.Csv.ICsvReader.html#NuvTools_Report_Sheet_Csv_ICsvReader_EnumerateRecords_System_IO_Stream_NuvTools_Report_Sheet_Csv_CsvReaderOptions_
+  name: EnumerateRecords
+  nameWithType: ICsvReader.EnumerateRecords
+  fullName: NuvTools.Report.Sheet.Csv.ICsvReader.EnumerateRecords
+- uid: System.Collections.Generic.IEnumerable{System.String[]}
+  commentId: T:System.Collections.Generic.IEnumerable{System.String[]}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IEnumerable`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  name: IEnumerable<string[]>
+  nameWithType: IEnumerable<string[]>
+  fullName: System.Collections.Generic.IEnumerable<string[]>
+  nameWithType.vb: IEnumerable(Of String())
+  fullName.vb: System.Collections.Generic.IEnumerable(Of String())
+  name.vb: IEnumerable(Of String())
+  spec.csharp:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '['
+  - name: ']'
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: (
+  - name: )
+  - name: )

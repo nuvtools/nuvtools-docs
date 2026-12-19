@@ -1,0 +1,333 @@
+### YamlMime:ManagedReference
+items:
+- uid: NuvTools.Notification.Sms.Twilio.ITwilioSmsService
+  commentId: T:NuvTools.Notification.Sms.Twilio.ITwilioSmsService
+  id: ITwilioSmsService
+  parent: NuvTools.Notification.Sms.Twilio
+  children:
+  - NuvTools.Notification.Sms.Twilio.ITwilioSmsService.IsValidWebhookRequest(System.String,System.Collections.Generic.IReadOnlyDictionary{System.String,System.String})
+  langs:
+  - csharp
+  - vb
+  name: ITwilioSmsService
+  nameWithType: ITwilioSmsService
+  fullName: NuvTools.Notification.Sms.Twilio.ITwilioSmsService
+  type: Interface
+  assemblies:
+  - NuvTools.Notification.Sms.Twilio
+  namespace: NuvTools.Notification.Sms.Twilio
+  summary: Extends <xref href="NuvTools.Notification.Sms.ISmsService" data-throw-if-not-resolved="false"></xref> with Twilio-specific features.
+  remarks: >-
+    Use this interface when you need Twilio-specific functionality like webhook signature validation.
+
+    For general SMS sending, depend on <xref href="NuvTools.Notification.Sms.ISmsService" data-throw-if-not-resolved="false"></xref> instead.
+  example: []
+  syntax:
+    content: 'public interface ITwilioSmsService : ISmsService'
+    content.vb: Public Interface ITwilioSmsService Inherits ISmsService
+  derivedClasses:
+  - NuvTools.Notification.Sms.Twilio.TwilioSmsService
+  inheritedMembers:
+  - NuvTools.Notification.Sms.ISmsService.SendAsync(NuvTools.Notification.Sms.SmsMessage,System.Threading.CancellationToken)
+- uid: NuvTools.Notification.Sms.Twilio.ITwilioSmsService.IsValidWebhookRequest(System.String,System.Collections.Generic.IReadOnlyDictionary{System.String,System.String})
+  commentId: M:NuvTools.Notification.Sms.Twilio.ITwilioSmsService.IsValidWebhookRequest(System.String,System.Collections.Generic.IReadOnlyDictionary{System.String,System.String})
+  id: IsValidWebhookRequest(System.String,System.Collections.Generic.IReadOnlyDictionary{System.String,System.String})
+  parent: NuvTools.Notification.Sms.Twilio.ITwilioSmsService
+  langs:
+  - csharp
+  - vb
+  name: IsValidWebhookRequest(string?, IReadOnlyDictionary<string, string>)
+  nameWithType: ITwilioSmsService.IsValidWebhookRequest(string?, IReadOnlyDictionary<string, string>)
+  fullName: NuvTools.Notification.Sms.Twilio.ITwilioSmsService.IsValidWebhookRequest(string?, System.Collections.Generic.IReadOnlyDictionary<string, string>)
+  type: Method
+  assemblies:
+  - NuvTools.Notification.Sms.Twilio
+  namespace: NuvTools.Notification.Sms.Twilio
+  summary: Validates an incoming Twilio webhook request signature.
+  remarks: >-
+    The validation uses the configured <xref href="NuvTools.Notification.Sms.Twilio.Configuration.TwilioSmsConfigurationSection.WebhookUrl" data-throw-if-not-resolved="false"></xref>
+
+    and <xref href="NuvTools.Notification.Sms.Twilio.Configuration.TwilioSmsConfigurationSection.AuthToken" data-throw-if-not-resolved="false"></xref> to verify the signature.
+
+    The webhook URL must match exactly what is configured in the Twilio console.
+  example: []
+  syntax:
+    content: bool IsValidWebhookRequest(string? signature, IReadOnlyDictionary<string, string> formData)
+    parameters:
+    - id: signature
+      type: System.String
+      description: The X-Twilio-Signature header value from the incoming request.
+    - id: formData
+      type: System.Collections.Generic.IReadOnlyDictionary{System.String,System.String}
+      description: The form data from the webhook request body.
+    return:
+      type: System.Boolean
+      description: <code>true</code> if the signature is valid; otherwise, <code>false</code>.
+    content.vb: Function IsValidWebhookRequest(signature As String, formData As IReadOnlyDictionary(Of String, String)) As Boolean
+  overload: NuvTools.Notification.Sms.Twilio.ITwilioSmsService.IsValidWebhookRequest*
+  nameWithType.vb: ITwilioSmsService.IsValidWebhookRequest(String, IReadOnlyDictionary(Of String, String))
+  fullName.vb: NuvTools.Notification.Sms.Twilio.ITwilioSmsService.IsValidWebhookRequest(String, System.Collections.Generic.IReadOnlyDictionary(Of String, String))
+  name.vb: IsValidWebhookRequest(String, IReadOnlyDictionary(Of String, String))
+references:
+- uid: NuvTools.Notification.Sms.ISmsService
+  commentId: T:NuvTools.Notification.Sms.ISmsService
+  parent: NuvTools.Notification.Sms
+  href: NuvTools.Notification.Sms.ISmsService.html
+  name: ISmsService
+  nameWithType: ISmsService
+  fullName: NuvTools.Notification.Sms.ISmsService
+- uid: NuvTools.Notification.Sms.Twilio
+  commentId: N:NuvTools.Notification.Sms.Twilio
+  name: NuvTools.Notification.Sms.Twilio
+  nameWithType: NuvTools.Notification.Sms.Twilio
+  fullName: NuvTools.Notification.Sms.Twilio
+  spec.csharp:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Notification
+    name: Notification
+  - name: .
+  - uid: NuvTools.Notification.Sms
+    name: Sms
+  - name: .
+  - uid: NuvTools.Notification.Sms.Twilio
+    name: Twilio
+  spec.vb:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Notification
+    name: Notification
+  - name: .
+  - uid: NuvTools.Notification.Sms
+    name: Sms
+  - name: .
+  - uid: NuvTools.Notification.Sms.Twilio
+    name: Twilio
+- uid: NuvTools.Notification.Sms.ISmsService.SendAsync(NuvTools.Notification.Sms.SmsMessage,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Notification.Sms.ISmsService.SendAsync(NuvTools.Notification.Sms.SmsMessage,System.Threading.CancellationToken)
+  parent: NuvTools.Notification.Sms.ISmsService
+  isExternal: true
+  href: NuvTools.Notification.Sms.ISmsService.html#NuvTools_Notification_Sms_ISmsService_SendAsync_NuvTools_Notification_Sms_SmsMessage_System_Threading_CancellationToken_
+  name: SendAsync(SmsMessage, CancellationToken)
+  nameWithType: ISmsService.SendAsync(SmsMessage, CancellationToken)
+  fullName: NuvTools.Notification.Sms.ISmsService.SendAsync(NuvTools.Notification.Sms.SmsMessage, System.Threading.CancellationToken)
+  spec.csharp:
+  - uid: NuvTools.Notification.Sms.ISmsService.SendAsync(NuvTools.Notification.Sms.SmsMessage,System.Threading.CancellationToken)
+    name: SendAsync
+    href: NuvTools.Notification.Sms.ISmsService.html#NuvTools_Notification_Sms_ISmsService_SendAsync_NuvTools_Notification_Sms_SmsMessage_System_Threading_CancellationToken_
+  - name: (
+  - uid: NuvTools.Notification.Sms.SmsMessage
+    name: SmsMessage
+    href: NuvTools.Notification.Sms.SmsMessage.html
+  - name: ','
+  - name: " "
+  - uid: System.Threading.CancellationToken
+    name: CancellationToken
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  - name: )
+  spec.vb:
+  - uid: NuvTools.Notification.Sms.ISmsService.SendAsync(NuvTools.Notification.Sms.SmsMessage,System.Threading.CancellationToken)
+    name: SendAsync
+    href: NuvTools.Notification.Sms.ISmsService.html#NuvTools_Notification_Sms_ISmsService_SendAsync_NuvTools_Notification_Sms_SmsMessage_System_Threading_CancellationToken_
+  - name: (
+  - uid: NuvTools.Notification.Sms.SmsMessage
+    name: SmsMessage
+    href: NuvTools.Notification.Sms.SmsMessage.html
+  - name: ','
+  - name: " "
+  - uid: System.Threading.CancellationToken
+    name: CancellationToken
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  - name: )
+- uid: NuvTools.Notification.Sms
+  commentId: N:NuvTools.Notification.Sms
+  name: NuvTools.Notification.Sms
+  nameWithType: NuvTools.Notification.Sms
+  fullName: NuvTools.Notification.Sms
+  spec.csharp:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Notification
+    name: Notification
+  - name: .
+  - uid: NuvTools.Notification.Sms
+    name: Sms
+  spec.vb:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Notification
+    name: Notification
+  - name: .
+  - uid: NuvTools.Notification.Sms
+    name: Sms
+- uid: NuvTools.Notification.Sms.Twilio.Configuration.TwilioSmsConfigurationSection.WebhookUrl
+  commentId: P:NuvTools.Notification.Sms.Twilio.Configuration.TwilioSmsConfigurationSection.WebhookUrl
+  href: NuvTools.Notification.Sms.Twilio.Configuration.TwilioSmsConfigurationSection.html#NuvTools_Notification_Sms_Twilio_Configuration_TwilioSmsConfigurationSection_WebhookUrl
+  name: WebhookUrl
+  nameWithType: TwilioSmsConfigurationSection.WebhookUrl
+  fullName: NuvTools.Notification.Sms.Twilio.Configuration.TwilioSmsConfigurationSection.WebhookUrl
+- uid: NuvTools.Notification.Sms.Twilio.Configuration.TwilioSmsConfigurationSection.AuthToken
+  commentId: P:NuvTools.Notification.Sms.Twilio.Configuration.TwilioSmsConfigurationSection.AuthToken
+  href: NuvTools.Notification.Sms.Twilio.Configuration.TwilioSmsConfigurationSection.html#NuvTools_Notification_Sms_Twilio_Configuration_TwilioSmsConfigurationSection_AuthToken
+  name: AuthToken
+  nameWithType: TwilioSmsConfigurationSection.AuthToken
+  fullName: NuvTools.Notification.Sms.Twilio.Configuration.TwilioSmsConfigurationSection.AuthToken
+- uid: NuvTools.Notification.Sms.Twilio.ITwilioSmsService.IsValidWebhookRequest*
+  commentId: Overload:NuvTools.Notification.Sms.Twilio.ITwilioSmsService.IsValidWebhookRequest
+  href: NuvTools.Notification.Sms.Twilio.ITwilioSmsService.html#NuvTools_Notification_Sms_Twilio_ITwilioSmsService_IsValidWebhookRequest_System_String_System_Collections_Generic_IReadOnlyDictionary_System_String_System_String__
+  name: IsValidWebhookRequest
+  nameWithType: ITwilioSmsService.IsValidWebhookRequest
+  fullName: NuvTools.Notification.Sms.Twilio.ITwilioSmsService.IsValidWebhookRequest
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: System.Collections.Generic.IReadOnlyDictionary{System.String,System.String}
+  commentId: T:System.Collections.Generic.IReadOnlyDictionary{System.String,System.String}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyDictionary`2
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2
+  name: IReadOnlyDictionary<string, string>
+  nameWithType: IReadOnlyDictionary<string, string>
+  fullName: System.Collections.Generic.IReadOnlyDictionary<string, string>
+  nameWithType.vb: IReadOnlyDictionary(Of String, String)
+  fullName.vb: System.Collections.Generic.IReadOnlyDictionary(Of String, String)
+  name.vb: IReadOnlyDictionary(Of String, String)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyDictionary`2
+    name: IReadOnlyDictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyDictionary`2
+    name: IReadOnlyDictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.Collections.Generic.IReadOnlyDictionary`2
+  commentId: T:System.Collections.Generic.IReadOnlyDictionary`2
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2
+  name: IReadOnlyDictionary<TKey, TValue>
+  nameWithType: IReadOnlyDictionary<TKey, TValue>
+  fullName: System.Collections.Generic.IReadOnlyDictionary<TKey, TValue>
+  nameWithType.vb: IReadOnlyDictionary(Of TKey, TValue)
+  fullName.vb: System.Collections.Generic.IReadOnlyDictionary(Of TKey, TValue)
+  name.vb: IReadOnlyDictionary(Of TKey, TValue)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyDictionary`2
+    name: IReadOnlyDictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2
+  - name: <
+  - name: TKey
+  - name: ','
+  - name: " "
+  - name: TValue
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyDictionary`2
+    name: IReadOnlyDictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlydictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TKey
+  - name: ','
+  - name: " "
+  - name: TValue
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic

@@ -49,6 +49,7 @@ Every area that talks to an outside service splits in two kinds of package:
 flowchart TB
   subgraph Contracts
     Mail["Notification.Mail"]
+    Sms["Notification.Sms"]
     Messaging["Notification.Messaging"]
     Realtime["Notification.Realtime"]
     Storage["Storage"]
@@ -59,6 +60,7 @@ flowchart TB
   subgraph Providers
     Smtp["Mail.Smtp"] --> Mail
     Twilio["Mail.Twilio"] --> Mail
+    SmsTwilio["Sms.Twilio"] --> Sms
     SB["Messaging.Azure.ServiceBus"] --> Messaging
     SR["Realtime.Azure.SignalR"] --> Realtime
     Blob["Storage.Azure"] --> Storage
@@ -69,10 +71,10 @@ flowchart TB
     Serpro["Security.Biometrics.Serpro"] --> Sec
   end
   classDef provider fill:#fff3ea,stroke:#e96b20,color:#04425b
-  class Smtp,Twilio,SB,SR,Blob,ACL,Stripe,KV,Lacuna,Serpro provider
+  class Smtp,Twilio,SmsTwilio,SB,SR,Blob,ACL,Stripe,KV,Lacuna,Serpro provider
 ```
 
-The vendor SDK (MailKit, Azure SDKs, Stripe.net, Lacuna REST PKI) is referenced only by its provider package, so a contract never pulls a vendor into your domain or application layer.
+The vendor SDK (MailKit, Twilio, Azure SDKs, Stripe.net, Lacuna REST PKI) is referenced only by its provider package, so a contract never pulls a vendor into your domain or application layer.
 
 ## Inside a request
 

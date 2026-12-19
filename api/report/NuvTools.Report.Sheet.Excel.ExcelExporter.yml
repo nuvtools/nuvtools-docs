@@ -17,6 +17,16 @@ items:
   - NuvTools.Report.Sheet
   namespace: NuvTools.Report.Sheet.Excel
   summary: Exports documents to Excel (.xlsx) format using ClosedXML.
+  remarks: >-
+    Each table becomes a worksheet with the layout below, kept stable so readers of these files
+
+    can rely on the row positions:
+
+
+    <ul><li>Row 1: title, and row 2: company and URL, as a band in the table's header colors spanning the table width.</li><li>Row 4: filter description, and row 5: issue user and date.</li><li>Row 7: column labels (bold, gray, bordered, with auto-filter, frozen while scrolling).</li><li>Row 8 onwards: data.</li></ul>
+
+
+    Column widths are fitted to the column labels and data (not to the title rows), within limits.
   example: []
   syntax:
     content: 'public class ExcelExporter : IExcelExporter'

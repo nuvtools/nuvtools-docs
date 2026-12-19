@@ -1,0 +1,911 @@
+### YamlMime:ManagedReference
+items:
+- uid: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient
+  commentId: T:NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient
+  id: AzureSignalRClient
+  parent: NuvTools.Notification.Realtime.Azure.SignalR.Client
+  children:
+  - NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.#ctor(System.String,System.Func{System.Threading.Tasks.Task{System.String}})
+  - NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.DisposeAsync
+  - NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.Reconnected
+  - NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.StartAsync(System.Threading.CancellationToken)
+  - NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.State
+  - NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.Subscribe``1(System.Action{``0})
+  langs:
+  - csharp
+  - vb
+  name: AzureSignalRClient
+  nameWithType: AzureSignalRClient
+  fullName: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient
+  type: Class
+  assemblies:
+  - NuvTools.Notification.Realtime.Azure.SignalR.Client
+  namespace: NuvTools.Notification.Realtime.Azure.SignalR.Client
+  summary: A single SignalR connection to a hub that receives any number of message types, each through its own subscription.
+  remarks: >-
+    <p>
+
+    Each message type is received on the method name "Consume_{TypeName}", the same one the server senders
+
+    (<code>AzureSignalRSender&lt;T&gt;</code> and <code>AzureSignalRUserSender&lt;T&gt;</code>) send on: the client type must have
+
+    the same name as the server type, and its properties are bound from the JSON payload.
+
+    </p>
+
+    <p>
+
+    Unlike <xref href="NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRReceiver%601" data-throw-if-not-resolved="false"></xref>, which opens one connection per message type and keeps only the last
+
+    message of each debounce window, this client shares one connection and delivers every message. When the hub
+
+    requires an authenticated user (e.g., messages sent to a single user), pass an access token provider.
+
+    </p>
+
+    <p>
+
+    The connection reconnects automatically after a drop. Messages sent while it was down are lost: subscribe to
+
+    <xref href="NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.Reconnected" data-throw-if-not-resolved="false"></xref> to refresh whatever mirrors server state.
+
+    </p>
+  example: []
+  syntax:
+    content: 'public sealed class AzureSignalRClient : IAsyncDisposable'
+    content.vb: Public NotInheritable Class AzureSignalRClient Implements IAsyncDisposable
+  inheritance:
+  - System.Object
+  implements:
+  - System.IAsyncDisposable
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.#ctor(System.String,System.Func{System.Threading.Tasks.Task{System.String}})
+  commentId: M:NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.#ctor(System.String,System.Func{System.Threading.Tasks.Task{System.String}})
+  id: '#ctor(System.String,System.Func{System.Threading.Tasks.Task{System.String}})'
+  parent: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient
+  langs:
+  - csharp
+  - vb
+  name: AzureSignalRClient(string, Func<Task<string?>>?)
+  nameWithType: AzureSignalRClient.AzureSignalRClient(string, Func<Task<string?>>?)
+  fullName: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.AzureSignalRClient(string, System.Func<System.Threading.Tasks.Task<string?>>?)
+  type: Constructor
+  assemblies:
+  - NuvTools.Notification.Realtime.Azure.SignalR.Client
+  namespace: NuvTools.Notification.Realtime.Azure.SignalR.Client
+  summary: Creates the client. The connection is only opened by <xref href="NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.StartAsync(System.Threading.CancellationToken)" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: public AzureSignalRClient(string url, Func<Task<string?>>? accessTokenProvider = null)
+    parameters:
+    - id: url
+      type: System.String
+      description: The URL of the SignalR hub to connect to.
+    - id: accessTokenProvider
+      type: System.Func{System.Threading.Tasks.Task{System.String}}
+      description: >-
+        Optional provider of the access token sent when connecting, for hubs that authenticate the user.
+
+        It is called on every (re)connection, so it can return a refreshed token.
+    content.vb: Public Sub New(url As String, accessTokenProvider As Func(Of Task(Of String)) = Nothing)
+  overload: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.#ctor*
+  nameWithType.vb: AzureSignalRClient.New(String, Func(Of Task(Of String)))
+  fullName.vb: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.New(String, System.Func(Of System.Threading.Tasks.Task(Of String)))
+  name.vb: New(String, Func(Of Task(Of String)))
+- uid: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.Reconnected
+  commentId: E:NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.Reconnected
+  id: Reconnected
+  parent: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient
+  langs:
+  - csharp
+  - vb
+  name: Reconnected
+  nameWithType: AzureSignalRClient.Reconnected
+  fullName: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.Reconnected
+  type: Event
+  assemblies:
+  - NuvTools.Notification.Realtime.Azure.SignalR.Client
+  namespace: NuvTools.Notification.Realtime.Azure.SignalR.Client
+  summary: Raised when the connection comes back after a drop. Messages sent while it was down were not received.
+  example: []
+  syntax:
+    content: public event Action? Reconnected
+    return:
+      type: System.Action
+    content.vb: Public Event Reconnected As Action
+- uid: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.State
+  commentId: P:NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.State
+  id: State
+  parent: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient
+  langs:
+  - csharp
+  - vb
+  name: State
+  nameWithType: AzureSignalRClient.State
+  fullName: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.State
+  type: Property
+  assemblies:
+  - NuvTools.Notification.Realtime.Azure.SignalR.Client
+  namespace: NuvTools.Notification.Realtime.Azure.SignalR.Client
+  summary: The current state of the connection.
+  example: []
+  syntax:
+    content: public HubConnectionState State { get; }
+    parameters: []
+    return:
+      type: Microsoft.AspNetCore.SignalR.Client.HubConnectionState
+    content.vb: Public ReadOnly Property State As HubConnectionState
+  overload: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.State*
+- uid: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.Subscribe``1(System.Action{``0})
+  commentId: M:NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.Subscribe``1(System.Action{``0})
+  id: Subscribe``1(System.Action{``0})
+  parent: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient
+  langs:
+  - csharp
+  - vb
+  name: Subscribe<T>(Action<T>)
+  nameWithType: AzureSignalRClient.Subscribe<T>(Action<T>)
+  fullName: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.Subscribe<T>(System.Action<T>)
+  type: Method
+  assemblies:
+  - NuvTools.Notification.Realtime.Azure.SignalR.Client
+  namespace: NuvTools.Notification.Realtime.Azure.SignalR.Client
+  summary: Registers a handler for messages of type <code class="typeparamref">T</code>, received on the method name "Consume_{TypeName}".
+  remarks: Can be called before or after <xref href="NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.StartAsync(System.Threading.CancellationToken)" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: public IDisposable Subscribe<T>(Action<T> handler)
+    parameters:
+    - id: handler
+      type: System.Action{{T}}
+      description: The handler invoked for every message received.
+    typeParameters:
+    - id: T
+      description: The type of message to receive. Its name must match the type name the server sends.
+    return:
+      type: System.IDisposable
+      description: A subscription that removes the handler when disposed.
+    content.vb: Public Function Subscribe(Of T)(handler As Action(Of T)) As IDisposable
+  overload: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.Subscribe*
+  nameWithType.vb: AzureSignalRClient.Subscribe(Of T)(Action(Of T))
+  fullName.vb: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.Subscribe(Of T)(System.Action(Of T))
+  name.vb: Subscribe(Of T)(Action(Of T))
+- uid: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.StartAsync(System.Threading.CancellationToken)
+  commentId: M:NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.StartAsync(System.Threading.CancellationToken)
+  id: StartAsync(System.Threading.CancellationToken)
+  parent: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient
+  langs:
+  - csharp
+  - vb
+  name: StartAsync(CancellationToken)
+  nameWithType: AzureSignalRClient.StartAsync(CancellationToken)
+  fullName: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.StartAsync(System.Threading.CancellationToken)
+  type: Method
+  assemblies:
+  - NuvTools.Notification.Realtime.Azure.SignalR.Client
+  namespace: NuvTools.Notification.Realtime.Azure.SignalR.Client
+  summary: Opens the connection. Does nothing when it is not disconnected (already connecting, connected or reconnecting).
+  remarks: A failure to connect propagates; the caller decides whether realtime is optional.
+  example: []
+  syntax:
+    content: public Task StartAsync(CancellationToken cancellationToken = default)
+    parameters:
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+      description: A token to observe while waiting for the connection to start.
+    return:
+      type: System.Threading.Tasks.Task
+      description: A task representing the asynchronous start operation.
+    content.vb: Public Function StartAsync(cancellationToken As CancellationToken = Nothing) As Task
+  overload: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.StartAsync*
+- uid: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.DisposeAsync
+  commentId: M:NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.DisposeAsync
+  id: DisposeAsync
+  parent: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient
+  langs:
+  - csharp
+  - vb
+  name: DisposeAsync()
+  nameWithType: AzureSignalRClient.DisposeAsync()
+  fullName: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.DisposeAsync()
+  type: Method
+  assemblies:
+  - NuvTools.Notification.Realtime.Azure.SignalR.Client
+  namespace: NuvTools.Notification.Realtime.Azure.SignalR.Client
+  summary: Closes the connection and releases it.
+  example: []
+  syntax:
+    content: public ValueTask DisposeAsync()
+    return:
+      type: System.Threading.Tasks.ValueTask
+      description: A task representing the asynchronous dispose operation.
+    content.vb: Public Function DisposeAsync() As ValueTask
+  overload: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.DisposeAsync*
+  implements:
+  - System.IAsyncDisposable.DisposeAsync
+references:
+- uid: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRReceiver`1
+  commentId: T:NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRReceiver`1
+  href: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRReceiver-1.html
+  name: AzureSignalRReceiver<T>
+  nameWithType: AzureSignalRReceiver<T>
+  fullName: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRReceiver<T>
+  nameWithType.vb: AzureSignalRReceiver(Of T)
+  fullName.vb: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRReceiver(Of T)
+  name.vb: AzureSignalRReceiver(Of T)
+  spec.csharp:
+  - uid: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRReceiver`1
+    name: AzureSignalRReceiver
+    href: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRReceiver-1.html
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRReceiver`1
+    name: AzureSignalRReceiver
+    href: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRReceiver-1.html
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.Reconnected
+  commentId: E:NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.Reconnected
+  href: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.html#NuvTools_Notification_Realtime_Azure_SignalR_Client_AzureSignalRClient_Reconnected
+  name: Reconnected
+  nameWithType: AzureSignalRClient.Reconnected
+  fullName: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.Reconnected
+- uid: NuvTools.Notification.Realtime.Azure.SignalR.Client
+  commentId: N:NuvTools.Notification.Realtime.Azure.SignalR.Client
+  name: NuvTools.Notification.Realtime.Azure.SignalR.Client
+  nameWithType: NuvTools.Notification.Realtime.Azure.SignalR.Client
+  fullName: NuvTools.Notification.Realtime.Azure.SignalR.Client
+  spec.csharp:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Notification
+    name: Notification
+  - name: .
+  - uid: NuvTools.Notification.Realtime
+    name: Realtime
+  - name: .
+  - uid: NuvTools.Notification.Realtime.Azure
+    name: Azure
+  - name: .
+  - uid: NuvTools.Notification.Realtime.Azure.SignalR
+    name: SignalR
+  - name: .
+  - uid: NuvTools.Notification.Realtime.Azure.SignalR.Client
+    name: Client
+  spec.vb:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Notification
+    name: Notification
+  - name: .
+  - uid: NuvTools.Notification.Realtime
+    name: Realtime
+  - name: .
+  - uid: NuvTools.Notification.Realtime.Azure
+    name: Azure
+  - name: .
+  - uid: NuvTools.Notification.Realtime.Azure.SignalR
+    name: SignalR
+  - name: .
+  - uid: NuvTools.Notification.Realtime.Azure.SignalR.Client
+    name: Client
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.IAsyncDisposable
+  commentId: T:System.IAsyncDisposable
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.iasyncdisposable
+  name: IAsyncDisposable
+  nameWithType: IAsyncDisposable
+  fullName: System.IAsyncDisposable
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.StartAsync(System.Threading.CancellationToken)
+  commentId: M:NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.StartAsync(System.Threading.CancellationToken)
+  isExternal: true
+  href: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.html#NuvTools_Notification_Realtime_Azure_SignalR_Client_AzureSignalRClient_StartAsync_System_Threading_CancellationToken_
+  name: StartAsync(CancellationToken)
+  nameWithType: AzureSignalRClient.StartAsync(CancellationToken)
+  fullName: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.StartAsync(System.Threading.CancellationToken)
+  spec.csharp:
+  - uid: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.StartAsync(System.Threading.CancellationToken)
+    name: StartAsync
+    href: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.html#NuvTools_Notification_Realtime_Azure_SignalR_Client_AzureSignalRClient_StartAsync_System_Threading_CancellationToken_
+  - name: (
+  - uid: System.Threading.CancellationToken
+    name: CancellationToken
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  - name: )
+  spec.vb:
+  - uid: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.StartAsync(System.Threading.CancellationToken)
+    name: StartAsync
+    href: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.html#NuvTools_Notification_Realtime_Azure_SignalR_Client_AzureSignalRClient_StartAsync_System_Threading_CancellationToken_
+  - name: (
+  - uid: System.Threading.CancellationToken
+    name: CancellationToken
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  - name: )
+- uid: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.#ctor*
+  commentId: Overload:NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.#ctor
+  href: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.html#NuvTools_Notification_Realtime_Azure_SignalR_Client_AzureSignalRClient__ctor_System_String_System_Func_System_Threading_Tasks_Task_System_String___
+  name: AzureSignalRClient
+  nameWithType: AzureSignalRClient.AzureSignalRClient
+  fullName: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.AzureSignalRClient
+  nameWithType.vb: AzureSignalRClient.New
+  fullName.vb: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.New
+  name.vb: New
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: System.Func{System.Threading.Tasks.Task{System.String}}
+  commentId: T:System.Func{System.Threading.Tasks.Task{System.String}}
+  parent: System
+  definition: System.Func`1
+  href: https://learn.microsoft.com/dotnet/api/system.func-1
+  name: Func<Task<string>>
+  nameWithType: Func<Task<string>>
+  fullName: System.Func<System.Threading.Tasks.Task<string>>
+  nameWithType.vb: Func(Of Task(Of String))
+  fullName.vb: System.Func(Of System.Threading.Tasks.Task(Of String))
+  name.vb: Func(Of Task(Of String))
+  spec.csharp:
+  - uid: System.Func`1
+    name: Func
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.func-1
+  - name: <
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '>'
+  - name: '>'
+  spec.vb:
+  - uid: System.Func`1
+    name: Func
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.func-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Threading.Tasks.Task`1
+    name: Task
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  - name: )
+- uid: System.Func`1
+  commentId: T:System.Func`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.func-1
+  name: Func<TResult>
+  nameWithType: Func<TResult>
+  fullName: System.Func<TResult>
+  nameWithType.vb: Func(Of TResult)
+  fullName.vb: System.Func(Of TResult)
+  name.vb: Func(Of TResult)
+  spec.csharp:
+  - uid: System.Func`1
+    name: Func
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.func-1
+  - name: <
+  - name: TResult
+  - name: '>'
+  spec.vb:
+  - uid: System.Func`1
+    name: Func
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.func-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TResult
+  - name: )
+- uid: System.Action
+  commentId: T:System.Action
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.action
+  name: Action
+  nameWithType: Action
+  fullName: System.Action
+- uid: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.State*
+  commentId: Overload:NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.State
+  href: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.html#NuvTools_Notification_Realtime_Azure_SignalR_Client_AzureSignalRClient_State
+  name: State
+  nameWithType: AzureSignalRClient.State
+  fullName: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.State
+- uid: Microsoft.AspNetCore.SignalR.Client.HubConnectionState
+  commentId: T:Microsoft.AspNetCore.SignalR.Client.HubConnectionState
+  parent: Microsoft.AspNetCore.SignalR.Client
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.signalr.client.hubconnectionstate
+  name: HubConnectionState
+  nameWithType: HubConnectionState
+  fullName: Microsoft.AspNetCore.SignalR.Client.HubConnectionState
+- uid: Microsoft.AspNetCore.SignalR.Client
+  commentId: N:Microsoft.AspNetCore.SignalR.Client
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/microsoft
+  name: Microsoft.AspNetCore.SignalR.Client
+  nameWithType: Microsoft.AspNetCore.SignalR.Client
+  fullName: Microsoft.AspNetCore.SignalR.Client
+  spec.csharp:
+  - uid: Microsoft
+    name: Microsoft
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft
+  - name: .
+  - uid: Microsoft.AspNetCore
+    name: AspNetCore
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore
+  - name: .
+  - uid: Microsoft.AspNetCore.SignalR
+    name: SignalR
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.signalr
+  - name: .
+  - uid: Microsoft.AspNetCore.SignalR.Client
+    name: Client
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.signalr.client
+  spec.vb:
+  - uid: Microsoft
+    name: Microsoft
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft
+  - name: .
+  - uid: Microsoft.AspNetCore
+    name: AspNetCore
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore
+  - name: .
+  - uid: Microsoft.AspNetCore.SignalR
+    name: SignalR
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.signalr
+  - name: .
+  - uid: Microsoft.AspNetCore.SignalR.Client
+    name: Client
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.signalr.client
+- uid: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.Subscribe*
+  commentId: Overload:NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.Subscribe
+  href: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.html#NuvTools_Notification_Realtime_Azure_SignalR_Client_AzureSignalRClient_Subscribe__1_System_Action___0__
+  name: Subscribe
+  nameWithType: AzureSignalRClient.Subscribe
+  fullName: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.Subscribe
+- uid: System.Action{{T}}
+  commentId: T:System.Action{``0}
+  parent: System
+  definition: System.Action`1
+  href: https://learn.microsoft.com/dotnet/api/system.action-1
+  name: Action<T>
+  nameWithType: Action<T>
+  fullName: System.Action<T>
+  nameWithType.vb: Action(Of T)
+  fullName.vb: System.Action(Of T)
+  name.vb: Action(Of T)
+  spec.csharp:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.IDisposable
+  commentId: T:System.IDisposable
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.idisposable
+  name: IDisposable
+  nameWithType: IDisposable
+  fullName: System.IDisposable
+- uid: System.Action`1
+  commentId: T:System.Action`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.action-1
+  name: Action<T>
+  nameWithType: Action<T>
+  fullName: System.Action<T>
+  nameWithType.vb: Action(Of T)
+  fullName.vb: System.Action(Of T)
+  name.vb: Action(Of T)
+  spec.csharp:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Action`1
+    name: Action
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.action-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.StartAsync*
+  commentId: Overload:NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.StartAsync
+  href: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.html#NuvTools_Notification_Realtime_Azure_SignalR_Client_AzureSignalRClient_StartAsync_System_Threading_CancellationToken_
+  name: StartAsync
+  nameWithType: AzureSignalRClient.StartAsync
+  fullName: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.StartAsync
+- uid: System.Threading.CancellationToken
+  commentId: T:System.Threading.CancellationToken
+  parent: System.Threading
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  name: CancellationToken
+  nameWithType: CancellationToken
+  fullName: System.Threading.CancellationToken
+- uid: System.Threading.Tasks.Task
+  commentId: T:System.Threading.Tasks.Task
+  parent: System.Threading.Tasks
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task
+  name: Task
+  nameWithType: Task
+  fullName: System.Threading.Tasks.Task
+- uid: System.Threading
+  commentId: N:System.Threading
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Threading
+  nameWithType: System.Threading
+  fullName: System.Threading
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+- uid: System.Threading.Tasks
+  commentId: N:System.Threading.Tasks
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Threading.Tasks
+  nameWithType: System.Threading.Tasks
+  fullName: System.Threading.Tasks
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+- uid: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.DisposeAsync*
+  commentId: Overload:NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.DisposeAsync
+  href: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.html#NuvTools_Notification_Realtime_Azure_SignalR_Client_AzureSignalRClient_DisposeAsync
+  name: DisposeAsync
+  nameWithType: AzureSignalRClient.DisposeAsync
+  fullName: NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.DisposeAsync
+- uid: System.IAsyncDisposable.DisposeAsync
+  commentId: M:System.IAsyncDisposable.DisposeAsync
+  parent: System.IAsyncDisposable
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.iasyncdisposable.disposeasync
+  name: DisposeAsync()
+  nameWithType: IAsyncDisposable.DisposeAsync()
+  fullName: System.IAsyncDisposable.DisposeAsync()
+  spec.csharp:
+  - uid: System.IAsyncDisposable.DisposeAsync
+    name: DisposeAsync
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iasyncdisposable.disposeasync
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.IAsyncDisposable.DisposeAsync
+    name: DisposeAsync
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iasyncdisposable.disposeasync
+  - name: (
+  - name: )
+- uid: System.Threading.Tasks.ValueTask
+  commentId: T:System.Threading.Tasks.ValueTask
+  parent: System.Threading.Tasks
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask
+  name: ValueTask
+  nameWithType: ValueTask
+  fullName: System.Threading.Tasks.ValueTask

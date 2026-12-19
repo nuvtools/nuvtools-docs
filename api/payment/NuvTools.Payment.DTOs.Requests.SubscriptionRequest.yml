@@ -5,12 +5,13 @@ items:
   id: SubscriptionRequest
   parent: NuvTools.Payment.DTOs.Requests
   children:
-  - NuvTools.Payment.DTOs.Requests.SubscriptionRequest.#ctor(System.String,System.String,System.String,System.Collections.Generic.IDictionary{System.String,System.String},System.String)
+  - NuvTools.Payment.DTOs.Requests.SubscriptionRequest.#ctor(System.String,System.String,System.String,System.Collections.Generic.IDictionary{System.String,System.String},System.String,System.Nullable{System.Int32})
   - NuvTools.Payment.DTOs.Requests.SubscriptionRequest.CustomerId
   - NuvTools.Payment.DTOs.Requests.SubscriptionRequest.IdempotencyKey
   - NuvTools.Payment.DTOs.Requests.SubscriptionRequest.Metadata
   - NuvTools.Payment.DTOs.Requests.SubscriptionRequest.PaymentMethodId
   - NuvTools.Payment.DTOs.Requests.SubscriptionRequest.PriceLookupKey
+  - NuvTools.Payment.DTOs.Requests.SubscriptionRequest.TrialDays
   langs:
   - csharp
   - vb
@@ -38,16 +39,16 @@ items:
   - System.Object.MemberwiseClone
   - System.Object.ReferenceEquals(System.Object,System.Object)
   - System.Object.ToString
-- uid: NuvTools.Payment.DTOs.Requests.SubscriptionRequest.#ctor(System.String,System.String,System.String,System.Collections.Generic.IDictionary{System.String,System.String},System.String)
-  commentId: M:NuvTools.Payment.DTOs.Requests.SubscriptionRequest.#ctor(System.String,System.String,System.String,System.Collections.Generic.IDictionary{System.String,System.String},System.String)
-  id: '#ctor(System.String,System.String,System.String,System.Collections.Generic.IDictionary{System.String,System.String},System.String)'
+- uid: NuvTools.Payment.DTOs.Requests.SubscriptionRequest.#ctor(System.String,System.String,System.String,System.Collections.Generic.IDictionary{System.String,System.String},System.String,System.Nullable{System.Int32})
+  commentId: M:NuvTools.Payment.DTOs.Requests.SubscriptionRequest.#ctor(System.String,System.String,System.String,System.Collections.Generic.IDictionary{System.String,System.String},System.String,System.Nullable{System.Int32})
+  id: '#ctor(System.String,System.String,System.String,System.Collections.Generic.IDictionary{System.String,System.String},System.String,System.Nullable{System.Int32})'
   parent: NuvTools.Payment.DTOs.Requests.SubscriptionRequest
   langs:
   - csharp
   - vb
-  name: SubscriptionRequest(string, string, string?, IDictionary<string, string>?, string?)
-  nameWithType: SubscriptionRequest.SubscriptionRequest(string, string, string?, IDictionary<string, string>?, string?)
-  fullName: NuvTools.Payment.DTOs.Requests.SubscriptionRequest.SubscriptionRequest(string, string, string?, System.Collections.Generic.IDictionary<string, string>?, string?)
+  name: SubscriptionRequest(string, string, string?, IDictionary<string, string>?, string?, int?)
+  nameWithType: SubscriptionRequest.SubscriptionRequest(string, string, string?, IDictionary<string, string>?, string?, int?)
+  fullName: NuvTools.Payment.DTOs.Requests.SubscriptionRequest.SubscriptionRequest(string, string, string?, System.Collections.Generic.IDictionary<string, string>?, string?, int?)
   type: Constructor
   assemblies:
   - NuvTools.Payment
@@ -55,7 +56,7 @@ items:
   summary: A subscription started by the caller, charged to a payment method the customer already saved.
   example: []
   syntax:
-    content: public SubscriptionRequest(string CustomerId, string PriceLookupKey, string? PaymentMethodId = null, IDictionary<string, string>? Metadata = null, string? IdempotencyKey = null)
+    content: public SubscriptionRequest(string CustomerId, string PriceLookupKey, string? PaymentMethodId = null, IDictionary<string, string>? Metadata = null, string? IdempotencyKey = null, int? TrialDays = null)
     parameters:
     - id: CustomerId
       type: System.String
@@ -72,11 +73,19 @@ items:
     - id: IdempotencyKey
       type: System.String
       description: Makes a retried request start one subscription, not two.
-    content.vb: Public Sub New(CustomerId As String, PriceLookupKey As String, PaymentMethodId As String = Nothing, Metadata As IDictionary(Of String, String) = Nothing, IdempotencyKey As String = Nothing)
+    - id: TrialDays
+      type: System.Nullable{System.Int32}
+      description: >-
+        How many days the subscription runs free before its first charge; <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> or zero
+
+        charges at once. A trial needs no payment method: one that ends with none saved is cancelled by the
+
+        provider rather than left unpaid.
+    content.vb: Public Sub New(CustomerId As String, PriceLookupKey As String, PaymentMethodId As String = Nothing, Metadata As IDictionary(Of String, String) = Nothing, IdempotencyKey As String = Nothing, TrialDays As Integer? = Nothing)
   overload: NuvTools.Payment.DTOs.Requests.SubscriptionRequest.#ctor*
-  nameWithType.vb: SubscriptionRequest.New(String, String, String, IDictionary(Of String, String), String)
-  fullName.vb: NuvTools.Payment.DTOs.Requests.SubscriptionRequest.New(String, String, String, System.Collections.Generic.IDictionary(Of String, String), String)
-  name.vb: New(String, String, String, IDictionary(Of String, String), String)
+  nameWithType.vb: SubscriptionRequest.New(String, String, String, IDictionary(Of String, String), String, Integer?)
+  fullName.vb: NuvTools.Payment.DTOs.Requests.SubscriptionRequest.New(String, String, String, System.Collections.Generic.IDictionary(Of String, String), String, Integer?)
+  name.vb: New(String, String, String, IDictionary(Of String, String), String, Integer?)
 - uid: NuvTools.Payment.DTOs.Requests.SubscriptionRequest.CustomerId
   commentId: P:NuvTools.Payment.DTOs.Requests.SubscriptionRequest.CustomerId
   id: CustomerId
@@ -192,6 +201,34 @@ items:
       type: System.String
     content.vb: Public Property IdempotencyKey As String
   overload: NuvTools.Payment.DTOs.Requests.SubscriptionRequest.IdempotencyKey*
+- uid: NuvTools.Payment.DTOs.Requests.SubscriptionRequest.TrialDays
+  commentId: P:NuvTools.Payment.DTOs.Requests.SubscriptionRequest.TrialDays
+  id: TrialDays
+  parent: NuvTools.Payment.DTOs.Requests.SubscriptionRequest
+  langs:
+  - csharp
+  - vb
+  name: TrialDays
+  nameWithType: SubscriptionRequest.TrialDays
+  fullName: NuvTools.Payment.DTOs.Requests.SubscriptionRequest.TrialDays
+  type: Property
+  assemblies:
+  - NuvTools.Payment
+  namespace: NuvTools.Payment.DTOs.Requests
+  summary: >-
+    How many days the subscription runs free before its first charge; <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> or zero
+
+    charges at once. A trial needs no payment method: one that ends with none saved is cancelled by the
+
+    provider rather than left unpaid.
+  example: []
+  syntax:
+    content: public int? TrialDays { get; init; }
+    parameters: []
+    return:
+      type: System.Nullable{System.Int32}
+    content.vb: Public Property TrialDays As Integer?
+  overload: NuvTools.Payment.DTOs.Requests.SubscriptionRequest.TrialDays*
 references:
 - uid: NuvTools.Payment.DTOs.Requests
   commentId: N:NuvTools.Payment.DTOs.Requests
@@ -522,7 +559,7 @@ references:
   - name: )
 - uid: NuvTools.Payment.DTOs.Requests.SubscriptionRequest.#ctor*
   commentId: Overload:NuvTools.Payment.DTOs.Requests.SubscriptionRequest.#ctor
-  href: NuvTools.Payment.DTOs.Requests.SubscriptionRequest.html#NuvTools_Payment_DTOs_Requests_SubscriptionRequest__ctor_System_String_System_String_System_String_System_Collections_Generic_IDictionary_System_String_System_String__System_String_
+  href: NuvTools.Payment.DTOs.Requests.SubscriptionRequest.html#NuvTools_Payment_DTOs_Requests_SubscriptionRequest__ctor_System_String_System_String_System_String_System_Collections_Generic_IDictionary_System_String_System_String__System_String_System_Nullable_System_Int32__
   name: SubscriptionRequest
   nameWithType: SubscriptionRequest.SubscriptionRequest
   fullName: NuvTools.Payment.DTOs.Requests.SubscriptionRequest.SubscriptionRequest
@@ -587,6 +624,29 @@ references:
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.string
   - name: )
+- uid: System.Nullable{System.Int32}
+  commentId: T:System.Nullable{System.Int32}
+  parent: System
+  definition: System.Nullable`1
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int?
+  nameWithType: int?
+  fullName: int?
+  nameWithType.vb: Integer?
+  fullName.vb: Integer?
+  name.vb: Integer?
+  spec.csharp:
+  - uid: System.Int32
+    name: int
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: '?'
+  spec.vb:
+  - uid: System.Int32
+    name: Integer
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.int32
+  - name: '?'
 - uid: System.Collections.Generic.IDictionary`2
   commentId: T:System.Collections.Generic.IDictionary`2
   isExternal: true
@@ -658,6 +718,34 @@ references:
     name: Generic
     isExternal: true
     href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: System.Nullable`1
+  commentId: T:System.Nullable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  name: Nullable<T>
+  nameWithType: Nullable<T>
+  fullName: System.Nullable<T>
+  nameWithType.vb: Nullable(Of T)
+  fullName.vb: System.Nullable(Of T)
+  name.vb: Nullable(Of T)
+  spec.csharp:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
 - uid: NuvTools.Payment.DTOs.Requests.SubscriptionRequest.CustomerId*
   commentId: Overload:NuvTools.Payment.DTOs.Requests.SubscriptionRequest.CustomerId
   href: NuvTools.Payment.DTOs.Requests.SubscriptionRequest.html#NuvTools_Payment_DTOs_Requests_SubscriptionRequest_CustomerId
@@ -688,3 +776,9 @@ references:
   name: IdempotencyKey
   nameWithType: SubscriptionRequest.IdempotencyKey
   fullName: NuvTools.Payment.DTOs.Requests.SubscriptionRequest.IdempotencyKey
+- uid: NuvTools.Payment.DTOs.Requests.SubscriptionRequest.TrialDays*
+  commentId: Overload:NuvTools.Payment.DTOs.Requests.SubscriptionRequest.TrialDays
+  href: NuvTools.Payment.DTOs.Requests.SubscriptionRequest.html#NuvTools_Payment_DTOs_Requests_SubscriptionRequest_TrialDays
+  name: TrialDays
+  nameWithType: SubscriptionRequest.TrialDays
+  fullName: NuvTools.Payment.DTOs.Requests.SubscriptionRequest.TrialDays

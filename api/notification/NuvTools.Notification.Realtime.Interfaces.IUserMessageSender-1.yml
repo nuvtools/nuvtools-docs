@@ -1,0 +1,247 @@
+### YamlMime:ManagedReference
+items:
+- uid: NuvTools.Notification.Realtime.Interfaces.IUserMessageSender`1
+  commentId: T:NuvTools.Notification.Realtime.Interfaces.IUserMessageSender`1
+  id: IUserMessageSender`1
+  parent: NuvTools.Notification.Realtime.Interfaces
+  children:
+  - NuvTools.Notification.Realtime.Interfaces.IUserMessageSender`1.SendAsync(System.String,`0,System.Threading.CancellationToken)
+  langs:
+  - csharp
+  - vb
+  name: IUserMessageSender<T>
+  nameWithType: IUserMessageSender<T>
+  fullName: NuvTools.Notification.Realtime.Interfaces.IUserMessageSender<T>
+  type: Interface
+  assemblies:
+  - NuvTools.Notification.Realtime
+  namespace: NuvTools.Notification.Realtime.Interfaces
+  summary: Sends real-time messages to the connections of a single user, instead of broadcasting them to every client.
+  remarks: >-
+    Use it when the message is meant for whoever asked for it (e.g., the answer of a request processed in the
+
+    background) or carries data other users must not receive. Messages for every client go through
+
+    <xref href="NuvTools.Notification.Realtime.Interfaces.IMessageSender%601" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: 'public interface IUserMessageSender<T> where T : class'
+    typeParameters:
+    - id: T
+      description: The type of message to send.
+    content.vb: Public Interface IUserMessageSender(Of T As Class)
+  derivedClasses:
+  - NuvTools.Notification.Realtime.Azure.SignalR.AzureSignalRUserSender`1
+  nameWithType.vb: IUserMessageSender(Of T)
+  fullName.vb: NuvTools.Notification.Realtime.Interfaces.IUserMessageSender(Of T)
+  name.vb: IUserMessageSender(Of T)
+- uid: NuvTools.Notification.Realtime.Interfaces.IUserMessageSender`1.SendAsync(System.String,`0,System.Threading.CancellationToken)
+  commentId: M:NuvTools.Notification.Realtime.Interfaces.IUserMessageSender`1.SendAsync(System.String,`0,System.Threading.CancellationToken)
+  id: SendAsync(System.String,`0,System.Threading.CancellationToken)
+  parent: NuvTools.Notification.Realtime.Interfaces.IUserMessageSender`1
+  langs:
+  - csharp
+  - vb
+  name: SendAsync(string, T, CancellationToken)
+  nameWithType: IUserMessageSender<T>.SendAsync(string, T, CancellationToken)
+  fullName: NuvTools.Notification.Realtime.Interfaces.IUserMessageSender<T>.SendAsync(string, T, System.Threading.CancellationToken)
+  type: Method
+  assemblies:
+  - NuvTools.Notification.Realtime
+  namespace: NuvTools.Notification.Realtime.Interfaces
+  summary: Sends a message to every connection of the user identified by <code class="paramref">userId</code>.
+  example: []
+  syntax:
+    content: Task SendAsync(string userId, T message, CancellationToken cancellationToken)
+    parameters:
+    - id: userId
+      type: System.String
+      description: >-
+        The user identifier, as the real-time provider identifies the connection's user (for SignalR, the
+
+        <code>NameIdentifier</code> claim of the authenticated connection by default).
+    - id: message
+      type: '{T}'
+      description: The message to send.
+    - id: cancellationToken
+      type: System.Threading.CancellationToken
+      description: A token to observe while waiting for the operation to complete.
+    return:
+      type: System.Threading.Tasks.Task
+      description: A task representing the asynchronous send operation.
+    content.vb: Function SendAsync(userId As String, message As T, cancellationToken As CancellationToken) As Task
+  overload: NuvTools.Notification.Realtime.Interfaces.IUserMessageSender`1.SendAsync*
+  nameWithType.vb: IUserMessageSender(Of T).SendAsync(String, T, CancellationToken)
+  fullName.vb: NuvTools.Notification.Realtime.Interfaces.IUserMessageSender(Of T).SendAsync(String, T, System.Threading.CancellationToken)
+  name.vb: SendAsync(String, T, CancellationToken)
+references:
+- uid: NuvTools.Notification.Realtime.Interfaces.IMessageSender`1
+  commentId: T:NuvTools.Notification.Realtime.Interfaces.IMessageSender`1
+  href: NuvTools.Notification.Realtime.Interfaces.IMessageSender-1.html
+  name: IMessageSender<T>
+  nameWithType: IMessageSender<T>
+  fullName: NuvTools.Notification.Realtime.Interfaces.IMessageSender<T>
+  nameWithType.vb: IMessageSender(Of T)
+  fullName.vb: NuvTools.Notification.Realtime.Interfaces.IMessageSender(Of T)
+  name.vb: IMessageSender(Of T)
+  spec.csharp:
+  - uid: NuvTools.Notification.Realtime.Interfaces.IMessageSender`1
+    name: IMessageSender
+    href: NuvTools.Notification.Realtime.Interfaces.IMessageSender-1.html
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: NuvTools.Notification.Realtime.Interfaces.IMessageSender`1
+    name: IMessageSender
+    href: NuvTools.Notification.Realtime.Interfaces.IMessageSender-1.html
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: NuvTools.Notification.Realtime.Interfaces
+  commentId: N:NuvTools.Notification.Realtime.Interfaces
+  name: NuvTools.Notification.Realtime.Interfaces
+  nameWithType: NuvTools.Notification.Realtime.Interfaces
+  fullName: NuvTools.Notification.Realtime.Interfaces
+  spec.csharp:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Notification
+    name: Notification
+  - name: .
+  - uid: NuvTools.Notification.Realtime
+    name: Realtime
+  - name: .
+  - uid: NuvTools.Notification.Realtime.Interfaces
+    name: Interfaces
+  spec.vb:
+  - uid: NuvTools
+    name: NuvTools
+  - name: .
+  - uid: NuvTools.Notification
+    name: Notification
+  - name: .
+  - uid: NuvTools.Notification.Realtime
+    name: Realtime
+  - name: .
+  - uid: NuvTools.Notification.Realtime.Interfaces
+    name: Interfaces
+- uid: NuvTools.Notification.Realtime.Interfaces.IUserMessageSender`1.SendAsync*
+  commentId: Overload:NuvTools.Notification.Realtime.Interfaces.IUserMessageSender`1.SendAsync
+  href: NuvTools.Notification.Realtime.Interfaces.IUserMessageSender-1.html#NuvTools_Notification_Realtime_Interfaces_IUserMessageSender_1_SendAsync_System_String__0_System_Threading_CancellationToken_
+  name: SendAsync
+  nameWithType: IUserMessageSender<T>.SendAsync
+  fullName: NuvTools.Notification.Realtime.Interfaces.IUserMessageSender<T>.SendAsync
+  nameWithType.vb: IUserMessageSender(Of T).SendAsync
+  fullName.vb: NuvTools.Notification.Realtime.Interfaces.IUserMessageSender(Of T).SendAsync
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: '{T}'
+  commentId: '!:T'
+  definition: T
+  name: T
+  nameWithType: T
+  fullName: T
+- uid: System.Threading.CancellationToken
+  commentId: T:System.Threading.CancellationToken
+  parent: System.Threading
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken
+  name: CancellationToken
+  nameWithType: CancellationToken
+  fullName: System.Threading.CancellationToken
+- uid: System.Threading.Tasks.Task
+  commentId: T:System.Threading.Tasks.Task
+  parent: System.Threading.Tasks
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.threading.tasks.task
+  name: Task
+  nameWithType: Task
+  fullName: System.Threading.Tasks.Task
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: T
+  name: T
+  nameWithType: T
+  fullName: T
+- uid: System.Threading
+  commentId: N:System.Threading
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Threading
+  nameWithType: System.Threading
+  fullName: System.Threading
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+- uid: System.Threading.Tasks
+  commentId: N:System.Threading.Tasks
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Threading.Tasks
+  nameWithType: System.Threading.Tasks
+  fullName: System.Threading.Tasks
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Threading
+    name: Threading
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading
+  - name: .
+  - uid: System.Threading.Tasks
+    name: Tasks
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.threading.tasks

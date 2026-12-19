@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+      <title>Class AzureSignalRClient | Nuv Tools Framework </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class AzureSignalRClient | Nuv Tools Framework ">
+      
+      <meta name="description" content="A single SignalR connection to a hub that receives any number of message types, each through its own subscription.">
+      <link rel="icon" href="../../images/icon.png">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../images/nuvtools-brand.svg" alt="Framework">
+            Framework
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient">
+
+
+
+  <h1 id="NuvTools_Notification_Realtime_Azure_SignalR_Client_AzureSignalRClient" data-uid="NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient" class="text-break">
+    <span dir="auto">Class AzureSignalRClient</span>
+  
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">NuvTools</span>.<span class="xref">Notification</span>.<span class="xref">Realtime</span>.<span class="xref">Azure</span>.<a class="xref" href="NuvTools.Notification.Realtime.Azure.SignalR.html">SignalR</a>.<a class="xref" href="NuvTools.Notification.Realtime.Azure.SignalR.Client.html">Client</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>NuvTools.Notification.Realtime.Azure.SignalR.Client.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>A single SignalR connection to a hub that receives any number of message types, each through its own subscription.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public sealed class AzureSignalRClient : IAsyncDisposable</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">AzureSignalRClient</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iasyncdisposable">IAsyncDisposable</a></div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+  <h2 id="NuvTools_Notification_Realtime_Azure_SignalR_Client_AzureSignalRClient_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>
+Each message type is received on the method name "Consume_{TypeName}", the same one the server senders
+(<code>AzureSignalRSender&lt;T&gt;</code> and <code>AzureSignalRUserSender&lt;T&gt;</code>) send on: the client type must have
+the same name as the server type, and its properties are bound from the JSON payload.
+</p>
+<p>
+Unlike <a class="xref" href="NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRReceiver-1.html">AzureSignalRReceiver&lt;T&gt;</a>, which opens one connection per message type and keeps only the last
+message of each debounce window, this client shares one connection and delivers every message. When the hub
+requires an authenticated user (e.g., messages sent to a single user), pass an access token provider.
+</p>
+<p>
+The connection reconnects automatically after a drop. Messages sent while it was down are lost: subscribe to
+<a class="xref" href="NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.html#NuvTools_Notification_Realtime_Azure_SignalR_Client_AzureSignalRClient_Reconnected">Reconnected</a> to refresh whatever mirrors server state.
+</p>
+</div>
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="NuvTools_Notification_Realtime_Azure_SignalR_Client_AzureSignalRClient__ctor_" data-uid="NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.#ctor*" data-overload></a>
+
+  <h3 id="NuvTools_Notification_Realtime_Azure_SignalR_Client_AzureSignalRClient__ctor_System_String_System_Func_System_Threading_Tasks_Task_System_String___" data-uid="NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.#ctor(System.String,System.Func{System.Threading.Tasks.Task{System.String}})">
+    <span dir="auto">AzureSignalRClient(string, Func&lt;Task&lt;string?&gt;&gt;?)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates the client. The connection is only opened by <a class="xref" href="NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.html#NuvTools_Notification_Realtime_Azure_SignalR_Client_AzureSignalRClient_StartAsync_System_Threading_CancellationToken_">StartAsync(CancellationToken)</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public AzureSignalRClient(string url, Func&lt;Task&lt;string?&gt;&gt;? accessTokenProvider = null)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>url</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The URL of the SignalR hub to connect to.</p>
+</dd>
+    <dt><code>accessTokenProvider</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-1">Func</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;&gt;</dt>
+    <dd><p>Optional provider of the access token sent when connecting, for hubs that authenticate the user.
+It is called on every (re)connection, so it can return a refreshed token.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="NuvTools_Notification_Realtime_Azure_SignalR_Client_AzureSignalRClient_State_" data-uid="NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.State*" data-overload></a>
+
+  <h3 id="NuvTools_Notification_Realtime_Azure_SignalR_Client_AzureSignalRClient_State" data-uid="NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.State">
+    <span dir="auto">State</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>The current state of the connection.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public HubConnectionState State { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.signalr.client.hubconnectionstate">HubConnectionState</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="NuvTools_Notification_Realtime_Azure_SignalR_Client_AzureSignalRClient_DisposeAsync_" data-uid="NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.DisposeAsync*" data-overload></a>
+
+  <h3 id="NuvTools_Notification_Realtime_Azure_SignalR_Client_AzureSignalRClient_DisposeAsync" data-uid="NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.DisposeAsync">
+    <span dir="auto">DisposeAsync()</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Closes the connection and releases it.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask DisposeAsync()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask">ValueTask</a></dt>
+    <dd><p>A task representing the asynchronous dispose operation.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="NuvTools_Notification_Realtime_Azure_SignalR_Client_AzureSignalRClient_StartAsync_" data-uid="NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.StartAsync*" data-overload></a>
+
+  <h3 id="NuvTools_Notification_Realtime_Azure_SignalR_Client_AzureSignalRClient_StartAsync_System_Threading_CancellationToken_" data-uid="NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.StartAsync(System.Threading.CancellationToken)">
+    <span dir="auto">StartAsync(CancellationToken)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Opens the connection. Does nothing when it is not disconnected (already connecting, connected or reconnecting).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task StartAsync(CancellationToken cancellationToken = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>cancellationToken</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></dt>
+    <dd><p>A token to observe while waiting for the connection to start.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></dt>
+    <dd><p>A task representing the asynchronous start operation.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="NuvTools_Notification_Realtime_Azure_SignalR_Client_AzureSignalRClient_StartAsync_System_Threading_CancellationToken__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>A failure to connect propagates; the caller decides whether realtime is optional.</p>
+</div>
+
+
+
+
+  <a id="NuvTools_Notification_Realtime_Azure_SignalR_Client_AzureSignalRClient_Subscribe_" data-uid="NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.Subscribe*" data-overload></a>
+
+  <h3 id="NuvTools_Notification_Realtime_Azure_SignalR_Client_AzureSignalRClient_Subscribe__1_System_Action___0__" data-uid="NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.Subscribe``1(System.Action{``0})">
+    <span dir="auto">Subscribe&lt;T&gt;(Action&lt;T&gt;)</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Registers a handler for messages of type <code class="typeparamref">T</code>, received on the method name &quot;Consume_{TypeName}&quot;.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IDisposable Subscribe&lt;T&gt;(Action&lt;T&gt; handler)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>handler</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;T&gt;</dt>
+    <dd><p>The handler invoked for every message received.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></dt>
+    <dd><p>A subscription that removes the handler when disposed.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The type of message to receive. Its name must match the type name the server sends.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+  <h4 class="section" id="NuvTools_Notification_Realtime_Azure_SignalR_Client_AzureSignalRClient_Subscribe__1_System_Action___0___remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Can be called before or after <a class="xref" href="NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.html#NuvTools_Notification_Realtime_Azure_SignalR_Client_AzureSignalRClient_StartAsync_System_Threading_CancellationToken_">StartAsync(CancellationToken)</a>.</p>
+</div>
+
+
+
+
+  <h2 class="section" id="events">Events
+</h2>
+
+
+
+  <h3 id="NuvTools_Notification_Realtime_Azure_SignalR_Client_AzureSignalRClient_Reconnected" data-uid="NuvTools.Notification.Realtime.Azure.SignalR.Client.AzureSignalRClient.Reconnected">
+    <span dir="auto">Reconnected</span>
+  
+  </h3>
+
+  <div class="markdown level1 summary"><p>Raised when the connection comes back after a drop. Messages sent while it was down were not received.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public event Action? Reconnected</code></pre>
+  </div>
+
+
+
+
+
+
+  <h4 class="section">Event Type</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action">Action</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+</article>
+
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>© Nuv Tools · <a href="https://nuvtools.com/framework/">nuvtools.com</a> · MIT licence · Built with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

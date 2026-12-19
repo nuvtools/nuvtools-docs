@@ -357,6 +357,17 @@ Packages are automatically generated in `bin/Release` folders when building in R
 
 ## 📝 Version History
 
+### December 2026 dependency update (EntityFrameworkCore 11.0.2, SqlServer 11.0.2, PostgreSQL 11.0.1, Sqlite 11.0.1)
+- .NET platform packages on the December servicing release (EF Core 10.0.16 / 11.0.1), which fixes CVE-2026-128145 and CVE-2026-136570
+- NuvTools.Common 11.0.2; test packages at their latest releases
+
+### NuvTools.Data.EntityFrameworkCore.Sqlite 11.0.0
+- New SQLite provider package
+
+### EntityFrameworkCore 11.0.1 and SqlServer 11.0.1
+- `StoreDateTimesInUtc`: an opt-in convention that writes every `DateTimeOffset` at +00:00 and every `DateTime` as UTC
+- SqlServer carries `Microsoft.Data.SqlClient.Extensions.Azure` on .NET 11, so Entra ID authentication ("Active Directory Default", "Managed Identity", "Interactive") keeps working with SqlClient 7
+
 ### Version 11.0.0
 - Added .NET 11 support; all libraries target `net8.0`, `net9.0`, `net10.0` and `net11.0` (TFM names normalized from `net8`/`net9`)
 - Per-framework dependency alignment: each target framework references the .NET platform packages (EF Core, Microsoft.Extensions.*, Npgsql EF provider, System.Security.Cryptography.Pkcs) from its own .NET line — e.g. EF Core 8.0.x on `net8.0` instead of 9.0.x

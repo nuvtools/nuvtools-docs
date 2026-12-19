@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+      <title>SMS | Nuv Tools Framework </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="SMS | Nuv Tools Framework ">
+      
+      
+      <link rel="icon" href="../../../../images/icon.png">
+      <link rel="stylesheet" href="../../../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../../../public/main.css">
+      <meta name="docfx:navrel" content="../../../../toc.html">
+      <meta name="docfx:tocrel" content="../../../toc.html">
+      
+      <meta name="docfx:rel" content="../../../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../../../index.html">
+            <img id="logo" class="svg" src="../../../../images/nuvtools-brand.svg" alt="Framework">
+            Framework
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="sms">SMS</h1>
+
+<p>SMS notification libraries providing a clean abstraction over SMS delivery providers.</p>
+<h2 id="libraries">Libraries</h2>
+<table>
+<thead>
+<tr>
+<th>Library</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>NuvTools.Notification.Sms</strong></td>
+<td>Abstraction</td>
+<td><code>ISmsService</code> abstraction with <code>SmsMessage</code> and <code>SmsSendResult</code> models. Provider-agnostic design for sending text messages.</td>
+</tr>
+<tr>
+<td><strong>NuvTools.Notification.Sms.Twilio</strong></td>
+<td>Implementation</td>
+<td>Twilio SDK implementation with SMS sending and webhook signature validation via <code>ITwilioSmsService</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>The application layer references <strong>only</strong> <code>NuvTools.Notification.Sms</code> and depends on <code>ISmsService</code>.
+Implementation packages contain nothing but the provider service and its configuration, so they are
+referenced exclusively by the composition root.</p>
+<h2 id="installation">Installation</h2>
+<pre><code class="lang-bash">dotnet add package NuvTools.Notification.Sms
+</code></pre>
+<p>Then, in the composition root:</p>
+<pre><code class="lang-bash">dotnet add package NuvTools.Notification.Sms.Twilio
+</code></pre>
+<h2 id="quick-start">Quick Start</h2>
+<h3 id="sending-sms">Sending SMS</h3>
+<pre><code class="lang-csharp">var smsMessage = new SmsMessage(&quot;+14155551234&quot;, &quot;Your verification code is 123456&quot;)
+{
+    From = &quot;+14155559999&quot;  // Optional if configured in settings
+};
+
+var result = await smsService.SendAsync(smsMessage, cancellationToken);
+
+Console.WriteLine(result.MessageId);  // Twilio Message SID
+Console.WriteLine(result.Status);     // e.g., &quot;queued&quot;, &quot;sent&quot;
+</code></pre>
+<h3 id="webhook-signature-validation">Webhook Signature Validation</h3>
+<p>For receiving SMS via Twilio webhooks, use <code>ITwilioSmsService</code> to validate incoming requests:</p>
+<pre><code class="lang-csharp">public class SmsWebhookController(ITwilioSmsService twilioSms) : ControllerBase
+{
+    [HttpPost(&quot;webhook&quot;)]
+    [AllowAnonymous]
+    public async Task&lt;IActionResult&gt; ReceiveAsync()
+    {
+        var form = (await Request.ReadFormAsync())
+            .ToDictionary(e =&gt; e.Key, e =&gt; e.Value.ToString());
+
+        if (!twilioSms.IsValidWebhookRequest(Request.Headers[&quot;X-Twilio-Signature&quot;], form))
+            return StatusCode(403);
+
+        // Process the SMS...
+        var from = form[&quot;From&quot;];
+        var body = form[&quot;Body&quot;];
+
+        return Content(&quot;&lt;?xml version=\&quot;1.0\&quot;?&gt;&lt;Response&gt;&lt;/Response&gt;&quot;, &quot;text/xml&quot;);
+    }
+}
+</code></pre>
+<h2 id="configuration">Configuration</h2>
+<p>Each provider has its own configuration class deriving from <code>SmsConfigurationSection</code>, which holds only the
+settings shared by every provider:</p>
+<pre><code>SmsConfigurationSection               (NuvTools.Notification.Sms)         From
+└── TwilioSmsConfigurationSection     (…Sms.Twilio)                       AccountSid, AuthToken, WebhookUrl
+</code></pre>
+<p>Section names carry no dots (<code>SmsTwilio</code>) so every setting can be overridden by an environment
+variable on Linux and Azure App Service, where a dot is not valid in a variable name:</p>
+<pre><code class="lang-bash">SmsTwilio__AuthToken=...
+</code></pre>
+<h3 id="common-properties">Common Properties</h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>From</code></td>
+<td><code>null</code></td>
+<td>Default sender phone number in E.164 format, used when the message does not specify one.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="appsettingsjson">appsettings.json</h3>
+<p>Twilio — section <code>SmsTwilio</code>:</p>
+<pre><code class="lang-json">{
+  &quot;SmsTwilio&quot;: {
+    &quot;From&quot;: &quot;+14155559999&quot;,
+    &quot;AccountSid&quot;: &quot;ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx&quot;,
+    &quot;AuthToken&quot;: &quot;your-auth-token&quot;,
+    &quot;WebhookUrl&quot;: &quot;https://yourdomain.com/api/sms/webhook&quot;
+  }
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AccountSid</code></td>
+<td><em>(required)</em></td>
+<td>Twilio Account SID for authentication.</td>
+</tr>
+<tr>
+<td><code>AuthToken</code></td>
+<td><em>(required)</em></td>
+<td>Twilio Auth Token for authentication and webhook signature validation.</td>
+</tr>
+<tr>
+<td><code>WebhookUrl</code></td>
+<td><code>null</code></td>
+<td>The exact public URL configured in Twilio for webhook signature validation. Required only if using <code>IsValidWebhookRequest</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>WebhookUrl</code> must match exactly what is configured in the Twilio console. It cannot be rebuilt from
+the incoming request because reverse proxies and gateways may rewrite the host and path before the
+request reaches your application.</p>
+<h3 id="dependency-injection-setup">Dependency Injection Setup</h3>
+<p>The implementation package exposes a registration method that binds its section and registers the service:</p>
+<pre><code class="lang-csharp">services.AddTwilioSms(configuration);    // NuvTools.Notification.Sms.Twilio
+</code></pre>
+<p>This registers:</p>
+<ul>
+<li><code>TwilioSmsService</code> as a singleton</li>
+<li><code>ISmsService</code> for general SMS sending</li>
+<li><code>ITwilioSmsService</code> for Twilio-specific features (webhook validation)</li>
+</ul>
+<p>The method accepts a <code>sectionName</code> argument when the configuration lives under a different key:</p>
+<pre><code class="lang-csharp">services.AddTwilioSms(configuration, &quot;Twilio&quot;);
+</code></pre>
+<h2 id="interfaces">Interfaces</h2>
+<h3 id="ismsservice">ISmsService</h3>
+<p>The provider-agnostic interface for sending SMS:</p>
+<pre><code class="lang-csharp">public interface ISmsService
+{
+    Task&lt;SmsSendResult&gt; SendAsync(SmsMessage smsMessage, CancellationToken cancellationToken = default);
+}
+</code></pre>
+<h3 id="itwiliosmsservice">ITwilioSmsService</h3>
+<p>Extends <code>ISmsService</code> with Twilio-specific features:</p>
+<pre><code class="lang-csharp">public interface ITwilioSmsService : ISmsService
+{
+    bool IsValidWebhookRequest(string? signature, IReadOnlyDictionary&lt;string, string&gt; formData);
+}
+</code></pre>
+<p>Use <code>ITwilioSmsService</code> when you need webhook validation. For general SMS sending, depend on <code>ISmsService</code> to keep your application layer provider-agnostic.</p>
+<h2 id="error-handling">Error Handling</h2>
+<p>Provider failures surface as <code>TwilioSmsException</code>:</p>
+<pre><code class="lang-csharp">try
+{
+    await smsService.SendAsync(message);
+}
+catch (TwilioSmsException ex)
+{
+    logger.LogError(ex, &quot;Failed to send SMS&quot;);
+}
+</code></pre>
+<p>Configuration errors (missing <code>AccountSid</code>, <code>AuthToken</code>, or <code>From</code>) also throw <code>TwilioSmsException</code> with a descriptive message.</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>© Nuv Tools · <a href="https://nuvtools.com/framework/">nuvtools.com</a> · MIT licence · Built with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
